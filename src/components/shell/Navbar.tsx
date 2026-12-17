@@ -309,12 +309,13 @@ export default function Navbar() {
 
             {/* Primary CTA Button */}
             <Button
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex rounded-full px-6"
+              style={{ borderRadius: '9999px' }}
               nativeButton={false}
               onMouseEnter={closeMegaMenuImmediately}
-              render={<Link href="/test-ride" />}
+              render={<Link href="/test-ride" style={{ borderRadius: '9999px' }} />}
             >
-              Request Test Drive
+              Request Test Ride
             </Button>
 
             {/* Mobile & Medium Slide-Out Drawer (Shadcn Sheet) */}
@@ -402,13 +403,15 @@ export default function Navbar() {
                     nativeButton={false}
                     render={
                       <Button
-                        className="w-full"
+                        className="w-full rounded-full px-6"
+                        style={{ borderRadius: '9999px' }}
                         nativeButton={false}
-                        render={<Link href="/test-ride" />}
+                        render={<Link href="/test-ride" style={{ borderRadius: '9999px' }} />}
                       />
                     }
                   >
-                    Request Test Drive
+                    Request Test Ride
+
                   </SheetClose>
                 </div>
               </SheetContent>
