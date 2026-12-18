@@ -99,7 +99,7 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ownership#battery" className="hover:text-white transition-colors">
+                    <Link href="/ownership#warranty" className="hover:text-white transition-colors">
                       Battery & warranty
                     </Link>
                   </li>

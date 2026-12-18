@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Phone, Search, ChevronRight, X } from 'lucide-react';
+import type { VehicleCardItem } from '@/app/vehicles/VehiclesClient';
 import { Button } from './ui/button';
 import {
   Sheet,
@@ -24,21 +25,16 @@ const NAV_LINKS = [
   { label: 'FAQs', href: '/faqs' },
 ];
 
-const SEARCH_ITEMS = [
-  { title: 'Flio Neo', category: 'Vehicle', href: '/vehicles/flio-neo' },
-  { title: 'Flio Pro', category: 'Vehicle', href: '/vehicles/flio-pro' },
-  { title: 'Flio Max', category: 'Vehicle', href: '/vehicles/flio-max' },
-  { title: 'Bheem', category: 'Vehicle', href: '/vehicles/bheem' },
-  { title: 'Bheem 2', category: 'Vehicle', href: '/vehicles/bheem-2' },
+const STATIC_SEARCH_ITEMS = [
   { title: 'Compare Models', category: 'Tool', href: '/compare' },
   { title: 'Pricing & On-Road Cost', category: 'Page', href: '/pricing' },
   { title: 'Request a Test Ride', category: 'Action', href: '/test-ride' },
-  { title: 'Find an Ozotec Dealer', category: 'Locations', href: '/find-dealer' },
+  { title: 'Find an Ozotec Dealer', category: 'Locations', href: '/findozo' },
   { title: 'Ownership & Warranty', category: 'Page', href: '/ownership' },
   { title: 'FAQs & Support', category: 'Help', href: '/faqs' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -49,6 +45,18 @@ export default function Navbar() {
   const closeTimer = useRef<NodeJS.Timeout | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const searchItems = useMemo(
+    () => [
+      ...vehicles.map((v) => ({
+        title: v.name,
+        category: 'Vehicle',
+        href: `/vehicles/${v.slug}`,
+      })),
+      ...STATIC_SEARCH_ITEMS,
+    ],
+    [vehicles]
+  );
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -71,7 +79,6 @@ export default function Navbar() {
     setVehiclesOpen(false);
   };
 
-  // Focus input when search opens & close on Escape / outside click
   useEffect(() => {
     if (searchOpen) {
       searchInputRef.current?.focus();
@@ -102,12 +109,12 @@ export default function Navbar() {
   }, [searchOpen]);
 
   const filteredResults = searchQuery.trim()
-    ? SEARCH_ITEMS.filter(
+    ? searchItems.filter(
         (item) =>
           item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
           item.category.toLowerCase().includes(searchQuery.toLowerCase())
       )
-    : SEARCH_ITEMS.slice(0, 6);
+    : searchItems.slice(0, 6);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,34 +128,38 @@ export default function Navbar() {
   return (
     <>
       {/* 1. TOP GREEN UTILITY BAR */}
-      <div className="bg-[#1F4532] text-white text-xs">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
-          <span className="font-medium tracking-wide text-white/95 truncate">
+      <div className="w-full bg-[#1F4532] text-white text-xs">
+        <div className="mx-auto flex h-9 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <span className="truncate font-medium tracking-wide text-white/95">
             Innovation to Serve Society
           </span>
 
-          <div className="hidden sm:flex items-center gap-6 text-white/90">
+          <div className="hidden shrink-0 items-center gap-5 sm:flex lg:gap-6 text-white/90">
             <Link
               href="/findozo"
               className={`hover:text-white transition-colors ${
-                isActive('/find-dealer') ? 'underline underline-offset-4 font-semibold text-white' : ''
+                isActive('/findozo')
+                  ? 'underline underline-offset-4 font-semibold text-white'
+                  : ''
               }`}
             >
               Find Ozotec
             </Link>
             <Link
               href="/partner"
-              className={`hover:text-white transition-colors ${
-                isActive('/partner') ? 'underline underline-offset-4 font-semibold text-white' : ''
+              className={`whitespace-nowrap transition-colors hover:text-white ${
+                isActive('/partner')
+                  ? 'font-semibold text-white underline underline-offset-4'
+                  : ''
               }`}
             >
               For business
             </Link>
             <a
               href="tel:+919943755556"
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-white"
             >
-              <Phone className="w-3.5 h-3.5" />
+              <Phone className="h-3.5 w-3.5 shrink-0" />
               <span>+91 99437 55556</span>
             </a>
           </div>
@@ -156,13 +167,13 @@ export default function Navbar() {
       </div>
 
       {/* 2. MAIN WHITE NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-neutral-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-        <nav className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+        <nav className="relative mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
           {/* LEFT: Ozotec EV Brand Logo */}
           <Link
             href="/"
             onMouseEnter={closeMegaMenuImmediately}
-            className="flex items-center shrink-0"
+            className="flex shrink-0 items-center"
           >
             <Image
               src="/images/brand/logo(ozo).png"
@@ -170,30 +181,30 @@ export default function Navbar() {
               width={140}
               height={36}
               priority
-              className="h-9 w-auto object-contain"
+              className="h-8 w-auto object-contain sm:h-9"
             />
           </Link>
 
-          {/* RIGHT: Desktop Links + Inline Search + CTA + Sheet Trigger */}
-          <div className="flex items-center gap-4 sm:gap-6 lg:gap-7 text-sm font-medium text-neutral-700">
-            {/* Hover Zone 1: Vehicles Trigger with Active Underline */}
+          {/* RIGHT: Desktop Links + Search + CTA + Sheet Trigger */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4 lg:gap-5 xl:gap-7 text-sm font-medium text-neutral-700">
+            {/* Hover Zone 1: Vehicles Trigger */}
             <div
               onMouseEnter={openMegaMenu}
               onMouseLeave={closeMegaMenuWithDelay}
-              className="hidden lg:flex h-20 items-center"
+              className="hidden h-20 shrink-0 items-center lg:flex"
             >
               <Link
                 href="/vehicles"
                 onClick={closeMegaMenuImmediately}
-                className={`group relative h-20 inline-flex items-center transition-colors ${
+                className={`group relative inline-flex h-20 shrink-0 items-center whitespace-nowrap transition-colors ${
                   vehiclesOpen || isActive('/vehicles')
-                    ? 'text-[#1F4532] font-semibold'
+                    ? 'font-semibold text-[#1F4532]'
                     : 'hover:text-neutral-950'
                 }`}
               >
                 <span>Vehicles</span>
                 <span
-                  className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1F4532] transition-transform duration-200 origin-left ${
+                  className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] transition-transform duration-200 ${
                     isActive('/vehicles')
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100'
@@ -202,7 +213,7 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Standard Desktop Links with Active Underline */}
+            {/* Standard Desktop Links */}
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -210,15 +221,15 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onMouseEnter={closeMegaMenuImmediately}
-                  className={`group relative hidden lg:inline-flex h-20 items-center transition-colors ${
+                  className={`group relative hidden h-20 shrink-0 items-center whitespace-nowrap transition-colors lg:inline-flex ${
                     active
-                      ? 'text-[#1F4532] font-semibold'
+                      ? 'font-semibold text-[#1F4532]'
                       : 'hover:text-neutral-950'
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1F4532] transition-transform duration-200 origin-left ${
+                    className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] transition-transform duration-200 ${
                       active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -226,8 +237,8 @@ export default function Navbar() {
               );
             })}
 
-            {/* Inline Expandable Search Bar (No page redirect on click) */}
-            <div ref={searchContainerRef} className="relative">
+            {/* Search (Desktop inline, Mobile safe overlay) */}
+            <div ref={searchContainerRef} className="relative shrink-0">
               {!searchOpen ? (
                 <Button
                   type="button"
@@ -240,21 +251,21 @@ export default function Navbar() {
                     setSearchOpen(true);
                   }}
                 >
-                  <Search className="w-4 h-4 stroke-[2.2]" />
+                  <Search className="h-4 w-4 stroke-[2.2]" />
                 </Button>
               ) : (
                 <form
                   onSubmit={handleSearchSubmit}
-                  className="flex items-center border border-neutral-300 bg-neutral-50 px-3 h-10 w-56 sm:w-64 focus-within:border-[#1F4532] focus-within:bg-white transition-colors"
+                  className="fixed left-4 right-4 top-[calc(36px+12px)] z-50 flex h-10 items-center rounded-full border border-neutral-300 bg-white px-3.5 shadow-lg focus-within:border-[#1F4532] sm:static sm:left-auto sm:right-auto sm:top-auto sm:w-56 sm:rounded-none sm:bg-neutral-50 sm:shadow-none sm:focus-within:bg-white lg:w-52 xl:w-64 transition-colors"
                 >
-                  <Search className="w-4 h-4 text-neutral-400 shrink-0 mr-2" />
+                  <Search className="mr-2 h-4 w-4 shrink-0 text-neutral-400" />
                   <input
                     ref={searchInputRef}
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search models, pricing..."
-                    className="w-full bg-transparent text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none sm:text-xs"
                   />
                   <button
                     type="button"
@@ -263,21 +274,21 @@ export default function Navbar() {
                       setSearchOpen(false);
                       setSearchQuery('');
                     }}
-                    className="text-neutral-400 hover:text-neutral-700 ml-1"
+                    className="ml-1 shrink-0 text-neutral-400 hover:text-neutral-700"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="h-3.5 w-3.5" />
                   </button>
                 </form>
               )}
 
               {/* Live Search Results Popover */}
               {searchOpen && (
-                <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white border border-neutral-200 shadow-xl py-2 z-50">
+                <div className="fixed left-4 right-4 top-[calc(36px+56px)] z-50 border border-neutral-200 bg-white py-2 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80">
                   <p className="px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                     {searchQuery.trim() ? 'Matching Results' : 'Quick Links'}
                   </p>
                   {filteredResults.length > 0 ? (
-                    <ul className="divide-y divide-neutral-100">
+                    <ul className="max-h-72 overflow-y-auto divide-y divide-neutral-100">
                       {filteredResults.map((item) => (
                         <li key={item.href}>
                           <Link
@@ -286,12 +297,12 @@ export default function Navbar() {
                               setSearchOpen(false);
                               setSearchQuery('');
                             }}
-                            className="flex items-center justify-between px-3.5 py-2.5 text-xs hover:bg-neutral-100 transition-colors"
+                            className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs transition-colors hover:bg-neutral-100"
                           >
-                            <span className="font-medium text-neutral-900">
+                            <span className="truncate font-medium text-neutral-900">
                               {item.title}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-neutral-400">
+                            <span className="shrink-0 text-[10px] uppercase tracking-wider text-neutral-400">
                               {item.category}
                             </span>
                           </Link>
@@ -309,7 +320,7 @@ export default function Navbar() {
 
             {/* Primary CTA Button */}
             <Button
-              className="hidden sm:inline-flex rounded-full px-6"
+              className="hidden shrink-0 whitespace-nowrap rounded-full px-5 sm:inline-flex xl:px-6"
               style={{ borderRadius: '9999px' }}
               nativeButton={false}
               onMouseEnter={closeMegaMenuImmediately}
@@ -318,7 +329,7 @@ export default function Navbar() {
               Request Test Ride
             </Button>
 
-            {/* Mobile & Medium Slide-Out Drawer (Shadcn Sheet) */}
+            {/* Mobile & Tablet Slide-Out Drawer (Shadcn Sheet) */}
             <Sheet>
               <SheetTrigger
                 render={
@@ -327,22 +338,22 @@ export default function Navbar() {
                     variant="ghost"
                     size="icon"
                     aria-label="Open menu"
-                    className="lg:hidden"
+                    className="shrink-0 lg:hidden"
                   />
                 }
               >
-                <Menu className="w-6 h-6 stroke-[2]" />
+                <Menu className="h-6 w-6 stroke-[2]" />
               </SheetTrigger>
 
-              <SheetContent side="right" className="flex flex-col justify-between p-0">
-                <div>
-                  <SheetHeader className="px-6 h-20 border-b border-neutral-200 flex items-start justify-center">
+              <SheetContent side="right" className="flex flex-col justify-between p-0 w-[min(100vw,360px)]">
+                <div className="overflow-y-auto">
+                  <SheetHeader className="flex h-16 items-start justify-center border-b border-neutral-200 px-6 sm:h-20">
                     <SheetTitle className="text-xs font-bold uppercase tracking-widest text-neutral-500">
                       Menu
                     </SheetTitle>
                   </SheetHeader>
 
-                  <nav className="px-6 py-4 divide-y divide-neutral-100 text-base font-medium text-neutral-900">
+                  <nav className="divide-y divide-neutral-100 px-6 py-4 text-base font-medium text-neutral-900">
                     {[
                       { label: 'Vehicles', href: '/vehicles' },
                       { label: 'Pricing', href: '/pricing' },
@@ -360,25 +371,25 @@ export default function Navbar() {
                           render={
                             <Link
                               href={item.href}
-                              className={`py-3.5 flex items-center justify-between transition-colors ${
+                              className={`flex items-center justify-between py-3.5 transition-colors ${
                                 active
-                                  ? 'text-[#1F4532] font-semibold border-l-2 border-[#1F4532] pl-3'
+                                  ? 'border-l-2 border-[#1F4532] pl-3 font-semibold text-[#1F4532]'
                                   : 'hover:text-[#1F4532]'
                               }`}
                             />
                           }
                         >
                           <span>{item.label}</span>
-                          <ChevronRight className="w-4 h-4 text-neutral-400" />
+                          <ChevronRight className="h-4 w-4 shrink-0 text-neutral-400" />
                         </SheetClose>
                       );
                     })}
                   </nav>
 
-                  <div className="px-6 pt-2 pb-6 space-y-3 text-sm text-neutral-600">
+                  <div className="space-y-3 px-6 pb-6 pt-2 text-sm text-neutral-600">
                     <SheetClose
                       nativeButton={false}
-                      render={<Link href="/find-dealer" className="block hover:text-[#1F4532]" />}
+                      render={<Link href="/findozo" className="block hover:text-[#1F4532]" />}
                     >
                       Find Ozotec
                     </SheetClose>
@@ -390,28 +401,25 @@ export default function Navbar() {
                     </SheetClose>
                     <a
                       href="tel:+919943755556"
-                      className="flex items-center gap-2 text-[#1F4532] font-medium pt-1"
+                      className="flex items-center gap-2 pt-1 font-medium text-[#1F4532]"
                     >
-                      <Phone className="w-4 h-4" />
+                      <Phone className="h-4 w-4 shrink-0" />
                       <span>+91 99437 55556</span>
                     </a>
                   </div>
                 </div>
 
-                <div className="p-6 border-t border-neutral-200 bg-neutral-50">
+                <div className="border-t border-neutral-200 bg-neutral-50 p-6">
                   <SheetClose
                     nativeButton={false}
                     render={
-                      <Button
-                        className="w-full rounded-full px-6"
-                        style={{ borderRadius: '9999px' }}
-                        nativeButton={false}
-                        render={<Link href="/test-ride" style={{ borderRadius: '9999px' }} />}
+                      <Link
+                        href="/test-ride"
+                        className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1F4532] px-6 text-sm font-medium text-white hover:bg-[#173627] transition-colors"
                       />
                     }
                   >
                     Request Test Ride
-
                   </SheetClose>
                 </div>
               </SheetContent>
@@ -419,19 +427,19 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Hover Zone 2: Desktop Mega-Menu Dropdown */}
+        {/* Hover Zone 2: Desktop Mega-Menu Dropdown (floating, no layout shift) */}
         <div
           onMouseEnter={openMegaMenu}
           onMouseLeave={closeMegaMenuWithDelay}
           aria-hidden={!vehiclesOpen}
-          className={`hidden lg:grid transition-[grid-template-rows,opacity,transform] duration-300 ease-out ${
+          className={`absolute left-0 right-0 top-full z-30 hidden lg:grid transition-[grid-template-rows,opacity,transform] duration-300 ease-out ${
             vehiclesOpen
-              ? 'grid-rows-[1fr] opacity-100 translate-y-0 pointer-events-auto'
-              : 'grid-rows-[0fr] opacity-0 -translate-y-2 pointer-events-none'
+              ? 'pointer-events-auto grid-rows-[1fr] translate-y-0 opacity-100'
+              : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0'
           }`}
         >
-          <div className="overflow-hidden">
-            <Modelmenu onClose={closeMegaMenuImmediately} />
+          <div className="overflow-hidden border-b border-neutral-200 bg-white shadow-lg">
+            <Modelmenu vehicles={vehicles} onClose={closeMegaMenuImmediately} />
           </div>
         </div>
       </header>
