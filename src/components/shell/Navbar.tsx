@@ -129,7 +129,7 @@ export default function Navbar() {
 
           <div className="hidden sm:flex items-center gap-6 text-white/90">
             <Link
-              href="/find-dealer"
+              href="/findozo"
               className={`hover:text-white transition-colors ${
                 isActive('/find-dealer') ? 'underline underline-offset-4 font-semibold text-white' : ''
               }`}
