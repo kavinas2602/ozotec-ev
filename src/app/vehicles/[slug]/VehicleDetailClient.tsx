@@ -1,5 +1,5 @@
 'use client';
-
+import TestRideModal from '@/components/test-ride/TestRideModal';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -91,7 +91,7 @@ const INFO_STRIP_ITEMS = [
     title: 'Ready for the next step?',
     description: 'Ask about availability and starting your reservation enquiry.',
     linkLabel: 'Enquire about reserving',
-    href: '/test-ride',
+    href: '#reserve',
   },
 ];
 
@@ -329,6 +329,8 @@ export default function VehicleDetailClient({
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
+const [testRideOpen, setTestRideOpen] = useState(false);
+const [modalMode, setModalMode] = useState<'test-ride' | 'reserve'>('test-ride');
 
   // Fuel savings estimator inputs (all user-editable)
   const [dailyKm, setDailyKm] = useState(30);
@@ -634,16 +636,16 @@ export default function VehicleDetailClient({
             )}
 
             <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href={`/test-ride?model=${vehicle.slug}${
-                  activeVariant
-                    ? `&variant=${encodeURIComponent(activeVariant.name)}`
-                    : ''
-                }`}
-                className="flex-1 sm:flex-none sm:min-w-[200px] inline-flex h-12 items-center justify-center rounded-full bg-[#1F4532] px-6 text-[15px] font-medium text-white hover:bg-[#173628] transition-colors whitespace-nowrap"
-              >
-                Book a test ride
-              </Link>
+              <button
+  type="button"
+  onClick={() => {
+  setModalMode('test-ride');
+  setTestRideOpen(true);
+}}
+  className="flex-1 sm:flex-none sm:min-w-[200px] inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-[#1F4532] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#173628]"
+>
+  Book a test ride
+</button>
               <Link
                 href="/pricing"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-[#CFD9CA] bg-white px-5 text-[15px] font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap"
@@ -1121,7 +1123,7 @@ export default function VehicleDetailClient({
         {/* ===============================================================
             7. 3-COLUMN OWNERSHIP INFO STRIP
            =============================================================== */}
-        <section className="mt-16 rounded-2xl bg-[#EFF3EC] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="mt-16 rounded-2xl bg-[#EFF3EC] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           {INFO_STRIP_ITEMS.map(
             ({ icon: Icon, title, description, linkLabel, href }) => (
               <div key={title} className="flex flex-col">
@@ -1132,18 +1134,31 @@ export default function VehicleDetailClient({
                 <p className="mt-1.5 text-sm leading-relaxed text-[#55645B]">
                   {description}
                 </p>
-                <Link
-                  href={href}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#1F4532] underline underline-offset-4 hover:text-[#173628] self-start"
-                >
-                  <span>{linkLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
+                {href === '#reserve' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModalMode('reserve');
+                      setTestRideOpen(true);
+                    }}
+                    className="mt-4 inline-flex cursor-pointer items-center gap-1 text-sm font-medium text-[#1F4532] underline underline-offset-4 hover:text-[#173628] self-start"
+                  >
+                    <span>{linkLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                ) : (
+                  <Link
+                    href={href}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#1F4532] underline underline-offset-4 hover:text-[#173628] self-start"
+                  >
+                    <span>{linkLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
             )
           )}
         </section>
-
         {/* ===============================================================
             8. KEEP EXPLORING
            =============================================================== */}
@@ -1211,6 +1226,12 @@ export default function VehicleDetailClient({
           </section>
         )}
       </div>
+     <TestRideModal
+        isOpen={testRideOpen}
+        onClose={() => setTestRideOpen(false)}
+        defaultModel={vehicle.name}
+        mode={modalMode}
+      />
     </div>
   );
 }

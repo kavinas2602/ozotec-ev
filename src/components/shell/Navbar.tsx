@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Phone, Search, ChevronRight, X } from 'lucide-react';
 import type { VehicleCardItem } from '@/app/vehicles/VehiclesClient';
+import TestRideModal from '@/components/test-ride/TestRideModal';
 import { Button } from './ui/button';
 import {
   Sheet,
@@ -28,7 +29,7 @@ const NAV_LINKS = [
 const STATIC_SEARCH_ITEMS = [
   { title: 'Compare Models', category: 'Tool', href: '/compare' },
   { title: 'Pricing & On-Road Cost', category: 'Page', href: '/pricing' },
-  { title: 'Request a Test Ride', category: 'Action', href: '/test-ride' },
+  { title: 'Book a Test Ride', category: 'Action', href: '/test-ride' },
   { title: 'Find an Ozotec Dealer', category: 'Locations', href: '/findozo' },
   { title: 'Ownership & Warranty', category: 'Page', href: '/ownership' },
   { title: 'FAQs & Support', category: 'Help', href: '/faqs' },
@@ -41,6 +42,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
   const [vehiclesOpen, setVehiclesOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [testRideOpen, setTestRideOpen] = useState(false);
 
   const closeTimer = useRef<NodeJS.Timeout | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -318,15 +320,19 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               )}
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary CTA Button (Opens Test Ride Popup) */}
             <Button
-              className="hidden shrink-0 whitespace-nowrap rounded-full px-5 sm:inline-flex xl:px-6"
+              type="button"
+              className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-full px-5 sm:inline-flex xl:px-6"
               style={{ borderRadius: '9999px' }}
-              nativeButton={false}
               onMouseEnter={closeMegaMenuImmediately}
-              render={<Link href="/test-ride" style={{ borderRadius: '9999px' }} />}
+              onClick={() => {
+                closeMegaMenuImmediately();
+                setSearchOpen(false);
+                setTestRideOpen(true);
+              }}
             >
-              Request Test Ride
+              Book Test Ride
             </Button>
 
             {/* Mobile & Tablet Slide-Out Drawer (Shadcn Sheet) */}
@@ -411,11 +417,11 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
 
                 <div className="border-t border-neutral-200 bg-neutral-50 p-6">
                   <SheetClose
-                    nativeButton={false}
                     render={
-                      <Link
-                        href="/test-ride"
-                        className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#1F4532] px-6 text-sm font-medium text-white hover:bg-[#173627] transition-colors"
+                      <button
+                        type="button"
+                        onClick={() => setTestRideOpen(true)}
+                        className="inline-flex h-10 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#1F4532] px-6 text-sm font-medium text-white hover:bg-[#173627] transition-colors"
                       />
                     }
                   >
@@ -443,6 +449,13 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
           </div>
         </div>
       </header>
+
+      {/* Reusable Book a Test Ride Popup */}
+      <TestRideModal
+        isOpen={testRideOpen}
+        onClose={() => setTestRideOpen(false)}
+        vehicles={vehicles}
+      />
     </>
   );
 }

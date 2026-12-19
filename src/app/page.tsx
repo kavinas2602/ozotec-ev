@@ -1,10 +1,11 @@
 'use client';
 
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import TestRideModal from '@/components/test-ride/TestRideModal';
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
 import CompareDock from './_components/CompareDock';
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import {
   Zap,
   ArrowUpRight,
@@ -210,6 +211,7 @@ const DEFAULT_ASSUMPTIONS = {
 export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [testRideOpen, setTestRideOpen] = useState(false);
 
   // Showcase section states (defaults to 'all' so both Scooters & Utilities rows show on mobile)
   const [selectedCategory, setSelectedCategory] =
@@ -495,7 +497,7 @@ export default function HomePage() {
               href={`/pricing?model=${vehicle.slug}`}
               className="inline-block text-[11px] sm:text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
             >
-              View pricing &amp; configurations
+              View pricing & configurations
             </Link>
 
             <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
@@ -578,8 +580,9 @@ export default function HomePage() {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-full h-11 justify-center bg-white/80"
-                  render={<Link href="/test-ride" />}
+                  type="button"
+                  onClick={() => setTestRideOpen(true)}
+                  className="w-full h-11 justify-center bg-white/80 cursor-pointer"
                 >
                   Book Test Ride
                 </Button>
@@ -665,8 +668,9 @@ export default function HomePage() {
 
                 <Button
                   variant="secondary"
-                  className="w-full h-11 justify-center bg-white/90 hover:bg-[#1F4532]"
-                  render={<Link href="/test-ride" />}
+                  type="button"
+                  onClick={() => setTestRideOpen(true)}
+                  className="w-full h-11 justify-center bg-white/90 hover:bg-[#1F4532] cursor-pointer"
                 >
                   Book Test Ride
                 </Button>
@@ -788,7 +792,8 @@ export default function HomePage() {
                   </button>
                 </div>
               </div>
-              </div>
+            </div>
+
             {/* FULL-SPAN POP-OUT & SLIDING PNG LAYER */}
             <div
               key={`png-${active.id}`}
@@ -947,8 +952,8 @@ export default function HomePage() {
               <span className="block">More life.</span>
             </h2>
             <p className="mt-4 text-sm text-[#9FAEA5] leading-relaxed max-w-md">
-              There&apos;s more to switching electric than a different way to
-              ride. It&apos;s a little more room for what matters.
+              There's more to switching electric than a different way to
+              ride. It's a little more room for what matters.
             </p>
             <div className="mt-6">
               <Button
@@ -1094,8 +1099,8 @@ export default function HomePage() {
                     <span className="block">More life.</span>
                   </h2>
                   <p className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-sm">
-                    There&apos;s more to switching electric than a different way
-                    to ride. It&apos;s a little more room for what matters.
+                    There's more to switching electric than a different way
+                    to ride. It's a little more room for what matters.
                   </p>
                   <div className="mt-8">
                     <Button
@@ -1139,7 +1144,7 @@ export default function HomePage() {
                             {pillar.number}
                           </span>
                           <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#6E947D]">
-                            / 03 &bull; {pillar.eyebrow}
+                            / 03 • {pillar.eyebrow}
                           </span>
                           <span className="ml-auto w-11 h-11 rounded-2xl bg-[#141F19] border border-[#24362C] text-[#52B788] inline-flex items-center justify-center">
                             <Icon className="w-5 h-5" />
@@ -1615,6 +1620,13 @@ export default function HomePage() {
         max={3}
         onRemove={toggleCompare}
         onClear={() => setCompareList([])}
+      />
+
+      <TestRideModal
+        isOpen={testRideOpen}
+        onClose={() => setTestRideOpen(false)}
+        defaultModel={active.name}
+        mode="test-ride"
       />
     </div>
   );

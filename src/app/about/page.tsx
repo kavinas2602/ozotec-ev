@@ -537,7 +537,7 @@ export default function AboutPage() {
                 Find your Ozotec
               </Link>
               <Link
-                href="/dealership"
+                href="/partner"
                 className="inline-flex items-center justify-center rounded-full border border-[#C9D3C5] bg-white px-6 py-3 text-[13px] font-semibold text-[#224130] transition hover:bg-[#F6F8F4]"
               >
                 Partner with us

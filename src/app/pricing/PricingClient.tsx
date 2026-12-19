@@ -1,5 +1,5 @@
 'use client';
-
+import QuoteModal from './QuoteModal';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -210,6 +210,7 @@ export default function PricingClient() {
   const [selectedModelId, setSelectedModelId] = useState<string>('flio-pro-v2');
   const [selectedVariantId, setSelectedVariantId] = useState<string>('graphene-48v');
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
   // Close configuration dropdown on outside click / Escape
   useEffect(() => {
@@ -291,10 +292,18 @@ export default function PricingClient() {
 
   const activeImage = activeVariant.imageUrl || activeModel.imageUrl;
 
+  const selectedConfigLabel = [
+    activeModel.name,
+    activeVariant.label.split(' · ')[0],
+    activeVariant.voltage,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   return (
     <div className="min-h-screen w-full bg-white text-[#101814]">
       {/* =================================================================
-          1. HERO BAND (SOFT SAGE CREAM)
+1. HERO BAND (SOFT SAGE CREAM)
          ================================================================= */}
       <section className="w-full bg-[#EFF3EC] border-b border-[#E1E7DC]">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-14 pb-10 sm:pt-20 sm:pb-12">
@@ -360,7 +369,7 @@ export default function PricingClient() {
       </section>
 
       {/* =================================================================
-          2. "A PRICE FOR YOUR PLANS." MODEL CONFIGURATOR
+2. "A PRICE FOR YOUR PLANS." MODEL CONFIGURATOR
          ================================================================= */}
       <section
         ref={configuratorRef}
@@ -532,16 +541,17 @@ export default function PricingClient() {
 
               {/* Actions */}
               <div className="mt-8 space-y-3.5">
-                <Link
-                  href={`/find-dealer?model=${encodeURIComponent(activeModel.slug)}`}
-                  className="flex w-full items-center justify-center rounded-full bg-[#1F4532] px-6 py-4 text-base font-medium text-white transition hover:bg-[#173628]"
+                <button
+                  type="button"
+                  onClick={() => setQuoteOpen(true)}
+                  className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1F4532] px-6 py-4 text-base font-medium text-white transition hover:bg-[#173628]"
                 >
                   Request an on-road quote
-                </Link>
+                </button>
 
                 <div className="flex flex-col items-center gap-1.5">
                   <Link
-                    href="/find-dealer"
+                    href="/findozo"
                     className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1F4532] hover:underline underline-offset-4"
                   >
                     <MapPin className="h-4 w-4" />
@@ -569,7 +579,7 @@ export default function PricingClient() {
       </section>
 
       {/* =================================================================
-          3. "MEET YOUR STARTING POINTS." 5-CARD GRID
+3. "MEET YOUR STARTING POINTS." 5-CARD GRID
          ================================================================= */}
       <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-8 pb-18 sm:pb-24">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -648,7 +658,7 @@ export default function PricingClient() {
       </section>
 
       {/* =================================================================
-          4. "FROM PUBLISHED PRICE TO YOUR QUOTE." BAND
+4. "FROM PUBLISHED PRICE TO YOUR QUOTE." BAND
          ================================================================= */}
       <section className="w-full bg-[#EFF3EC] border-y border-[#E1E7DC] py-18 sm:py-22">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
@@ -698,7 +708,7 @@ export default function PricingClient() {
       </section>
 
       {/* =================================================================
-          5. "A LITTLE MORE CLARITY." 3-CARD ROW
+5. "A LITTLE MORE CLARITY." 3-CARD ROW
          ================================================================= */}
       <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-18 pb-22 sm:pt-22 sm:pb-26">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5C6E63]">
@@ -769,6 +779,13 @@ export default function PricingClient() {
           </p>
         </footer>
       </section>
+
+      {/* Quote Request Modal */}
+      <QuoteModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        selectedConfig={selectedConfigLabel}
+      />
     </div>
   );
 }
