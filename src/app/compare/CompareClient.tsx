@@ -110,14 +110,14 @@ function CustomSelect({
     tone === 'subtle'
       ? open
         ? 'border-[#1F4532] bg-white text-[#1F4532] ring-2 ring-[#1F4532]/10'
-        : 'border-[#DCE5D8] bg-[#F5F8F3] text-[#355444] hover:border-[#1F4532]/40 hover:bg-white'
+        : 'border-[#DCE4D8] bg-[#EFF3EC] text-[#35483D] hover:border-[#1F4532]/40 hover:bg-white'
       : tone === 'empty'
         ? open
           ? 'border-[#1F4532] bg-white text-[#101814] ring-2 ring-[#1F4532]/10'
-          : 'border-[#CFD9CB] bg-white text-[#3E4C44] shadow-[0_2px_8px_-4px_rgba(16,24,20,0.12)] hover:border-[#1F4532]/50'
+          : 'border-[#CFD9CA] bg-white text-[#3E4C44] shadow-[0_2px_8px_-4px_rgba(16,24,20,0.12)] hover:border-[#1F4532]/50'
         : open
           ? 'border-[#1F4532] bg-white text-[#101814] ring-2 ring-[#1F4532]/10'
-          : 'border-[#CFD9CB] bg-white text-[#101814] shadow-[0_1px_3px_rgba(16,24,20,0.05)] hover:border-[#1F4532]/45';
+          : 'border-[#CFD9CA] bg-white text-[#101814] shadow-[0_1px_3px_rgba(16,24,20,0.05)] hover:border-[#1F4532]/45';
 
   return (
     <div
@@ -130,15 +130,15 @@ function CustomSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full min-w-0 items-center justify-between gap-1.5 rounded-xl border transition-all duration-150 cursor-pointer ${
+        className={`flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border transition-all duration-150 cursor-pointer ${
           tone === 'subtle'
-            ? 'px-2.5 sm:px-3 py-1.5 text-[11px] font-medium'
-            : 'px-2.5 sm:px-3 py-2 text-[12px] sm:text-[13px] font-medium'
+            ? 'px-3.5 py-2.5 text-xs sm:text-sm font-medium'
+            : 'px-3.5 py-2.5 text-sm sm:text-[15px] font-medium'
         } ${triggerStyles}`}
       >
         <span className="truncate">{activeOption?.label ?? placeholder}</span>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-[#5B6B62] transition-transform duration-200 ${
+          className={`h-4 w-4 shrink-0 text-[#5B6B62] transition-transform duration-200 ${
             open ? 'rotate-180 text-[#1F4532]' : ''
           }`}
         />
@@ -148,7 +148,7 @@ function CustomSelect({
         <div
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute top-[calc(100%+6px)] ${alignClass} w-[210px] max-w-[calc(100vw-2rem)] sm:w-full sm:min-w-[205px] max-h-64 overflow-y-auto rounded-2xl border border-[#D8E2D4] bg-white/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.22)] backdrop-blur-md`}
+          className={`absolute top-[calc(100%+6px)] ${alignClass} w-[230px] max-w-[calc(100vw-2rem)] sm:w-full sm:min-w-[220px] max-h-72 overflow-y-auto rounded-2xl border border-[#DCE4D8] bg-white/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.22)] backdrop-blur-md`}
         >
           {options.map((opt) => {
             const isSelected =
@@ -164,22 +164,22 @@ function CustomSelect({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left transition-colors cursor-pointer ${
+                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#EAF1E7] text-[#1F4532]'
-                    : 'text-[#222F28] hover:bg-[#F3F6F1]'
+                    ? 'bg-[#EFF3EC] text-[#1F4532]'
+                    : 'text-[#1E2B24] hover:bg-[#EFF3EC]/60'
                 }`}
               >
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block truncate text-[12px] sm:text-[13px] ${
+                    className={`block truncate text-sm ${
                       isSelected ? 'font-semibold' : 'font-medium'
                     }`}
                   >
                     {opt.label}
                   </span>
                   {opt.meta && (
-                    <span className="block truncate text-[10px] sm:text-[11px] font-normal tabular-nums text-[#67766E]">
+                    <span className="block truncate text-xs font-normal tabular-nums text-[#64736A]">
                       {opt.meta}
                     </span>
                   )}
@@ -287,66 +287,31 @@ function formatSpecValue(value: unknown): string {
 }
 
 // Fallback data used only while NEXT_PUBLIC_VEHICLES_API_URL is unset or unreachable.
+// Fallback data used only while NEXT_PUBLIC_VEHICLES_API_URL is unset or unreachable.
 const FALLBACK_VEHICLES: CompareVehicle[] = [
   {
-    id: 'bheem',
-    slug: 'bheem',
-    name: 'Bheem',
-    tagline: 'Built to carry your day.',
+    id: 'flio-pro',
+    slug: 'flio-pro',
+    name: 'Flio Pro',
+    tagline: 'Your everyday, electrified.',
     imageUrl: null,
     specs: {
-      madeFor: 'Utility riding',
-      idcRange: '215 km',
-      battery: '4 kWh LFP',
-      topSpeed: '65 km/h',
-      chargingTime: '4–6 hours',
-      ratedLoad: '200 kg',
-      rideModes: '4 modes',
-      startingMrp: '—',
+      madeFor: 'Everyday riding',
+      idcRange: '50–300 km',
+      battery: 'Graphene 48V',
+      topSpeed: '25 / 55 km/h',
+      chargingTime: '—',
+      ratedLoad: '—',
+      rideModes: '—',
+      startingMrp: '₹51,500',
     },
     variants: [
       {
-        id: 'smart-fixed',
-        label: 'Smart Fixed (4 kWh LFP)',
+        id: 'graphene-48v',
+        label: 'Flio Pro V2 · Graphene 48V',
         specs: {},
       },
     ],
-  },
-  {
-    id: 'bheem-lite',
-    slug: 'bheem-lite',
-    name: 'Bheem Lite',
-    tagline: 'Everyday electric utility.',
-    imageUrl: null,
-    specs: {
-      madeFor: 'Utility riding',
-      idcRange: '—',
-      battery: 'Smart Fixed',
-      topSpeed: '—',
-      chargingTime: '—',
-      ratedLoad: '—',
-      rideModes: '—',
-      startingMrp: '₹1,05,490',
-    },
-    variants: [{ id: 'smart-fixed', label: 'Smart Fixed', specs: {} }],
-  },
-  {
-    id: 'bheem-q7',
-    slug: 'bheem-q7',
-    name: 'Bheem Q7',
-    tagline: 'Higher-capacity utility riding.',
-    imageUrl: null,
-    specs: {
-      madeFor: 'Utility riding',
-      idcRange: '—',
-      battery: 'Smart Fixed',
-      topSpeed: '—',
-      chargingTime: '—',
-      ratedLoad: '—',
-      rideModes: '—',
-      startingMrp: '₹1,44,990',
-    },
-    variants: [{ id: 'smart-fixed', label: 'Smart Fixed', specs: {} }],
   },
   {
     id: 'flio-max',
@@ -385,31 +350,54 @@ const FALLBACK_VEHICLES: CompareVehicle[] = [
     variants: [{ id: 'graphene-60v', label: 'Graphene 60V', specs: {} }],
   },
   {
-    id: 'flio-pro',
-    slug: 'flio-pro',
-    name: 'Flio Pro',
-    tagline: 'Your everyday, electrified.',
+    id: 'bheem',
+    slug: 'bheem',
+    name: 'Bheem',
+    tagline: 'Built to carry your day.',
     imageUrl: null,
     specs: {
-      madeFor: 'Everyday riding',
-      idcRange: '50–300 km',
-      battery: 'Graphene 48V',
-      topSpeed: '25 / 55 km/h',
-      chargingTime: '—',
-      ratedLoad: '—',
-      rideModes: '—',
-      startingMrp: '₹51,500',
+      madeFor: 'Utility riding',
+      idcRange: '215 km',
+      battery: '4 kWh LFP',
+      topSpeed: '65 km/h',
+      chargingTime: '4–6 hours',
+      ratedLoad: '200 kg',
+      rideModes: '4 modes',
+      startingMrp: '—',
     },
     variants: [
       {
-        id: 'graphene-48v',
-        label: 'Flio Pro V2 · Graphene 48V',
+        id: 'smart-fixed',
+        label: 'Smart Fixed (4 kWh LFP)',
+        specs: {},
+      },
+    ],
+  },
+  {
+    id: 'bheem-2',
+    slug: 'bheem-2',
+    name: 'Bheem 2',
+    tagline: 'Built to carry more.',
+    imageUrl: null,
+    specs: {
+      madeFor: 'Utility riding',
+      idcRange: '—',
+      battery: 'Smart Fixed',
+      topSpeed: '—',
+      chargingTime: '—',
+      ratedLoad: '—',
+      rideModes: '—',
+      startingMrp: '—',
+    },
+    variants: [
+      {
+        id: 'smart-fixed',
+        label: 'Smart Fixed',
         specs: {},
       },
     ],
   },
 ];
-
 // Hydration-safe breakpoint hook: 2 columns below 768px, 3 columns at 768px+
 const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
 
@@ -460,20 +448,30 @@ export default function CompareClient() {
     getIsMobileSnapshot,
     getIsMobileServerSnapshot
   );
-  const maxVisibleSlots = isMobile ? 2 : 3;
+  const maxVisibleSlots = 3;
 
   const [vehicles, setVehicles] = useState<CompareVehicle[]>(FALLBACK_VEHICLES);
   const [loading, setLoading] = useState<boolean>(Boolean(VEHICLES_API_URL));
 
-  // Preserve all 3 slots in state so resizing mobile <-> desktop keeps the 3rd pick
-  const [slots, setSlots] = useState<(SlotSelection | null)[]>([
-    { slug: 'bheem', variantId: 'smart-fixed' },
-    null,
-    null,
-  ]);
+ // Read ?models= on initial client render so default 'bheem' never overwrites the URL
+  const [slots, setSlots] = useState<(SlotSelection | null)[]>(() => {
+    if (typeof window !== 'undefined') {
+      const raw = new URLSearchParams(window.location.search).get('models');
+      if (raw) {
+        const parsed = raw
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 3)
+          .map(parseSlotToken);
+
+        return [parsed[0] ?? null, parsed[1] ?? null, parsed[2] ?? null];
+      }
+    }
+    return [{ slug: 'bheem', variantId: 'smart-fixed' }, null, null];
+  });
   const [onlyDifferences, setOnlyDifferences] = useState<boolean>(false);
   const [urlHydrated, setUrlHydrated] = useState<boolean>(false);
-
   const findVehicle = useCallback(
     (slug: string) =>
       vehicles.find((v) => v.slug.toLowerCase() === slug.toLowerCase()) ?? null,
@@ -719,21 +717,21 @@ export default function CompareClient() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-white text-[#101814]">
-      <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 pt-8 pb-20 sm:pt-14 sm:pb-24">
+      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-10 pb-24 sm:pt-14 sm:pb-28">
         {/* ===============================================================
             1. EDITORIAL HEADER
            =============================================================== */}
         <header>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#355444]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
             A little clarity goes a long way
           </p>
 
-          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[58px] font-medium tracking-[-0.03em] leading-[1.04] text-[#101814]">
+          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.02] text-[#101814]">
             Your choices.
-            <span className="block text-[#677B69]">Side by side.</span>
+            <span className="block text-[#64736A]">Side by side.</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm sm:text-[15px] text-[#56635C]">
+          <p className="mt-4 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-[#55645B]">
             Compare a single configuration or up to {maxVisibleSlots} vehicles
             and variants side by side.
           </p>
@@ -742,8 +740,8 @@ export default function CompareClient() {
         {/* ===============================================================
             2. DIFFERENCES TOGGLE & COUNT BAR
            =============================================================== */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5EAE2] pb-5">
-          <div className="flex items-center gap-3">
+        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-[#E1E7DC] pb-5">
+          <div className="flex items-center gap-3.5">
             <button
               type="button"
               role="switch"
@@ -752,7 +750,7 @@ export default function CompareClient() {
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
                 onlyDifferences
                   ? 'border-[#1F4532] bg-[#1F4532]'
-                  : 'border-[#C5D1C1] bg-[#E8EFE5]'
+                  : 'border-[#CFD9CA] bg-[#EFF3EC]'
               }`}
             >
               <span
@@ -761,17 +759,17 @@ export default function CompareClient() {
                 }`}
               />
             </button>
-            <div className="text-xs sm:text-[13px] font-medium text-[#2A362F]">
+            <div className="text-sm sm:text-[15px] font-medium text-[#1F2924]">
               <span>Show differences only</span>
               {onlyDifferences && selectedCount < 2 && (
-                <span className="block sm:inline sm:ml-2 text-[11px] font-normal text-[#6E7C74]">
+                <span className="block sm:inline sm:ml-2 text-xs sm:text-sm font-normal text-[#64736A]">
                   (select 2+ to filter)
                 </span>
               )}
             </div>
           </div>
 
-          <p className="text-xs sm:text-[13px] tabular-nums text-[#5B6860]">
+          <p className="text-sm sm:text-[15px] tabular-nums text-[#55645B]">
             {selectedCount} of {maxVisibleSlots} selected
           </p>
         </div>
@@ -779,16 +777,16 @@ export default function CompareClient() {
         {/* ===============================================================
             3. SOFT SAGE SELECTOR STAGE (No overflow-hidden so menus float)
            =============================================================== */}
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 rounded-2xl border border-[#E2E8DF] bg-[#F2F5F0]">
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 rounded-3xl border border-[#DCE4D8] bg-[#EFF3EC]">
           {/* Intro Column — Desktop only */}
-          <div className="hidden lg:flex flex-col justify-center p-7 border-r border-[#E2E8DF] rounded-l-[15px]">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
+          <div className="hidden lg:flex flex-col justify-center p-8 border-r border-[#DCE4D8] rounded-l-[23px]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
               Your next ride
             </p>
-            <h2 className="mt-2.5 text-2xl font-medium tracking-[-0.02em] text-[#101814]">
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.025em] leading-[1.1] text-[#101814]">
               Find your fit.
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#5E6C64]">
+            <p className="mt-3 text-[15px] leading-relaxed text-[#55645B]">
               Different configurations.
               <br />
               One informed decision.
@@ -836,23 +834,23 @@ export default function CompareClient() {
 
             const cellBorderAndRadius =
               idx === 0
-                ? 'border-r border-[#E2E8DF] rounded-l-[15px] lg:rounded-none'
+                ? 'border-r border-[#DCE4D8] rounded-l-[23px] lg:rounded-none'
                 : idx === 1
-                  ? 'md:border-r md:border-[#E2E8DF] rounded-r-[15px] md:rounded-none'
-                  : 'rounded-r-[15px]';
+                  ? 'md:border-r md:border-[#DCE4D8] rounded-r-[23px] md:rounded-none'
+                  : 'rounded-r-[23px]';
 
             return (
               <div
                 key={idx}
                 className={`${
                   idx === 2 ? 'hidden md:flex' : 'flex'
-                } ${cellBorderAndRadius} min-w-0 flex-col justify-between p-2.5 sm:p-4 lg:p-5 min-h-[255px] sm:min-h-[290px] bg-white/45`}
+                } ${cellBorderAndRadius} min-w-0 flex-col justify-between p-4 sm:p-5 lg:p-6 min-h-[290px] sm:min-h-[330px] bg-white/50`}
               >
                 {vehicle && activeVariant ? (
                   <>
-                    <div className="min-w-0 space-y-2">
+                    <div className="min-w-0 space-y-2.5">
                       {/* Model Custom Dropdown + Remove button */}
-                      <div className="flex items-center gap-1.5 sm:gap-2">
+                      <div className="flex items-center gap-2">
                         <CustomSelect
                           ariaLabel={`Select model ${idx + 1}`}
                           value={vehicle.slug}
@@ -867,9 +865,9 @@ export default function CompareClient() {
                           type="button"
                           onClick={() => clearSlot(idx)}
                           aria-label={`Remove ${vehicle.name}`}
-                          className="inline-flex h-8 w-8 sm:h-[38px] sm:w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#DCE4D8] bg-white text-[#5B6860] shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition-colors hover:border-[#1F4532]/40 hover:bg-[#F5F8F3] hover:text-[#101814] cursor-pointer"
+                          className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#DCE4D8] bg-white text-[#55645B] shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition-colors hover:border-[#1F4532]/40 hover:bg-[#EFF3EC] hover:text-[#101814] cursor-pointer"
                         >
-                          <X className="h-3.5 w-3.5" />
+                          <X className="h-4 w-4" />
                         </button>
                       </div>
 
@@ -888,9 +886,9 @@ export default function CompareClient() {
                     </div>
 
                     {/* Clean Image Stage */}
-                    <div className="my-3.5 sm:my-4 flex h-24 sm:h-28 items-center justify-center">
+                    <div className="my-5 flex h-28 sm:h-32 items-center justify-center">
                       {loading && !previewImage ? (
-                        <Loader2 className="h-5 w-5 animate-spin text-[#1F4532]/50" />
+                        <Loader2 className="h-6 w-6 animate-spin text-[#1F4532]/50" />
                       ) : previewImage ? (
                         <img
                           src={previewImage}
@@ -898,11 +896,11 @@ export default function CompareClient() {
                           className="max-h-full max-w-full object-contain drop-shadow-[0_12px_16px_rgba(20,40,30,0.14)]"
                         />
                       ) : (
-                        <div className="flex h-20 sm:h-24 w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-[#E8EFE5]/75 to-[#F4F7F2]/60 px-2 text-center">
-                          <span className="max-w-full truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
+                        <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-[#E5ECE1]/80 to-[#EFF3EC]/70 px-3 text-center">
+                          <span className="max-w-full truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                             {vehicle.name}
                           </span>
-                          <span className="mt-0.5 max-w-full truncate text-[10px] text-[#7A8880]">
+                          <span className="mt-1 max-w-full truncate text-xs text-[#64736A]">
                             {activeVariant.label}
                           </span>
                         </div>
@@ -911,22 +909,22 @@ export default function CompareClient() {
 
                     <Link
                       href={`/vehicles/${vehicle.slug}`}
-                      className="inline-flex max-w-full items-center gap-1 text-[11px] sm:text-xs font-medium text-[#1F4532] underline underline-offset-4 decoration-[#1F4532]/40 hover:decoration-[#1F4532]"
+                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-[#1F4532] underline underline-offset-4 decoration-[#1F4532]/40 hover:decoration-[#1F4532]"
                     >
                       <span className="truncate">Explore {vehicle.name}</span>
-                      <ArrowUpRight className="h-3 w-3 shrink-0" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
                     </Link>
                   </>
                 ) : (
-                  <div className="flex h-full min-w-0 flex-col items-center justify-center text-center py-4 sm:py-6">
-                    <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#E3EBE0] text-[#1F4532]">
-                      <SlidersHorizontal className="h-4 w-4" />
+                  <div className="flex h-full min-w-0 flex-col items-center justify-center text-center py-6">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#DFE8DC] text-[#1F4532]">
+                      <SlidersHorizontal className="h-5 w-5" />
                     </span>
-                    <p className="mt-2.5 text-xs font-semibold text-[#101814]">
+                    <p className="mt-3 text-sm font-semibold text-[#101814]">
                       Add a vehicle
                     </p>
 
-                    <div className="mt-3 w-full min-w-0">
+                    <div className="mt-4 w-full min-w-0">
                       <CustomSelect
                         ariaLabel={`Choose vehicle ${idx + 1}`}
                         value=""
@@ -947,8 +945,8 @@ export default function CompareClient() {
         {/* ===============================================================
             4. CLEAN FLAT HORIZONTAL-LINE COMPARISON TABLE (Zero overflow)
            =============================================================== */}
-        <section className="mt-10 sm:mt-14">
-          <h2 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#101814]">
+        <section className="mt-14 sm:mt-16">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#101814]">
             {selectedCount === 1
               ? `${resolvedSelections[0].vehicle.name} specifications`
               : selectedCount > 1
@@ -957,16 +955,16 @@ export default function CompareClient() {
           </h2>
 
           {selectedCount === 0 ? (
-            <p className="mt-6 border-t border-[#E5EAE2] pt-6 text-sm text-[#647169]">
+            <p className="mt-6 border-t border-[#E1E7DC] pt-6 text-base text-[#64736A]">
               Select at least one vehicle above to view specifications.
             </p>
           ) : (
-            <table className="mt-5 w-full table-fixed border-collapse text-left">
+            <table className="mt-6 w-full table-fixed border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#D5DDD2]">
+                <tr className="border-b border-[#CFD9CA]">
                   <th
                     scope="col"
-                    className="w-[32%] sm:w-[200px] lg:w-[240px] py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-semibold text-[#101814]"
+                    className="w-[32%] sm:w-[220px] lg:w-[280px] py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#101814]"
                   >
                     Feature
                   </th>
@@ -974,10 +972,10 @@ export default function CompareClient() {
                     <th
                       key={`${sel.slotIdx}-${sel.vehicle.slug}-${sel.variant.id}`}
                       scope="col"
-                      className="py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-semibold text-[#101814] break-words"
+                      className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#101814] break-words"
                     >
                       <span>{sel.vehicle.name}</span>
-                      <span className="mt-0.5 block text-[10px] sm:text-[11px] font-normal leading-snug text-[#647169] break-words">
+                      <span className="mt-0.5 block text-xs sm:text-sm font-normal leading-snug text-[#64736A] break-words">
                         {sel.variant.label}
                       </span>
                     </th>
@@ -989,7 +987,7 @@ export default function CompareClient() {
                   <tr>
                     <td
                       colSpan={selectedCount + 1}
-                      className="py-8 text-xs sm:text-sm text-[#647169]"
+                      className="py-10 text-sm sm:text-base text-[#64736A]"
                     >
                       All specifications match across the selected
                       configurations.
@@ -999,18 +997,18 @@ export default function CompareClient() {
                   visibleRows.map((row) => (
                     <tr
                       key={row.key}
-                      className="border-b border-[#E6EBE4] transition-colors hover:bg-[#F7FAF5]"
+                      className="border-b border-[#E1E7DC] transition-colors hover:bg-[#EFF3EC]/60"
                     >
                       <th
                         scope="row"
-                        className="py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-normal text-[#1F2924] break-words"
+                        className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-normal text-[#1F2924] break-words"
                       >
                         {row.label}
                       </th>
                       {resolvedSelections.map((sel) => (
                         <td
                           key={`${sel.slotIdx}-${row.key}`}
-                          className="py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-normal tabular-nums text-[#2A352F] break-words"
+                          className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-medium tabular-nums text-[#101814] break-words"
                         >
                           {formatSpecValue(sel.specs[row.key])}
                         </td>

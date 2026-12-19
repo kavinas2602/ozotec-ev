@@ -2,7 +2,7 @@
 
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
-
+import CompareDock from './_components/CompareDock';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import {
@@ -363,10 +363,22 @@ export default function HomePage() {
       : SHOWCASE_VEHICLES.filter((v) => v.category === selectedCategory);
 
   const toggleCompare = (slug: string) => {
-    setCompareList((prev) =>
-      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
-    );
+    setCompareList((prev) => {
+      if (prev.includes(slug)) {
+        return prev.filter((item) => item !== slug);
+      }
+      if (prev.length >= 3) {
+        return prev; // max 3 vehicles
+      }
+      return [...prev, slug];
+    });
   };
+  const compareDockItems = SHOWCASE_VEHICLES.filter((v) =>
+    compareList.includes(v.slug)
+  ).map((v) => ({
+    slug: v.slug,
+    name: v.name,
+  }));
 
   const renderShowcaseCard = (vehicle: ShowcaseVehicle) => {
     const selectedSwatchIdx = activeSwatches[vehicle.id] ?? 0;
@@ -1598,6 +1610,12 @@ export default function HomePage() {
 
       <OwnershipConfidence />
       <TestRideBanner />
+      <CompareDock
+        selected={compareDockItems}
+        max={3}
+        onRemove={toggleCompare}
+        onClear={() => setCompareList([])}
+      />
     </div>
   );
 }

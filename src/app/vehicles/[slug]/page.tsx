@@ -36,7 +36,7 @@ export default function VehicleDetailPage({
     <Suspense
       fallback={
         <div className="min-h-screen w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-          <div className="h-[460px] w-full rounded-2xl bg-[#F3F6F1] animate-pulse" />
+          <div className="h-[460px] w-full rounded-2xl bg-[#EFF3EC] animate-pulse" />
         </div>
       }
     >

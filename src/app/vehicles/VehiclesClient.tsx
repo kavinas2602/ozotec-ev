@@ -1,4 +1,5 @@
 'use client';
+import CompareDock from '@/app/_components/CompareDock';
 import ConsentCheckboxes from "@/components/shell/ConsentCheckboxes";
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -100,10 +101,16 @@ const closeTestRideModal = () => {
     [vehicles, selectedCompare]
   );
 
-  const toggleCompare = (slug: string) => {
-    setSelectedCompare((prev) =>
-      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
-    );
+ const toggleCompare = (slug: string) => {
+    setSelectedCompare((prev) => {
+      if (prev.includes(slug)) {
+        return prev.filter((item) => item !== slug);
+      }
+      if (prev.length >= 3) {
+        return prev;
+      }
+      return [...prev, slug];
+    });
   };
 
   const renderVehicleCard = (vehicle: VehicleCardItem) => {
@@ -780,8 +787,10 @@ const closeTestRideModal = () => {
                   )}
 
                   {/* Step 3: Review */}
+                 
                   {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
+                    <div className="space-y-5">
+                      <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
                       <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
                         <span className="text-[#5C6955]">Vehicle</span>
                         <span className="font-medium text-[#1D2823]">{form.vehicle}</span>
@@ -804,6 +813,14 @@ const closeTestRideModal = () => {
                         <span className="text-[#5C6955]">Phone</span>
                         <span className="font-medium text-[#1D2823]">{form.phone || "—"}</span>
                       </div>
+                    </div>
+                    <ConsentCheckboxes
+                        agreeContact={form.agreeContact}
+                        agreeOffers={form.agreeOffers}
+                        onChange={(field, value) =>
+                          setForm((prev) => ({ ...prev, [field]: value }))
+                        }
+                      />
                     </div>
                   )}
 
@@ -836,6 +853,15 @@ const closeTestRideModal = () => {
           </div>
         </div>
       )}
+      <CompareDock
+        selected={comparedVehicles.map((v) => ({
+          slug: v.slug,
+          name: v.name,
+        }))}
+        max={3}
+        onRemove={toggleCompare}
+        onClear={() => setSelectedCompare([])}
+      />
     </div>
   );
 }

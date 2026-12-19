@@ -222,7 +222,7 @@ function VariantDropdown({
   if (!active) return null;
 
   return (
-    <div ref={containerRef} className="relative w-full sm:w-[290px]">
+    <div ref={containerRef} className="relative w-full sm:w-[300px]">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -231,11 +231,11 @@ function VariantDropdown({
         className={`w-full flex items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 text-left transition-all cursor-pointer ${
           open
             ? 'border-[#1F4532] ring-2 ring-[#1F4532]/10'
-            : 'border-[#CFD9CB] hover:border-[#1F4532]/60'
+            : 'border-[#CFD9CA] hover:border-[#1F4532]/60'
         }`}
       >
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#101814] truncate">
+          <p className="text-[15px] font-medium text-[#101814] truncate">
             {active.name}
           </p>
           <p className="text-xs text-[#64736A] truncate tabular-nums">
@@ -243,7 +243,7 @@ function VariantDropdown({
           </p>
         </div>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 text-[#5B6B62] transition-transform duration-200 ${
+          className={`w-4 h-4 shrink-0 text-[#5D6C63] transition-transform duration-200 ${
             open ? 'rotate-180 text-[#1F4532]' : ''
           }`}
         />
@@ -252,7 +252,7 @@ function VariantDropdown({
       <div
         role="listbox"
         aria-label="Select variant"
-        className={`absolute z-30 mt-2 w-full rounded-2xl border border-[#D8E2D4] bg-white/95 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.2)] backdrop-blur-md overflow-hidden transition-all duration-200 origin-top ${
+        className={`absolute z-30 mt-2 w-full rounded-2xl border border-[#DCE4D8] bg-white/95 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.2)] backdrop-blur-md overflow-hidden transition-all duration-200 origin-top ${
           align === 'right' ? 'right-0' : 'left-0'
         } ${
           open
@@ -275,8 +275,8 @@ function VariantDropdown({
                   }}
                   className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#EAF1E7] text-[#1F4532]'
-                      : 'text-[#222F28] hover:bg-[#F3F6F1]'
+                      ? 'bg-[#EFF3EC] text-[#1F4532]'
+                      : 'text-[#1E2B24] hover:bg-[#EFF3EC]/60'
                   }`}
                 >
                   <div className="min-w-0">
@@ -287,7 +287,7 @@ function VariantDropdown({
                     >
                       {variant.name}
                     </p>
-                    <p className="text-xs text-[#67766E] truncate">
+                    <p className="text-xs text-[#66756C] truncate">
                       {[variant.range, variant.battery]
                         .filter(Boolean)
                         .join(' • ')}
@@ -374,10 +374,14 @@ export default function VehicleDetailClient({
 
     const orderedKeys = Array.from(normalized.keys()).sort((a, b) => {
       const idxA = PREFERRED_SPEC_ORDER.findIndex(
-        (k) => k.toLowerCase() === a.toLowerCase() || k.toLowerCase() === formatSpecLabel(a).toLowerCase()
+        (k) =>
+          k.toLowerCase() === a.toLowerCase() ||
+          k.toLowerCase() === formatSpecLabel(a).toLowerCase()
       );
       const idxB = PREFERRED_SPEC_ORDER.findIndex(
-        (k) => k.toLowerCase() === b.toLowerCase() || k.toLowerCase() === formatSpecLabel(b).toLowerCase()
+        (k) =>
+          k.toLowerCase() === b.toLowerCase() ||
+          k.toLowerCase() === formatSpecLabel(b).toLowerCase()
       );
       if (idxA !== -1 && idxB !== -1) return idxA - idxB;
       if (idxA !== -1) return -1;
@@ -407,7 +411,7 @@ export default function VehicleDetailClient({
   const hasPanoramicHero = Boolean(vehicle.heroImage);
   const heroDisplayImage = vehicle.heroImage ?? galleryImages[safeSlideIdx] ?? null;
 
-  // Signature design band image & text (fully dynamic, never hardcodes Flio copy onto Bheem)
+  // Signature design band image & text
   const designImage =
     vehicle.designImage ??
     (galleryImages.length > 1 ? galleryImages[1] : galleryImages[0] ?? null);
@@ -445,11 +449,11 @@ export default function VehicleDetailClient({
 
   return (
     <div className="min-h-screen bg-white text-[#101814] overflow-x-clip">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pt-8">
+      <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-20 sm:pt-8">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-[#64736A] mb-5"
+          className="flex items-center gap-2 text-xs sm:text-sm text-[#64736A] mb-5"
         >
           <Link href="/" className="hover:text-[#1F4532] transition-colors">
             Home
@@ -466,13 +470,13 @@ export default function VehicleDetailClient({
         </nav>
 
         {/* ===============================================================
-            1. PANORAMIC EDITORIAL HERO (Matches PDF atmospheric layout)
+            1. PANORAMIC EDITORIAL HERO
            =============================================================== */}
         <section
           className={`relative w-full overflow-hidden rounded-3xl ${
             hasPanoramicHero
               ? 'min-h-[380px] sm:min-h-[480px] lg:min-h-[560px] bg-[#16261E]'
-              : 'min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] bg-[#F2F5F0]'
+              : 'min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] bg-[#EFF3EC]'
           }`}
         >
           {hasPanoramicHero && heroDisplayImage ? (
@@ -491,7 +495,7 @@ export default function VehicleDetailClient({
             <>
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[72px] sm:text-[130px] lg:text-[180px] font-bold uppercase tracking-[0.08em] text-[#1F4532]/[0.06] leading-none whitespace-nowrap"
+                className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[72px] sm:text-[130px] lg:text-[180px] font-medium uppercase tracking-[0.08em] text-[#1F4532]/[0.06] leading-none whitespace-nowrap"
               >
                 {vehicle.watermark}
               </span>
@@ -510,10 +514,10 @@ export default function VehicleDetailClient({
 
           {/* Top-left series pill */}
           <span
-            className={`absolute top-5 left-5 sm:top-7 sm:left-7 z-10 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+            className={`absolute top-5 left-5 sm:top-7 sm:left-7 z-10 rounded-full px-3.5 py-1 text-xs font-medium tracking-[0.06em] ${
               hasPanoramicHero
                 ? 'border border-white/25 bg-black/25 text-white backdrop-blur-sm'
-                : 'border border-[#DCE4D8] bg-white/90 text-[#4E6455]'
+                : 'border border-[#CFD9CA] bg-white/95 text-[#35483D]'
             }`}
           >
             {vehicle.badge}
@@ -523,8 +527,8 @@ export default function VehicleDetailClient({
           <div className="absolute bottom-6 left-5 right-5 sm:bottom-8 sm:left-8 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
             <div>
               <p
-                className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${
-                  hasPanoramicHero ? 'text-[#DCE8DA]' : 'text-[#4E6455]'
+                className={`text-xs font-semibold uppercase tracking-[0.14em] ${
+                  hasPanoramicHero ? 'text-[#DCE8DA]' : 'text-[#4C6155]'
                 }`}
               >
                 {vehicle.category === 'utility'
@@ -532,7 +536,7 @@ export default function VehicleDetailClient({
                   : 'Designed around every journey'}
               </p>
               <h1
-                className={`mt-1.5 text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.03em] leading-[0.98] ${
+                className={`mt-1.5 text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.02] ${
                   hasPanoramicHero ? 'text-white' : 'text-[#101814]'
                 }`}
               >
@@ -566,7 +570,7 @@ export default function VehicleDetailClient({
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous image"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full border border-[#DCE4D8] bg-white/90 text-[#223128] flex items-center justify-center hover:border-[#1F4532] hover:text-[#1F4532] transition-colors cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full border border-[#DCE4D8] bg-white/90 text-[#1F4532] flex items-center justify-center hover:border-[#1F4532] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -574,7 +578,7 @@ export default function VehicleDetailClient({
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next image"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full border border-[#DCE4D8] bg-white/90 text-[#223128] flex items-center justify-center hover:border-[#1F4532] hover:text-[#1F4532] transition-colors cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full border border-[#DCE4D8] bg-white/90 text-[#1F4532] flex items-center justify-center hover:border-[#1F4532] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -585,12 +589,12 @@ export default function VehicleDetailClient({
         {/* ===============================================================
             2. OVERVIEW + VARIANT SELECTOR + PRIMARY ACTIONS
            =============================================================== */}
-        <section className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-b border-[#E5EAE2] pb-12">
+        <section className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-b border-[#E1E7DC] pb-12">
           <div className="lg:col-span-7">
-            <p className="text-lg sm:text-xl font-medium text-[#355444]">
+            <p className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[#1F4532]">
               {vehicle.tagline}
             </p>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#55635B] max-w-2xl">
+            <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#55645B] max-w-2xl">
               {vehicle.description}
             </p>
 
@@ -599,9 +603,9 @@ export default function VehicleDetailClient({
                 {vehicle.highlights.slice(0, 3).map((item) => (
                   <li
                     key={item.title}
-                    className="flex items-start gap-2 text-xs sm:text-sm text-[#2A3830]"
+                    className="flex items-start gap-2 text-sm text-[#2A3830]"
                   >
-                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#4E6455] mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1F4532] mt-0.5" />
                     <span>{item.title}</span>
                   </li>
                 ))}
@@ -609,15 +613,15 @@ export default function VehicleDetailClient({
             )}
           </div>
 
-          <div className="lg:col-span-5 lg:border-l lg:border-[#E5EAE2] lg:pl-10">
+          <div className="lg:col-span-5 lg:border-l lg:border-[#E1E7DC] lg:pl-10">
             {variants.length > 0 && (
               <div className="mb-5">
-                <div className="flex items-center justify-between gap-2 mb-2 max-w-[290px]">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B6B62]">
+                <div className="flex items-center justify-between gap-2 mb-2 max-w-[300px]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C6E63]">
                     Select variant
                   </p>
                   {activeVariant?.price && (
-                    <span className="text-[11px] text-[#6B7971]">Est. MRP</span>
+                    <span className="text-xs text-[#64736A]">Est. MRP</span>
                   )}
                 </div>
 
@@ -636,24 +640,24 @@ export default function VehicleDetailClient({
                     ? `&variant=${encodeURIComponent(activeVariant.name)}`
                     : ''
                 }`}
-                className="flex-1 sm:flex-none sm:min-w-[200px] inline-flex h-11 items-center justify-center rounded-full bg-[#1F4532] px-6 text-sm font-medium text-white hover:bg-[#173627] transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none sm:min-w-[200px] inline-flex h-12 items-center justify-center rounded-full bg-[#1F4532] px-6 text-[15px] font-medium text-white hover:bg-[#173628] transition-colors whitespace-nowrap"
               >
                 Book a test ride
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-[#CFD9CB] bg-white px-5 text-sm font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#CFD9CA] bg-white px-5 text-[15px] font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap"
               >
                 View pricing
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-6 text-xs font-medium text-[#4C5C53]">
+            <div className="mt-5 flex flex-wrap items-center gap-6 text-sm font-medium text-[#4C5C53]">
               <Link
                 href={compareHref}
                 className="inline-flex items-center gap-1.5 hover:text-[#1F4532] transition-colors"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <SlidersHorizontal className="w-4 h-4" />
                 Add to compare
               </Link>
               {vehicle.brochureUrl && (
@@ -663,7 +667,7 @@ export default function VehicleDetailClient({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-[#1F4532] transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-4 h-4" />
                   Brochure PDF
                 </a>
               )}
@@ -672,24 +676,15 @@ export default function VehicleDetailClient({
         </section>
 
         {/* ===============================================================
-            3. SHADES 3-CARD DEPTH CAROUSEL (Matches PDF repeated watermark)
+            3. SHADES 3-CARD DEPTH CAROUSEL
            =============================================================== */}
         {colorCount > 0 && (
-          <section className="relative mt-20 py-16 sm:py-24 rounded-3xl bg-[#F6F8F5] overflow-hidden px-4 sm:px-10">
-            {/* Faint stacked watermark strip behind heading */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-4 left-0 right-0 flex flex-col items-center leading-[0.88] text-[64px] sm:text-[108px] lg:text-[132px] font-bold tracking-[0.14em] text-[#1F4532]/[0.04]"
-            >
-              <span>SHADES</span>
-              <span>SHADES</span>
-            </div>
-
+          <section className="relative mt-20 py-16 sm:py-24 rounded-3xl bg-[#EFF3EC] overflow-hidden px-4 sm:px-10">
             <div className="relative z-10 text-center max-w-2xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#101814]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-medium tracking-[-0.025em] text-[#101814]">
                 Choose your shade
               </h2>
-              <p className="mt-2 text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#5D6D63]">
+              <p className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#4C6155]">
                 Ozotec {vehicle.name}
               </p>
             </div>
@@ -741,14 +736,14 @@ export default function VehicleDetailClient({
                   >
                     <div className="p-6 sm:p-8 z-10">
                       <p
-                        className={`text-2xl sm:text-3xl font-bold uppercase tracking-wide leading-tight ${
+                        className={`text-2xl sm:text-3xl font-medium uppercase tracking-wide leading-tight ${
                           lightSurface ? 'text-[#101814]' : 'text-white'
                         }`}
                       >
                         {vehicle.name}
                       </p>
                       <p
-                        className={`mt-1.5 text-xs font-medium uppercase tracking-[0.18em] transition-opacity duration-300 ${
+                        className={`mt-1.5 text-xs font-medium uppercase tracking-[0.16em] transition-opacity duration-300 ${
                           isCenter ? 'opacity-100' : 'opacity-0'
                         } ${
                           lightSurface ? 'text-[#2D3C33]' : 'text-white/90'
@@ -777,7 +772,7 @@ export default function VehicleDetailClient({
                   type="button"
                   onClick={prevShade}
                   aria-label="Previous shade"
-                  className="h-11 w-11 shrink-0 rounded-full border border-[#CFD9CB] bg-white flex items-center justify-center text-[#2A3830] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors cursor-pointer"
+                  className="h-11 w-11 shrink-0 rounded-full border border-[#CFD9CB] bg-white flex items-center justify-center text-[#1F4532] hover:border-[#1F4532] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -813,7 +808,7 @@ export default function VehicleDetailClient({
                         className={`text-xs max-w-[80px] text-center leading-tight ${
                           isActive
                             ? 'font-semibold text-[#101814]'
-                            : 'text-[#64736A]'
+                            : 'text-[#55645B]'
                         }`}
                       >
                         {color.name.split(' ')[0]}
@@ -828,7 +823,7 @@ export default function VehicleDetailClient({
                   type="button"
                   onClick={nextShade}
                   aria-label="Next shade"
-                  className="h-11 w-11 shrink-0 rounded-full border border-[#CFD9CB] bg-white flex items-center justify-center text-[#2A3830] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors cursor-pointer"
+                  className="h-11 w-11 shrink-0 rounded-full border border-[#CFD9CB] bg-white flex items-center justify-center text-[#1F4532] hover:border-[#1F4532] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -843,25 +838,25 @@ export default function VehicleDetailClient({
         {(designImage || vehicle.highlights.length > 0) && (
           <section className="mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E6455]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                 {vehicle.designEyebrow ?? 'Signature design'}
               </p>
-              <h2 className="mt-2.5 text-3xl sm:text-4xl font-semibold tracking-tight text-[#101814] leading-[1.1]">
+              <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#101814] leading-[1.1]">
                 {designTitle}
               </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#55635B]">
+              <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#55645B]">
                 {designDescription}
               </p>
 
               {vehicle.highlights.length > 1 && (
-                <div className="mt-6 divide-y divide-[#E5EAE2] border-t border-b border-[#E5EAE2]">
+                <div className="mt-6 divide-y divide-[#E1E7DC] border-t border-b border-[#E1E7DC]">
                   {vehicle.highlights.slice(0, 3).map((item) => (
                     <div key={item.title} className="py-3.5">
-                      <p className="text-sm font-semibold text-[#101814]">
+                      <p className="text-[15px] font-medium text-[#101814]">
                         {item.title}
                       </p>
                       {item.description && (
-                        <p className="mt-0.5 text-xs sm:text-sm text-[#607067]">
+                        <p className="mt-0.5 text-sm text-[#55645B]">
                           {item.description}
                         </p>
                       )}
@@ -871,10 +866,10 @@ export default function VehicleDetailClient({
               )}
             </div>
 
-            <div className="lg:col-span-7 relative aspect-[16/10] w-full rounded-3xl bg-[#F2F5F0] overflow-hidden flex items-center justify-center p-8 sm:p-12">
+            <div className="lg:col-span-7 relative aspect-[16/10] w-full rounded-3xl bg-[#EFF3EC] overflow-hidden flex items-center justify-center p-8 sm:p-12">
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute bottom-4 right-6 text-6xl sm:text-8xl font-bold uppercase tracking-[0.12em] text-[#1F4532]/[0.06] leading-none"
+                className="pointer-events-none select-none absolute bottom-4 right-6 text-6xl sm:text-8xl font-medium uppercase tracking-[0.12em] text-[#1F4532]/[0.06] leading-none"
               >
                 {vehicle.watermark}
               </span>
@@ -896,16 +891,16 @@ export default function VehicleDetailClient({
         {/* ===============================================================
             5. WHAT COULD YOU SAVE? (Flat Interactive Fuel Estimator)
            =============================================================== */}
-        <section className="mt-20 rounded-3xl border border-[#E2E8DF] bg-[#F4F7F2] p-6 sm:p-10 lg:p-12">
+        <section className="mt-20 rounded-3xl border border-[#DCE4D8] bg-[#EFF3EC] p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E6455]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                 Running cost estimator
               </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#101814]">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#101814]">
                 What could you save?
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#56655C]">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-[#55645B]">
                 Adjust your daily ride and local fuel rate to compare yearly
                 petrol spend against charging {vehicle.name}.
               </p>
@@ -914,9 +909,9 @@ export default function VehicleDetailClient({
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-[#2A3830]">
+                  <div className="flex justify-between text-sm font-medium text-[#2A3830]">
                     <label htmlFor="daily-km">Daily distance</label>
-                    <span className="tabular-nums font-semibold">
+                    <span className="tabular-nums font-semibold text-[#101814]">
                       {dailyKm} km
                     </span>
                   </div>
@@ -933,9 +928,9 @@ export default function VehicleDetailClient({
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-[#2A3830]">
+                  <div className="flex justify-between text-sm font-medium text-[#2A3830]">
                     <label htmlFor="petrol-mileage">Mileage (km/litre)</label>
-                    <span className="tabular-nums font-semibold">
+                    <span className="tabular-nums font-semibold text-[#101814]">
                       {petrolMileage} km/L
                     </span>
                   </div>
@@ -953,7 +948,7 @@ export default function VehicleDetailClient({
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <label className="block">
-                    <span className="text-[11px] text-[#5B6B62]">
+                    <span className="text-xs text-[#55645B]">
                       Petrol (₹/L)
                     </span>
                     <input
@@ -964,11 +959,11 @@ export default function VehicleDetailClient({
                       onChange={(e) =>
                         setPetrolPrice(Math.max(1, Number(e.target.value) || 0))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#CFD9CB] bg-white px-3 py-2 text-xs font-semibold tabular-nums text-[#101814] focus:border-[#1F4532] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#CFD9CA] bg-white px-3 py-2 text-sm font-semibold tabular-nums text-[#101814] focus:border-[#1F4532] focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[11px] text-[#5B6B62]">
+                    <span className="text-xs text-[#55645B]">
                       EV cost (₹/km)
                     </span>
                     <input
@@ -979,7 +974,7 @@ export default function VehicleDetailClient({
                       onChange={(e) =>
                         setEvCostPerKm(Math.max(0, Number(e.target.value) || 0))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#CFD9CB] bg-white px-3 py-2 text-xs font-semibold tabular-nums text-[#101814] focus:border-[#1F4532] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#CFD9CA] bg-white px-3 py-2 text-sm font-semibold tabular-nums text-[#101814] focus:border-[#1F4532] focus:outline-none"
                     />
                   </label>
                 </div>
@@ -987,24 +982,24 @@ export default function VehicleDetailClient({
 
               <div className="flex flex-col justify-between rounded-2xl bg-white border border-[#DCE4D8] p-5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4E6455]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                     {yearlyDifference >= 0
                       ? 'Estimated yearly savings'
                       : 'Estimated yearly difference'}
                   </p>
-                  <p className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-[#1F4532]">
+                  <p className="mt-2 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] tabular-nums text-[#1F4532]">
                     {formatInr(Math.abs(yearlyDifference))}
                   </p>
                 </div>
 
-                <dl className="mt-6 space-y-2.5 border-t border-[#E5EAE2] pt-4 text-xs sm:text-sm">
-                  <div className="flex justify-between gap-2 text-[#5B6B62]">
+                <dl className="mt-6 space-y-2.5 border-t border-[#E1E7DC] pt-4 text-sm">
+                  <div className="flex justify-between gap-2 text-[#55645B]">
                     <dt>Petrol / year</dt>
                     <dd className="font-semibold tabular-nums text-[#101814]">
                       {formatInr(yearlyPetrolCost)}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2 text-[#5B6B62]">
+                  <div className="flex justify-between gap-2 text-[#55645B]">
                     <dt>Electric / year</dt>
                     <dd className="font-semibold tabular-nums text-[#1F4532]">
                       {formatInr(yearlyEvCost)}
@@ -1017,16 +1012,16 @@ export default function VehicleDetailClient({
         </section>
 
         {/* ===============================================================
-            6. FLAT HORIZONTAL-LINE SPECIFICATION TABLE (Same style as /compare)
+            6. FLAT HORIZONTAL-LINE SPECIFICATION TABLE
            =============================================================== */}
         {specRows.length > 0 && (
           <section className="mt-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E6455]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                   Technical specifications
                 </p>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#101814]">
+                <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#101814]">
                   {activeVariant
                     ? `${vehicle.name} · ${activeVariant.name}`
                     : `${vehicle.name} specifications`}
@@ -1044,24 +1039,26 @@ export default function VehicleDetailClient({
                 )}
                 <Link
                   href={compareHref}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#CFD9CB] bg-white px-4 text-xs font-medium text-[#1F2F26] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#CFD9CA] bg-white px-5 text-sm font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <SlidersHorizontal className="w-4 h-4" />
                   Compare side by side
                 </Link>
               </div>
             </div>
 
             {topSpecs.length > 0 && (
-              <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-[#E2E8DF] overflow-hidden divide-x divide-y lg:divide-y-0 divide-[#E2E8DF] bg-[#FAFBF9]">
+              <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-[#DCE4D8] overflow-hidden divide-x divide-y lg:divide-y-0 divide-[#DCE4D8] bg-[#EFF3EC]/45">
                 {topSpecs.map((spec) => (
                   <div key={spec.key} className="p-5 sm:p-6">
-                    <p className="text-xs text-[#64736A]">{spec.label}</p>
-                    <p className="mt-2.5 text-lg sm:text-2xl font-semibold tabular-nums text-[#101814]">
+                    <p className="text-xs sm:text-sm text-[#55645B]">
+                      {spec.label}
+                    </p>
+                    <p className="mt-2.5 text-xl sm:text-2xl font-semibold tabular-nums text-[#101814]">
                       {spec.value}
                     </p>
                     {spec.note && (
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#6B7971]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#64736A]">
                         {spec.note}
                       </p>
                     )}
@@ -1072,20 +1069,20 @@ export default function VehicleDetailClient({
 
             <table className="mt-8 w-full table-fixed border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#D5DDD2]">
+                <tr className="border-b border-[#CFD9CA]">
                   <th
                     scope="col"
-                    className="w-[38%] sm:w-[240px] lg:w-[300px] py-3 pr-3 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-semibold text-[#101814]"
+                    className="w-[38%] sm:w-[240px] lg:w-[300px] py-3.5 pr-3 sm:pr-6 align-top text-sm font-semibold text-[#101814]"
                   >
                     Feature
                   </th>
                   <th
                     scope="col"
-                    className="py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-semibold text-[#101814] break-words"
+                    className="py-3.5 pr-2 sm:pr-6 align-top text-sm font-semibold text-[#101814] break-words"
                   >
                     <span>{vehicle.name}</span>
                     {activeVariant && (
-                      <span className="mt-0.5 block text-[10px] sm:text-[11px] font-normal leading-snug text-[#647169] break-words">
+                      <span className="mt-0.5 block text-xs font-normal leading-snug text-[#64736A] break-words">
                         {activeVariant.name}
                       </span>
                     )}
@@ -1096,15 +1093,15 @@ export default function VehicleDetailClient({
                 {specRows.map((row) => (
                   <tr
                     key={row.key}
-                    className="border-b border-[#E6EBE4] transition-colors hover:bg-[#F7FAF5]"
+                    className="border-b border-[#E1E7DC] transition-colors hover:bg-[#EFF3EC]/60"
                   >
                     <th
                       scope="row"
-                      className="py-3 pr-3 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-normal text-[#1F2924] break-words"
+                      className="py-3.5 pr-3 sm:pr-6 align-top text-sm font-normal text-[#1F2924] break-words"
                     >
                       {row.label}
                     </th>
-                    <td className="py-3 pr-2 sm:py-3.5 sm:pr-6 align-top text-[12px] sm:text-sm font-normal tabular-nums text-[#2A352F] break-words">
+                    <td className="py-3.5 pr-2 sm:pr-6 align-top text-sm font-normal tabular-nums text-[#2A352F] break-words">
                       <span className="font-medium text-[#101814]">
                         {row.value}
                       </span>
@@ -1124,23 +1121,23 @@ export default function VehicleDetailClient({
         {/* ===============================================================
             7. 3-COLUMN OWNERSHIP INFO STRIP
            =============================================================== */}
-        <section className="mt-16 rounded-2xl bg-[#F3F6F1] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <section className="mt-16 rounded-2xl bg-[#EFF3EC] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           {INFO_STRIP_ITEMS.map(
             ({ icon: Icon, title, description, linkLabel, href }) => (
               <div key={title} className="flex flex-col">
-                <Icon className="w-5 h-5 text-[#4E6455]" />
+                <Icon className="w-5 h-5 text-[#1F4532]" />
                 <h3 className="mt-4 text-base font-semibold text-[#101814]">
                   {title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#56655C]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#55645B]">
                   {description}
                 </p>
                 <Link
                   href={href}
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#1F4532] underline underline-offset-4 hover:text-[#173627] self-start"
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#1F4532] underline underline-offset-4 hover:text-[#173628] self-start"
                 >
                   <span>{linkLabel}</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             )
@@ -1154,20 +1151,20 @@ export default function VehicleDetailClient({
           <section className="mt-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E6455]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4C6155]">
                   Keep exploring
                 </p>
-                <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#101814]">
-                  There&apos;s more than one way to go electric.
+                <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#101814]">
+                  There's more than one way to go electric.
                 </h2>
               </div>
 
               <Link
                 href="/compare"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#CFD9CB] bg-white px-5 text-sm font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap self-start sm:self-auto"
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#CFD9CA] bg-white px-5 text-sm font-medium text-[#101814] hover:border-[#1F4532] hover:text-[#1F4532] transition-colors whitespace-nowrap self-start sm:self-auto"
               >
                 <span>Compare models</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -1176,15 +1173,15 @@ export default function VehicleDetailClient({
                 <Link
                   key={other.slug}
                   href={`/vehicles/${other.slug}`}
-                  className="group rounded-2xl border border-[#E2E8DF] bg-white overflow-hidden transition-colors hover:border-[#1F4532]/40"
+                  className="group rounded-2xl border border-[#DCE4D8] bg-white overflow-hidden transition-colors hover:border-[#1F4532]/50"
                 >
-                  <div className="relative h-56 bg-[#F3F6F1] flex items-center justify-center overflow-hidden p-5">
-                    <span className="absolute top-4 left-4 z-10 rounded-full border border-[#DCE4D8] bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4E6455]">
+                  <div className="relative h-56 bg-[#EFF3EC] flex items-center justify-center overflow-hidden p-5">
+                    <span className="absolute top-4 left-4 z-10 rounded-full border border-[#CFD9CA] bg-white/95 px-3 py-1 text-xs font-medium text-[#35483D]">
                       {other.badge}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-2 left-1/2 -translate-x-1/2 text-5xl font-bold tracking-[0.12em] text-[#1F4532]/[0.06] select-none pointer-events-none whitespace-nowrap"
+                      className="absolute bottom-2 left-1/2 -translate-x-1/2 text-5xl font-medium tracking-[0.12em] text-[#1F4532]/[0.06] select-none pointer-events-none whitespace-nowrap"
                     >
                       {other.watermark}
                     </span>
@@ -1204,7 +1201,7 @@ export default function VehicleDetailClient({
                     <h3 className="text-lg font-semibold text-[#101814]">
                       {other.name}
                     </h3>
-                    <p className="mt-1 text-sm text-[#64736A]">
+                    <p className="mt-1 text-sm text-[#55645B]">
                       {other.tagline}
                     </p>
                   </div>

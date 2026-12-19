@@ -279,10 +279,9 @@ const closeTestRideModal = () => {
       <section className="w-full border-b border-[#E5E9DF] bg-[#F1F3EC] pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
           <div className="max-w-[740px]">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#DCE2D8] bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#4B634E]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#5B7553]" />
-              Make electric feel familiar
-            </span>
+     <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F4532]/80">
+            Make electric feel familiar
+          </p>
 
             <h1 className="mb-6 text-[46px] leading-[1.05] tracking-[-0.03em] sm:text-[60px] lg:text-[68px]">
               <span className="block font-semibold text-[#1D2823]">
