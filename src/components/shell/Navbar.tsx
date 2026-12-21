@@ -131,7 +131,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
     <>
       {/* 1. TOP GREEN UTILITY BAR */}
       <div className="w-full bg-[#1F4532] text-white text-xs">
-        <div className="mx-auto flex h-9 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex h-9 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <span className="truncate font-medium tracking-wide text-white/95">
             Innovation to Serve Society
           </span>
@@ -170,7 +170,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
 
       {/* 2. MAIN WHITE NAVBAR */}
       <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-        <nav className="relative mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
+        <nav className="relative flex h-16 w-full items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
           {/* LEFT: Ozotec EV Brand Logo */}
           <Link
             href="/"
@@ -368,6 +368,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                       { label: 'About us', href: '/about' },
                       { label: 'Support', href: '/support' },
                       { label: 'FAQs', href: '/faqs' },
+                      { label: 'Feedback', href: '/feedback' },
                     ].map((item) => {
                       const active = isActive(item.href);
                       return (

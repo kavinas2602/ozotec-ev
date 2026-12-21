@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import SupportFeedbackForm from "@/components/shared/SupportFeedbackForm";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,20 +43,6 @@ export default function SupportPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
-  // Slide-over Support Request Drawer State
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [submitted, setSubmitted] = useState(false);
-
-  const [requestForm, setRequestForm] = useState({
-    vehicle: "Help me choose",
-    pinCode: "",
-    message: "",
-    fullName: "",
-    phone: "",
-    email: "",
-  });
-
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = searchQuery.trim();
@@ -66,14 +53,10 @@ export default function SupportPage() {
     }
   };
 
-  const openSupportDrawer = () => {
-    setSubmitted(false);
-    setStep(1);
-    setIsDrawerOpen(true);
-  };
-
-  const closeSupportDrawer = () => {
-    setIsDrawerOpen(false);
+  const scrollToSupportForm = () => {
+    document
+      .getElementById("support-form")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -82,7 +65,7 @@ export default function SupportPage() {
     >
       {/* Full-Width Hero Section */}
       <section className="w-full bg-[#EEF2EB] py-16 sm:py-20 lg:py-24">
-        <div className="w-full px-6 sm:px-12 lg:px-20">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Left Column */}
             <div className="lg:col-span-7">
@@ -249,7 +232,7 @@ export default function SupportPage() {
 
       {/* Start Here Section */}
       <section id="start-here" className="w-full pt-16 pb-14 sm:pt-20">
-        <div className="w-full px-6 sm:px-12 lg:px-20">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="mb-3 block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
@@ -406,7 +389,7 @@ export default function SupportPage() {
 
       {/* Common Questions Section (All Accordions Closed Initially) */}
       <section id="faqs-section" className="w-full pt-4 pb-12">
-        <div className="w-full px-6 sm:px-12 lg:px-20">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-[28px] border border-[#E2E8DF] bg-[#F6F8F4] p-8 sm:p-12">
             <div className="mb-8">
               <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
@@ -491,8 +474,8 @@ export default function SupportPage() {
       </section>
 
       {/* Help With Your Vehicle Two-Tone Box */}
-      <section className="w-full pt-6 pb-24">
-        <div className="w-full px-6 sm:px-12 lg:px-20">
+      <section className="w-full pt-6 pb-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid min-h-[520px] w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[#E2E8DF] lg:grid-cols-12">
             {/* Left Soft Off-White Panel */}
             <div className="flex flex-col justify-center bg-[#F6F8F4] p-10 sm:p-14 lg:col-span-5 lg:p-16">
@@ -500,7 +483,7 @@ export default function SupportPage() {
                 HELP WITH YOUR VEHICLE
               </span>
               <h2 className="mb-5 text-[42px] font-medium leading-[1.08] tracking-[-0.03em] text-[#1D2823] sm:text-[50px]">
-                Let's work out
+                Let&apos;s work out
                 <br />
                 your next step.
               </h2>
@@ -512,8 +495,8 @@ export default function SupportPage() {
               <div>
                 <button
                   type="button"
-                  onClick={openSupportDrawer}
-                  className="mb-5 inline-flex items-center gap-2.5 rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                  onClick={scrollToSupportForm}
+                  className="mb-5 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
                 >
                   <svg
                     className="h-4 w-4"
@@ -533,8 +516,8 @@ export default function SupportPage() {
               </div>
 
               <p className="max-w-[360px] text-[12.5px] leading-[1.6] text-[#6E7B68]">
-                You can try the form in this preview. Requests are not sent;
-                call or email for assistance.
+                Fill out the form below and our support team will get back to
+                you.
               </p>
             </div>
 
@@ -586,7 +569,7 @@ export default function SupportPage() {
                   </svg>
                   <div>
                     <h4 className="mb-1 text-[15.5px] font-semibold text-[#1D2823]">
-                      What you're experiencing
+                      What you&apos;re experiencing
                     </h4>
                     <p className="text-[14px] leading-[1.62] text-[#5C6955]">
                       Explain when it happens and any message displayed on the
@@ -652,401 +635,10 @@ export default function SupportPage() {
         </div>
       </section>
 
-      {/* Slide-Over Support Request Drawer (Exact Match to image_45ca69.png) */}
-     {isDrawerOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="support-drawer-title"
-          onClick={closeSupportDrawer}
-        >
-          <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Top-Right Close Button */}
-            <button
-              type="button"
-              onClick={closeSupportDrawer}
-              aria-label="Close support request"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
-            >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-
-            <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-              {/* Eyebrow & Heading */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
-                EXPLORE THE EXPERIENCE
-              </span>
-              <h2
-                id="support-drawer-title"
-                className="mb-1.5 text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823]"
-              >
-                Talk to our support team
-              </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your
-                fit.
-              </p>
-
-              {/* Test Mode Info Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
-                <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 3h6" />
-                  <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
-                </svg>
-                <span>
-                  Test mode. This form won't send your details or create a
-                  real booking.
-                </span>
-              </div>
-
-              {/* 3-Step Indicator */}
-              <div className="mb-7 flex items-center justify-between gap-2">
-                {[
-                  { id: 1 as const, label: "Your plans" },
-                  { id: 2 as const, label: "Your details" },
-                  { id: 3 as const, label: "Review" },
-                ].map((s) => {
-                  const isActive = step === s.id;
-                  const isDone = step > s.id;
-                  return (
-                    <div key={s.id} className="flex items-center gap-2">
-                      <span
-                        className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
-                          isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
-                        }`}
-                      >
-                        {s.id}
-                      </span>
-                      <span
-                        className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
-                        }`}
-                      >
-                        {s.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Submitted Confirmation */}
-              {submitted ? (
-                <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
-                    <svg
-                      className="h-7 w-7"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
-                    Preview complete
-                  </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
-                    No personal details were saved or sent because this form is
-                    in test mode.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={closeSupportDrawer}
-                    className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (step < 3) {
-                      setStep((prev) => (prev + 1) as 1 | 2 | 3);
-                    } else {
-                      setSubmitted(true);
-                    }
-                  }}
-                  className="flex flex-1 flex-col"
-                >
-                  {/* Step 1: Your plans */}
-                  {step === 1 && (
-                    <div className="space-y-6">
-                      <div>
-                        <label
-                          htmlFor="vehicle-select"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Which Ozotec feels like you?
-                        </label>
-                        <div className="relative">
-                          <select
-                            id="vehicle-select"
-                            value={requestForm.vehicle}
-                            onChange={(e) =>
-                              setRequestForm({
-                                ...requestForm,
-                                vehicle: e.target.value,
-                              })
-                            }
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
-                          >
-                            <option value="Help me choose">
-                              Help me choose
-                            </option>
-                            <option value="Flio">Flio</option>
-                            <option value="Flio Pro">Flio Pro</option>
-                            <option value="Bheem">Bheem</option>
-                            <option value="Bheem Lite">Bheem Lite</option>
-                          </select>
-                          <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="pin-code"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Your PIN code *
-                        </label>
-                        <input
-                          id="pin-code"
-                          type="text"
-                          required
-                          inputMode="numeric"
-                          pattern="[0-9]{6}"
-                          maxLength={6}
-                          value={requestForm.pinCode}
-                          onChange={(e) =>
-                            setRequestForm({
-                              ...requestForm,
-                              pinCode: e.target.value.replace(/\D/g, ""),
-                            })
-                          }
-                          placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
-                          Helps us connect you with the right team.
-                        </p>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="help-message"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          How can we help?{" "}
-                          <span className="font-normal text-[#6D796B]">
-                            optional
-                          </span>
-                        </label>
-                        <textarea
-                          id="help-message"
-                          rows={4}
-                          value={requestForm.message}
-                          onChange={(e) =>
-                            setRequestForm({
-                              ...requestForm,
-                              message: e.target.value,
-                            })
-                          }
-                          placeholder="Tell us what you need help with."
-                          className="w-full resize-y rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Step 2: Your details */}
-                  {step === 2 && (
-                    <div className="space-y-5">
-                      <div>
-                        <label
-                          htmlFor="full-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Full name *
-                        </label>
-                        <input
-                          id="full-name"
-                          type="text"
-                          required
-                          value={requestForm.fullName}
-                          onChange={(e) =>
-                            setRequestForm({
-                              ...requestForm,
-                              fullName: e.target.value,
-                            })
-                          }
-                          placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Phone number *
-                        </label>
-                        <input
-                          id="phone"
-                          type="tel"
-                          required
-                          value={requestForm.phone}
-                          onChange={(e) =>
-                            setRequestForm({
-                              ...requestForm,
-                              phone: e.target.value,
-                            })
-                          }
-                          placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Email address{" "}
-                          <span className="font-normal text-[#6D796B]">
-                            optional
-                          </span>
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          value={requestForm.email}
-                          onChange={(e) =>
-                            setRequestForm({
-                              ...requestForm,
-                              email: e.target.value,
-                            })
-                          }
-                          placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Step 3: Review */}
-                  {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {requestForm.vehicle}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {requestForm.pinCode || "—"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {requestForm.fullName || "—"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {requestForm.phone || "—"}
-                        </span>
-                      </div>
-                      {requestForm.message && (
-                        <div className="pt-1">
-                          <span className="mb-1 block text-[#5C6955]">
-                            Message
-                          </span>
-                          <p className="text-[#1D2823]">{requestForm.message}</p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Bottom Actions */}
-                  <div className="mt-auto pt-8">
-                    <div className="flex items-center gap-3">
-                      {step > 1 && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setStep((prev) => (prev - 1) as 1 | 2 | 3)
-                          }
-                          className="rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
-                        >
-                          Back
-                        </button>
-                      )}
-                      <button
-                        type="submit"
-                        className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
-                      >
-                        {step === 3 ? "Submit preview" : "Continue"}
-                      </button>
-                    </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
-                      Preview only · No personal details are saved
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Inline Support Form (shared with Feedback page) */}
+      <div className="pb-14">
+        <SupportFeedbackForm variant="support" />
+      </div>
     </main>
   );
 }

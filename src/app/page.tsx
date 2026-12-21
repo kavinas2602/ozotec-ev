@@ -1,11 +1,14 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import Link from 'next/link';
 import TestRideModal from '@/components/test-ride/TestRideModal';
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
 import CompareDock from './_components/CompareDock';
+import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import SplitText from '@/components/reactbits/SplitText';
 import {
   Zap,
   ArrowUpRight,
@@ -22,6 +25,9 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Button } from '@/components/shell/ui/button';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const MODELS = [
   {
@@ -213,7 +219,6 @@ export default function HomePage() {
   const [visible, setVisible] = useState(false);
   const [testRideOpen, setTestRideOpen] = useState(false);
 
-  // Showcase section states (defaults to 'all' so both Scooters & Utilities rows show on mobile)
   const [selectedCategory, setSelectedCategory] =
     useState<VehicleCategory>('all');
   const [activeSwatches, setActiveSwatches] = useState<Record<string, number>>(
@@ -221,11 +226,14 @@ export default function HomePage() {
   );
   const [compareList, setCompareList] = useState<string[]>([]);
 
-  // Scroll-story section states
+  const storySectionRef = useRef<HTMLElement>(null);
   const storyContainerRef = useRef<HTMLDivElement>(null);
+  const storyRightRef = useRef<HTMLDivElement>(null);
+  const prevPillarRef = useRef(0);
+  const lastDirRef = useRef(1);
   const [storyProgress, setStoryProgress] = useState(0);
+  const [storyInView, setStoryInView] = useState(false);
 
-  // Savings calculator states
   const [dailyKm, setDailyKm] = useState(15);
   const [showAssumptions, setShowAssumptions] = useState(false);
   const [ridingDays, setRidingDays] = useState(DEFAULT_ASSUMPTIONS.ridingDays);
@@ -247,7 +255,6 @@ export default function HomePage() {
   const prevIndex = (activeIndex - 1 + total) % total;
   const nextIndex = (activeIndex + 1) % total;
 
-  // Auto-advance hero every 6 seconds; resets whenever changed manually
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
@@ -255,7 +262,6 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, [activeIndex, total]);
 
-  // Lightweight GPU-only pop-up + slide entrance for hero PNG & progress bar
   useEffect(() => {
     setVisible(false);
     const frame = requestAnimationFrame(() => {
@@ -264,7 +270,23 @@ export default function HomePage() {
     return () => cancelAnimationFrame(frame);
   }, [activeIndex]);
 
-  // Smooth continuous scroll progress listener for the 3-step electric story
+  useEffect(() => {
+    const section = storySectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStoryInView(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     let ticking = false;
 
@@ -273,6 +295,10 @@ export default function HomePage() {
       if (!container) return;
 
       const rect = container.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        setStoryInView(true);
+      }
+
       const scrollableDistance = rect.height - window.innerHeight;
       if (scrollableDistance <= 0) return;
 
@@ -306,6 +332,59 @@ export default function HomePage() {
     Math.floor(storyProgress * ELECTRIC_PILLARS.length)
   );
 
+  useIsomorphicLayoutEffect(() => {
+    const container = storyRightRef.current;
+    if (!container || !storyInView) return;
+
+    const items = container.querySelectorAll(
+      `[data-pillar-index="${activePillar}"] [data-pillar-item]`
+    );
+    if (!items.length) return;
+
+    const reduce =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (reduce) {
+      gsap.set(items, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        clearProps: 'filter,transform',
+      });
+      prevPillarRef.current = activePillar;
+      return;
+    }
+
+    if (activePillar !== prevPillarRef.current) {
+      lastDirRef.current = activePillar > prevPillarRef.current ? 1 : -1;
+      prevPillarRef.current = activePillar;
+    }
+    const dir = lastDirRef.current;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        items,
+        {
+          opacity: 0,
+          y: 44 * dir,
+          scale: 0.92,
+          filter: 'blur(4px)',
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'back.out(1.25)',
+          clearProps: 'filter,transform',
+        }
+      );
+    }, container);
+
+    return () => ctx.revert();
+  }, [activePillar, storyInView]);
+
   const scrollToPillar = (index: number) => {
     const container = storyContainerRef.current;
     if (!container) return;
@@ -315,7 +394,7 @@ export default function HomePage() {
     const scrollableDistance = container.offsetHeight - window.innerHeight;
     if (scrollableDistance <= 0) return;
 
-    const targetRatio = (index + 0.18) / ELECTRIC_PILLARS.length;
+    const targetRatio = (index + 0.5) / ELECTRIC_PILLARS.length;
     window.scrollTo({
       top: containerTop + scrollableDistance * targetRatio,
       behavior: 'smooth',
@@ -330,7 +409,6 @@ export default function HomePage() {
     setEvConsumption(DEFAULT_ASSUMPTIONS.evConsumption);
   };
 
-  // Savings math
   const safeDays = Math.max(1, Math.min(31, ridingDays || 1));
   const safeMileage = Math.max(1, petrolMileage || 1);
   const monthlyKm = dailyKm * safeDays;
@@ -366,15 +444,12 @@ export default function HomePage() {
 
   const toggleCompare = (slug: string) => {
     setCompareList((prev) => {
-      if (prev.includes(slug)) {
-        return prev.filter((item) => item !== slug);
-      }
-      if (prev.length >= 3) {
-        return prev; // max 3 vehicles
-      }
+      if (prev.includes(slug)) return prev.filter((item) => item !== slug);
+      if (prev.length >= 3) return prev;
       return [...prev, slug];
     });
   };
+
   const compareDockItems = SHOWCASE_VEHICLES.filter((v) =>
     compareList.includes(v.slug)
   ).map((v) => ({
@@ -390,29 +465,20 @@ export default function HomePage() {
     return (
       <article
         key={vehicle.id}
-        className="group shrink-0 w-[72vw] max-w-[275px] snap-start md:w-auto md:max-w-none rounded-[24px] border border-[#E4EAE1] bg-white overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-md"
+        className="group min-w-0 shrink-0 w-[80vw] max-w-[300px] snap-start md:w-auto md:max-w-none rounded-[22px] border border-[#E4EAE1] bg-white overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-md"
       >
-        {/* Top Soft Sage Image Stage with Watermark & PNG Placeholder */}
-        <div className="relative h-52 sm:h-64 md:h-72 bg-[#F3F5F1] p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
-          {/* Category Pill Badge */}
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full border border-[#1F4532]/20 bg-white/75 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1F4532]">
-              {vehicle.badge}
-            </span>
-          </div>
-
-          {/* Subtle Giant Background Watermark */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 bottom-2 text-center text-[56px] sm:text-[76px] font-bold tracking-wider text-[#1F4532]/[0.07] leading-none"
-          >
-            {vehicle.watermark}
-          </span>
-
-          {/* Clean PNG Cutout Placeholder */}
-          <div className="relative z-10 my-auto mx-auto w-40 sm:w-56 h-32 sm:h-44 rounded-2xl border-2 border-dashed border-[#1F4532]/25 bg-white/60 flex flex-col items-center justify-center text-center px-3 transition-transform duration-300 group-hover:scale-[1.03]">
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#1F4532]/75">
-              {vehicle.name} PNG
+        {/* Full upper section image stage */}
+        <div className="relative h-52 sm:h-60 md:h-64 w-full bg-[#F3F5F1] overflow-hidden">
+          {/* Replace the div below with your actual image:
+              <img
+                src={`/images/vehicles/${vehicle.slug}.png`}
+                alt={vehicle.name}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+          */}
+          <div className="w-full h-full border-b border-dashed border-[#1F4532]/25 bg-[#F3F5F1] flex flex-col items-center justify-center text-center px-4 transition-transform duration-300 group-hover:scale-[1.03]">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F4532]/75">
+              {vehicle.name} Image
             </span>
             {currentSwatch && (
               <span className="mt-1 text-[11px] text-neutral-500">
@@ -422,94 +488,88 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Bottom Card Details */}
-        <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
-          <div>
-            {/* Name & Swatch Selector */}
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-lg sm:text-[22px] font-medium tracking-tight text-neutral-950 truncate">
-                {vehicle.name}
-              </h3>
+        {/* Card body */}
+        <div className="p-4 sm:p-5 flex-1 flex flex-col">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-lg sm:text-xl font-medium tracking-tight text-neutral-950 truncate">
+              {vehicle.name}
+            </h3>
 
-              <div className="flex items-center gap-1 shrink-0">
-                {vehicle.swatches.map((swatch, sIdx) => {
-                  const isSwatchActive = selectedSwatchIdx === sIdx;
-                  return (
-                    <button
-                      key={swatch.name}
-                      type="button"
-                      onClick={() =>
-                        setActiveSwatches((prev) => ({
-                          ...prev,
-                          [vehicle.id]: sIdx,
-                        }))
-                      }
-                      aria-label={`${vehicle.name} in ${swatch.name}`}
-                      title={swatch.name}
-                      className={`w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                        isSwatchActive
-                          ? 'ring-1 ring-neutral-400 ring-offset-1'
-                          : 'opacity-70 hover:opacity-100'
-                      }`}
-                    >
-                      <span
-                        style={{ backgroundColor: swatch.hex }}
-                        className="w-3.5 h-3.5 rounded-full border border-black/15"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Tagline */}
-            <p className="mt-1 text-xs sm:text-[13px] text-neutral-500">
-              {vehicle.tagline}
-            </p>
-
-            {/* Specs Row: IDC Range & Top Speed */}
-            <div className="mt-4 sm:mt-5 grid grid-cols-2 gap-3 sm:gap-4">
-              <div>
-                <p className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-neutral-500">
-                  <Zap className="w-3 h-3 text-neutral-400 shrink-0" />
-                  <span>IDC range*</span>
-                </p>
-                <p className="mt-1 text-xs sm:text-[13px] font-semibold text-neutral-950">
-                  {vehicle.idcRange}
-                </p>
-              </div>
-
-              <div>
-                <p className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] text-neutral-500">
-                  <Gauge className="w-3 h-3 text-neutral-400 shrink-0" />
-                  <span>Top speed*</span>
-                </p>
-                <p className="mt-1 text-xs sm:text-[13px] font-semibold text-neutral-950">
-                  {vehicle.topSpeed}
-                </p>
-              </div>
+            <div className="flex items-center gap-1 shrink-0">
+              {vehicle.swatches.map((swatch, sIdx) => {
+                const isSwatchActive = selectedSwatchIdx === sIdx;
+                return (
+                  <button
+                    key={swatch.name}
+                    type="button"
+                    onClick={() =>
+                      setActiveSwatches((prev) => ({
+                        ...prev,
+                        [vehicle.id]: sIdx,
+                      }))
+                    }
+                    aria-label={`${vehicle.name} in ${swatch.name}`}
+                    title={swatch.name}
+                    className={`w-4.5 h-4.5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                      isSwatchActive
+                        ? 'ring-1 ring-neutral-400 ring-offset-1'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <span
+                      style={{ backgroundColor: swatch.hex }}
+                      className="w-3.5 h-3.5 rounded-full border border-black/15"
+                    />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Divider, Pricing Link & Bottom Actions */}
-          <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#ECEFEA]">
+          <p className="mt-1 text-xs sm:text-[13px] text-neutral-500">
+            {vehicle.tagline}
+          </p>
+
+          <div className="mt-3.5 mb-4 grid grid-cols-2 gap-3">
+            <div>
+              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500">
+                <Zap className="w-3 h-3 text-neutral-400 shrink-0" />
+                <span>IDC range*</span>
+              </p>
+              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950">
+                {vehicle.idcRange}
+              </p>
+            </div>
+
+            <div>
+              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500">
+                <Gauge className="w-3 h-3 text-neutral-400 shrink-0" />
+                <span>Top speed*</span>
+              </p>
+              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950">
+                {vehicle.topSpeed}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-auto pt-3.5 border-t border-[#E4EAE1]">
             <Link
               href={`/pricing?model=${vehicle.slug}`}
-              className="inline-block text-[11px] sm:text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
+              className="inline-block text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
             >
-              View pricing & configurations
+              View pricing &amp; configurations
             </Link>
 
-            <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="mt-3.5 flex items-center justify-between gap-2.5">
               <Button
                 variant="default"
-                className="h-9 sm:h-10 w-full sm:w-auto px-4 sm:px-5 rounded-full text-xs font-medium justify-center"
+                className="h-9 px-4 rounded-full text-xs font-medium justify-center whitespace-nowrap"
                 render={<Link href={`/vehicles/${vehicle.slug}`} />}
               >
                 Explore {vehicle.name}
               </Button>
 
-              <label className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs text-neutral-600 hover:text-neutral-950 cursor-pointer select-none">
+              <label className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-neutral-950 cursor-pointer select-none shrink-0">
                 <input
                   type="checkbox"
                   checked={isCompared}
@@ -526,17 +586,26 @@ export default function HomePage() {
   };
 
   return (
-    <div className="w-full bg-white text-neutral-950">
+    <div className="w-full bg-white text-neutral-950 overflow-x-clip">
       {/* =====================================================================
           SECTION 1: HERO STAGE
          ===================================================================== */}
-      <section className="relative w-full overflow-x-clip">
+      <section className="relative w-full">
         <div className="w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-12 sm:pb-20">
-          {/* TOP ROW ON PURE WHITE CANVAS */}
           <div className="relative z-30 flex items-end justify-between gap-4">
-            <h1 className="text-3xl sm:text-5xl lg:text-[66px] font-medium tracking-tight text-neutral-950 leading-[1.06]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-tight text-neutral-950 leading-[1.06]">
               <span className="inline-flex items-center gap-3 sm:gap-4">
-                <span>Your everyday</span>
+                <SplitText
+                  text="Your everyday"
+                  tag="span"
+                  effect="rise"
+                  splitType="words"
+                  delay={60}
+                  duration={0.75}
+                  trigger="load"
+                  textAlign="left"
+                  className="inline-block"
+                />
                 <span className="hidden sm:inline-flex items-center gap-1.5 align-middle">
                   <span
                     aria-hidden="true"
@@ -552,13 +621,23 @@ export default function HomePage() {
                   </span>
                 </span>
               </span>
-              <span className="block mt-0.5 sm:mt-1">electric Moped</span>
+              <span className="block mt-1">
+                <SplitText
+                  text="electric Moped"
+                  tag="span"
+                  effect="rise"
+                  splitType="words"
+                  delay={90}
+                  duration={0.8}
+                  trigger="load"
+                  textAlign="left"
+                  className="inline-block"
+                />
+              </span>
             </h1>
           </div>
 
-          {/* =========================================================
-              MOBILE VIEW (< lg): Simple, Clean, Centered
-             ========================================================= */}
+          {/* MOBILE VIEW (< lg) */}
           <div className="lg:hidden mt-6">
             <div className="bg-[#ECF1EA] rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center">
               <div
@@ -588,7 +667,6 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              {/* Smooth Crossfading Mobile Copy */}
               <div className="mt-5 max-w-md grid grid-cols-1">
                 {MODELS.map((model, idx) => {
                   const isCurrent = idx === activeIndex;
@@ -602,13 +680,13 @@ export default function HomePage() {
                           : 'opacity-0 translate-y-2 pointer-events-none select-none'
                       }`}
                     >
-                      <h2 className="text-2xl sm:text-3xl font-medium text-neutral-950">
+                      <h2 className="text-2xl font-medium text-neutral-950">
                         {model.name}
                       </h2>
                       <p className="text-xs font-medium text-[#1F4532]/80 mt-0.5">
                         {model.subtitle}
                       </p>
-                      <p className="mt-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                      <p className="mt-2.5 text-sm text-neutral-700 leading-relaxed">
                         {model.description}
                       </p>
                     </div>
@@ -635,13 +713,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* =========================================================
-              DESKTOP VIEW (lg+): Full-Span Sculpted Stage
-             ========================================================= */}
+          {/* DESKTOP VIEW (lg+) */}
           <div className="hidden lg:block relative mt-14">
-            {/* SOFT SAGE BACKDROP SHAPE (#ECF1EA) */}
-            <div className="relative w-full min-h-[650px] xl:min-h-[700px] bg-[#ECF1EA] rounded-[36px] rounded-tr-none">
-              {/* Top-Right Raised Step + Smooth Inner Concave Fillet */}
+            <div className="relative w-full min-h-[640px] xl:min-h-[680px] bg-[#ECF1EA] rounded-[36px] rounded-tr-none">
               <div
                 aria-hidden="true"
                 className="absolute -top-12 right-0 w-72 xl:w-80 h-12 bg-[#ECF1EA] rounded-tl-[32px] rounded-tr-[36px]"
@@ -655,7 +729,6 @@ export default function HomePage() {
                 className="pointer-events-none absolute -top-8 right-72 xl:right-80 w-8 h-8"
               />
 
-              {/* ACTION BUTTONS ON SAGE BACKGROUND */}
               <div className="absolute left-7 xl:left-8 bottom-[268px] xl:bottom-[288px] z-30 w-[302px] xl:w-[333px] grid grid-cols-2 gap-3">
                 <Button
                   variant="default"
@@ -676,7 +749,6 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              {/* BOTTOM-LEFT WHITE CUTOUT POCKET */}
               <div className="absolute bottom-0 left-0 z-30 w-[330px] xl:w-[365px] h-[240px] xl:h-[260px] bg-white rounded-tr-[36px] pt-8 pr-8 flex flex-col justify-start">
                 <div className="grid grid-cols-1">
                   {MODELS.map((model, idx) => {
@@ -696,7 +768,7 @@ export default function HomePage() {
                               : 'opacity-0 -translate-y-2'
                           }`}
                         >
-                          <h2 className="text-4xl font-normal tracking-tight text-neutral-950">
+                          <h2 className="text-3xl font-medium tracking-tight text-neutral-950">
                             {model.name}
                           </h2>
                           <p className="text-xs font-medium text-neutral-400 mt-1">
@@ -705,7 +777,7 @@ export default function HomePage() {
                         </div>
 
                         <p
-                          className={`mt-4 text-[13px] text-neutral-600 leading-relaxed transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`mt-4 text-sm text-neutral-600 leading-relaxed transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isCurrent
                               ? 'opacity-100 translate-y-0 delay-150'
                               : 'opacity-0 translate-y-2'
@@ -719,7 +791,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Smooth Concave Fillet Above Top-Left of White Pocket */}
               <span
                 aria-hidden="true"
                 style={{
@@ -728,8 +799,6 @@ export default function HomePage() {
                 }}
                 className="pointer-events-none absolute left-0 bottom-[240px] xl:bottom-[260px] z-30 w-9 h-9"
               />
-
-              {/* Smooth Concave Fillet Right of Bottom-Right of White Pocket */}
               <span
                 aria-hidden="true"
                 style={{
@@ -739,9 +808,7 @@ export default function HomePage() {
                 className="pointer-events-none absolute bottom-0 left-[330px] xl:left-[365px] z-30 w-9 h-9"
               />
 
-              {/* BOTTOM-RIGHT: Sleek Minimal Counter + Progress Bar */}
               <div className="absolute bottom-8 right-8 z-30 w-[240px]">
-                {/* Top row: Index counter & Arrows */}
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-mono tracking-[0.18em] text-[#1F4532]/70">
                     <strong className="text-neutral-950 font-semibold">
@@ -770,7 +837,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Animated Progress Track */}
                 <div className="w-full h-[2px] rounded-full bg-[#1F4532]/15 overflow-hidden">
                   <span
                     key={`bar-${active.id}`}
@@ -780,7 +846,6 @@ export default function HomePage() {
                   />
                 </div>
 
-                {/* Next model preview label */}
                 <div className="mt-2.5 flex items-center justify-between text-[11px] text-neutral-500">
                   <span>Next up</span>
                   <button
@@ -794,7 +859,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* FULL-SPAN POP-OUT & SLIDING PNG LAYER */}
             <div
               key={`png-${active.id}`}
               className={`absolute left-[365px] xl:left-[400px] right-[275px] xl:right-[285px] -top-28 bottom-8 z-20 pointer-events-none flex items-center justify-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -810,488 +874,550 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 2: MEET YOUR EVERYDAY COMPANION (Vehicle Lineup Cards)
+          SECTION 2: MEET YOUR EVERYDAY COMPANION
          ===================================================================== */}
       <section className="w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 sm:pb-24">
-        {/* Header & Category Filter Pills */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F4532]/80">
-              MEET YOUR EVERYDAY COMPANION
-            </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.12]">
-              A ride for your kind of life.
-            </h2>
-          </div>
-
-          {/* Filter Pill Bar */}
-          <div
-            role="tablist"
-            aria-label="Filter vehicles by category"
-            className="self-start md:self-auto inline-flex items-center gap-1 rounded-full bg-[#F4F6F2] border border-[#E3E9E0] p-1"
-          >
-            {(
-              [
-                { key: 'all', label: 'All vehicles' },
-                { key: 'everyday', label: 'Everyday' },
-                { key: 'utility', label: 'Utility' },
-              ] as const
-            ).map((tab) => {
-              const isSelected = selectedCategory === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedCategory(tab.key)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#1F4532] text-white shadow-xs'
-                      : 'text-neutral-600 hover:text-neutral-950'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Mobile (< md): Slim swipeable rows — Scooters first, Utilities second */}
-        <div className="mt-8 space-y-8 md:hidden">
-          {selectedCategory === 'all' ? (
-            <>
-              <div className="space-y-3">
-                <h3 className="text-base font-semibold tracking-tight text-neutral-950">
-                  Scooters
-                </h3>
-                <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  {scooterVehicles.map(renderShowcaseCard)}
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <h3 className="text-base font-semibold tracking-tight text-neutral-950">
-                  Utilities
-                </h3>
-                <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  {utilityVehicles.map(renderShowcaseCard)}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {filteredVehicles.map(renderShowcaseCard)}
+        <div className="w-full max-w-[1440px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+                Meet your everyday companion
+              </p>
+              <SplitText
+                text="A ride for your kind of life."
+                tag="h2"
+                effect="rise"
+                splitType="words"
+                delay={55}
+                duration={0.75}
+                rootMargin="0px"
+                textAlign="left"
+                className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.08]"
+              />
             </div>
-          )}
-        </div>
 
-        {/* Desktop (md+): Original 2/3-column grid */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-          {filteredVehicles.map(renderShowcaseCard)}
-        </div>
-
-        {/* Bottom Footnote & View All Link */}
-        <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <p className="text-neutral-500">
-            *Brochure figures. Specifications depend on the battery and variant.
-            Actual range varies.
-          </p>
-
-          <div className="flex items-center gap-5 self-start sm:self-auto">
-            {compareList.length >= 2 && (
-              <Link
-                href={`/compare?models=${compareList.join(',')}`}
-                className="font-semibold text-[#1F4532] underline underline-offset-4"
-              >
-                Compare selected ({compareList.length})
-              </Link>
-            )}
-
-            <Link
-              href="/vehicles"
-              className="font-medium text-neutral-950 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
-            >
-              View all 5 vehicles
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 3: LESS FUEL. MORE LIFE. (Silky Smooth Fourleaf Dark Stage)
-         ===================================================================== */}
-      <section
-        aria-labelledby="electric-story-heading"
-        className="w-full px-2 sm:px-4 lg:px-6"
-      >
-        <div className="w-full bg-[#0D1310] text-white rounded-[28px] sm:rounded-[36px] border border-[#1E2B24] relative">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] sm:rounded-[36px]"
-          >
             <div
-              className="absolute -right-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl transition-transform duration-1000 ease-out"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(82,183,136,0.35) 0%, rgba(13,19,16,0) 70%)',
-                transform: `translateY(${(activePillar - 1) * 45}px)`,
-              }}
-            />
-          </div>
-
-          {/* MOBILE / TABLET (< lg): Clean Stacked Dark 1-2-3 Cards */}
-          <div className="lg:hidden relative z-10 px-5 sm:px-8 py-16">
-            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#6E947D]">
-              EVERYDAY IS FULL OF POSSIBILITY
-            </p>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-tight text-white leading-[1.08]">
-              Less fuel.
-              <span className="block">More life.</span>
-            </h2>
-            <p className="mt-4 text-sm text-[#9FAEA5] leading-relaxed max-w-md">
-              There's more to switching electric than a different way to
-              ride. It's a little more room for what matters.
-            </p>
-            <div className="mt-6">
-              <Button
-                variant="secondary"
-                className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310]"
-                render={<Link href="/why-electric" />}
-              >
-                Get to know electric
-              </Button>
-            </div>
-
-            <div className="mt-10 space-y-5">
-              {ELECTRIC_PILLARS.map((pillar) => {
-                const Icon = pillar.Icon;
+              role="tablist"
+              aria-label="Filter vehicles by category"
+              className="shrink-0 self-start md:self-auto inline-flex items-center gap-1 rounded-full bg-[#F4F6F2] border border-[#E3E9E0] p-1"
+            >
+              {(
+                [
+                  { key: 'all', label: 'All vehicles' },
+                  { key: 'everyday', label: 'Everyday' },
+                  { key: 'utility', label: 'Utility' },
+                ] as const
+              ).map((tab) => {
+                const isSelected = selectedCategory === tab.key;
                 return (
-                  <div
-                    key={pillar.number}
-                    className="rounded-3xl bg-[#131C17] border border-[#22322A] p-6"
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedCategory(tab.key)}
+                    className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#1F4532] text-white shadow-xs'
+                        : 'text-neutral-600 hover:text-neutral-950'
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-3xl font-light tracking-tight text-[#52B788]">
-                        {pillar.number}
-                      </span>
-                      <span className="w-10 h-10 rounded-xl bg-[#19261F] border border-[#26382F] text-[#52B788] inline-flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                    </div>
-                    <h3 className="mt-5 text-2xl font-medium tracking-tight text-white">
-                      {pillar.titleTop}{' '}
-                      <span className="text-[#52B788] italic font-normal">
-                        {pillar.titleAccent}
-                      </span>
-                    </h3>
-                    <p className="mt-2.5 text-sm text-[#9FAEA5] leading-relaxed">
-                      {pillar.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {pillar.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 rounded-full bg-[#0D1310] border border-[#24362C] text-[10px] font-mono tracking-wider text-[#8DA094]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                    {tab.label}
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* DESKTOP (lg+): Sticky Left Anchor + Continuous Scroll-Linked 1-2-3 Stage */}
-          <div
-            ref={storyContainerRef}
-            className="hidden lg:block relative h-[460vh] w-full"
+          {/* Mobile (< md): Staggered pop-up animations + clean snap padding */}
+          <div className="mt-7 space-y-8 md:hidden">
+            {selectedCategory === 'all' ? (
+              <>
+                <div className="space-y-3">
+                  <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                    Scooters
+                  </h3>
+                  <AnimatedContent
+                    distance={32}
+                    scale={0.94}
+                    duration={0.55}
+                    ease="back.out(1.2)"
+                    initialOpacity={0}
+                    stagger={0.08}
+                    threshold={0.05}
+                    once={true}
+                    className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {scooterVehicles.map(renderShowcaseCard)}
+                  </AnimatedContent>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                    Utilities
+                  </h3>
+                  <AnimatedContent
+                    distance={32}
+                    scale={0.94}
+                    duration={0.55}
+                    ease="back.out(1.2)"
+                    initialOpacity={0}
+                    stagger={0.08}
+                    threshold={0.05}
+                    once={true}
+                    className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {utilityVehicles.map(renderShowcaseCard)}
+                  </AnimatedContent>
+                </div>
+              </>
+            ) : (
+              <AnimatedContent
+                key={selectedCategory}
+                distance={32}
+                scale={0.94}
+                duration={0.55}
+                ease="back.out(1.2)"
+                initialOpacity={0}
+                stagger={0.08}
+                threshold={0.05}
+                once={true}
+                className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {filteredVehicles.map(renderShowcaseCard)}
+              </AnimatedContent>
+            )}
+          </div>
+
+          {/* Desktop (md+): Staggered pop-up reveal on cards */}
+          <AnimatedContent
+            distance={28}
+            scale={0.96}
+            duration={0.55}
+            ease="power3.out"
+            initialOpacity={0}
+            stagger={0.08}
+            threshold={0.08}
+            once={true}
+            className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
           >
-            <div className="sticky top-0 h-screen w-full px-8 xl:px-14 flex flex-col justify-between py-12">
-              <div aria-hidden="true" className="h-4" />
+            {filteredVehicles.map(renderShowcaseCard)}
+          </AnimatedContent>
 
-              {/* Main 2-Column Content Row */}
-              <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-12 items-center gap-8">
-                {/* Far-Left Vertical 1-2-3 Stepper Rail with Continuous Fill */}
-                <div className="col-span-1 flex flex-col items-start">
-                  <div
-                    role="tablist"
-                    aria-label="Electric riding benefits"
-                    className="flex flex-col items-center gap-2.5"
-                  >
-                    {ELECTRIC_PILLARS.map((pillar, idx) => {
-                      const isCurrent = idx === activePillar;
-                      const isPassed = idx < activePillar;
-                      const connectorFill = Math.max(
-                        0,
-                        Math.min(
-                          100,
-                          (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
-                        )
-                      );
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <p className="text-neutral-500">
+              *Brochure figures. Specifications depend on the battery and variant.
+              Actual range varies.
+            </p>
 
-                      return (
-                        <div
-                          key={pillar.number}
-                          className="flex flex-col items-center"
-                        >
-                          <button
-                            type="button"
-                            role="tab"
-                            aria-selected={isCurrent}
-                            aria-label={`Step ${pillar.number}: ${pillar.titleTop} ${pillar.titleAccent}`}
-                            onClick={() => scrollToPillar(idx)}
-                            className="group flex items-center gap-2.5 py-1 cursor-pointer"
-                          >
-                            <span
-                              className={`w-2.5 h-2.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                isCurrent
-                                  ? 'bg-[#52B788] ring-4 ring-[#52B788]/20 scale-115'
-                                  : isPassed
-                                    ? 'bg-[#52B788]/80'
-                                    : 'bg-[#25362D] group-hover:bg-[#52B788]/60'
-                              }`}
-                            />
-                            <span
-                              className={`text-xs font-mono tracking-wider transition-colors duration-500 ${
-                                isCurrent
-                                  ? 'font-semibold text-[#52B788]'
-                                  : isPassed
-                                    ? 'text-[#8DA094]'
-                                    : 'text-[#5C6E63] group-hover:text-white'
-                              }`}
-                            >
-                              {pillar.number}
-                            </span>
-                          </button>
+            <div className="flex items-center gap-5 self-start sm:self-auto">
+              {compareList.length >= 2 && (
+                <Link
+                  href={`/compare?models=${compareList.join(',')}`}
+                  className="font-semibold text-[#1F4532] underline underline-offset-4"
+                >
+                  Compare selected ({compareList.length})
+                </Link>
+              )}
 
-                          {idx < ELECTRIC_PILLARS.length - 1 && (
-                            <div
-                              aria-hidden="true"
-                              className="w-px h-10 my-1 bg-[#1F2E26] overflow-hidden rounded-full"
-                            >
-                              <div
-                                style={{ height: `${connectorFill}%` }}
-                                className="w-full bg-[#52B788] transition-[height] duration-150 ease-out"
-                              />
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
+              <Link
+                href="/vehicles"
+                className="font-medium text-neutral-950 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
+              >
+                View all 5 vehicles
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: LESS FUEL. MORE LIFE. (Full-Width Dark Sticky Stage)
+         ===================================================================== */}
+      <section
+        ref={storySectionRef}
+        aria-labelledby="electric-story-heading"
+        className="w-full bg-[#0D1310] text-white relative"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div
+            className="absolute -right-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl transition-transform duration-700 ease-out"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(82,183,136,0.35) 0%, rgba(13,19,16,0) 70%)',
+              transform: `translateY(${(activePillar - 1) * 45}px)`,
+            }}
+          />
+        </div>
+
+        {/* MOBILE / TABLET (< lg) */}
+        <div className="lg:hidden relative z-10 px-4 sm:px-6 py-16">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#6E947D]">
+            Everyday is full of possibility
+          </p>
+          <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-tight text-white leading-[1.08]">
+            Less fuel.
+            <span className="block">More life.</span>
+          </h2>
+          <p className="mt-4 text-sm text-[#9FAEA5] leading-relaxed max-w-md">
+            There&apos;s more to switching electric than a different way to
+            ride. It&apos;s a little more room for what matters.
+          </p>
+          <div className="mt-6">
+            <Button
+              variant="secondary"
+              className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310]"
+              render={<Link href="/why-electric" />}
+            >
+              Get to know electric
+            </Button>
+          </div>
+
+          <AnimatedContent
+            distance={28}
+            scale={0.96}
+            duration={0.55}
+            ease="power3.out"
+            initialOpacity={0}
+            stagger={0.08}
+            threshold={0.08}
+            once={true}
+            className="mt-10 space-y-5"
+          >
+            {ELECTRIC_PILLARS.map((pillar) => {
+              const Icon = pillar.Icon;
+              return (
+                <div
+                  key={pillar.number}
+                  className="rounded-3xl bg-[#131C17] border border-[#22322A] p-6"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-3xl font-light tracking-tight text-[#52B788]">
+                      {pillar.number}
+                    </span>
+                    <span className="w-10 h-10 rounded-xl bg-[#19261F] border border-[#26382F] text-[#52B788] inline-flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-medium tracking-tight text-white">
+                    {pillar.titleTop}{' '}
+                    <span className="text-[#52B788] italic font-normal">
+                      {pillar.titleAccent}
+                    </span>
+                  </h3>
+                  <p className="mt-2.5 text-sm text-[#9FAEA5] leading-relaxed">
+                    {pillar.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {pillar.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-[#0D1310] border border-[#24362C] text-[10px] font-mono tracking-wider text-[#8DA094]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
+              );
+            })}
+          </AnimatedContent>
+        </div>
 
-                {/* Left Pinned Anchor Copy ("Less fuel. More life.") */}
-                <div className="col-span-5 pr-8 border-r border-[#1F2E26]">
-                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#6E947D]">
-                    EVERYDAY IS FULL OF POSSIBILITY
-                  </p>
-                  <h2
-                    id="electric-story-heading"
-                    className="mt-3 text-5xl xl:text-[56px] font-medium tracking-tight text-white leading-[1.06]"
-                  >
-                    Less fuel.
-                    <span className="block">More life.</span>
-                  </h2>
-                  <p className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-sm">
-                    There's more to switching electric than a different way
-                    to ride. It's a little more room for what matters.
-                  </p>
-                  <div className="mt-8">
-                    <Button
-                      variant="secondary"
-                      className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310] hover:border-white transition-colors duration-300"
-                      render={<Link href="/why-electric" />}
-                    >
-                      <span>Get to know electric</span>
-                      <span className="ml-2 w-1.5 h-1.5 rounded-full bg-[#52B788]" />
-                    </Button>
-                  </div>
-                </div>
+        {/* DESKTOP (lg+): ~1 mouse scroll per step (~320px across 3 pillars) */}
+        <div
+          ref={storyContainerRef}
+          className="hidden lg:block relative lg:h-[calc(100vh+1800px)] w-full"
+        >
+          <div className="sticky top-0 h-screen w-full px-8 xl:px-14 flex flex-col justify-between py-12">
+            <div aria-hidden="true" className="h-4" />
 
-                {/* Right Scrolling Editorial Showcase (Staggered Blur + Slide) */}
-                <div className="col-span-6 pl-4 xl:pl-10 grid grid-cols-1">
+            <div className="relative z-10 w-full grid grid-cols-12 items-center gap-8">
+              {/* Stepper Rail */}
+              <div className="col-span-1 flex flex-col items-start">
+                <div
+                  role="tablist"
+                  aria-label="Electric riding benefits"
+                  className="flex flex-col items-center gap-2.5"
+                >
                   {ELECTRIC_PILLARS.map((pillar, idx) => {
                     const isCurrent = idx === activePillar;
-                    const Icon = pillar.Icon;
-                    const exitOffset =
-                      idx < activePillar
-                        ? '-translate-y-7 scale-[0.985]'
-                        : 'translate-y-7 scale-[0.985]';
+                    const isPassed = idx < activePillar;
+                    const connectorFill = Math.max(
+                      0,
+                      Math.min(
+                        100,
+                        (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
+                      )
+                    );
 
                     return (
                       <div
                         key={pillar.number}
-                        aria-hidden={!isCurrent}
-                        className={`col-start-1 row-start-1 ${
-                          isCurrent ? '' : 'pointer-events-none select-none'
-                        }`}
+                        className="flex flex-col items-center"
                       >
-                        {/* Row 1: Oversized Counter + Icon Badge */}
-                        <div
-                          className={`flex items-baseline gap-4 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 scale-100 blur-0 delay-75'
-                              : `opacity-0 ${exitOffset} blur-[3px]`
-                          }`}
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={isCurrent}
+                          aria-label={`Step ${pillar.number}: ${pillar.titleTop} ${pillar.titleAccent}`}
+                          onClick={() => scrollToPillar(idx)}
+                          className="group flex items-center gap-2.5 py-1 cursor-pointer"
                         >
-                          <span className="text-6xl xl:text-7xl font-light tracking-tight text-white leading-none">
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                              isCurrent
+                                ? 'bg-[#52B788] ring-4 ring-[#52B788]/20 scale-115'
+                                : isPassed
+                                  ? 'bg-[#52B788]/80'
+                                  : 'bg-[#25362D] group-hover:bg-[#52B788]/60'
+                            }`}
+                          />
+                          <span
+                            className={`text-xs font-mono tracking-wider transition-colors duration-300 ${
+                              isCurrent
+                                ? 'font-semibold text-[#52B788]'
+                                : isPassed
+                                  ? 'text-[#8DA094]'
+                                  : 'text-[#5C6E63] group-hover:text-white'
+                            }`}
+                          >
                             {pillar.number}
                           </span>
-                          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#6E947D]">
-                            / 03 • {pillar.eyebrow}
-                          </span>
-                          <span className="ml-auto w-11 h-11 rounded-2xl bg-[#141F19] border border-[#24362C] text-[#52B788] inline-flex items-center justify-center">
-                            <Icon className="w-5 h-5" />
-                          </span>
-                        </div>
+                        </button>
 
-                        {/* Row 2: Large Two-Line Headline */}
-                        <h3
-                          className={`mt-6 text-4xl xl:text-[48px] font-medium tracking-tight text-white leading-[1.1] transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 scale-100 blur-0 delay-150'
-                              : `opacity-0 ${exitOffset} blur-[3px]`
-                          }`}
-                        >
-                          {pillar.titleTop}
-                          <span className="block text-[#52B788] italic font-normal">
-                            {pillar.titleAccent}
-                          </span>
-                        </h3>
-
-                        {/* Row 3: Supporting Paragraph */}
-                        <p
-                          className={`mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-lg transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 scale-100 blur-0 delay-200'
-                              : `opacity-0 ${exitOffset} blur-[3px]`
-                          }`}
-                        >
-                          {pillar.description}
-                        </p>
-
-                        {/* Row 4: Benefit Pill Tags */}
-                        <div
-                          className={`mt-6 flex flex-wrap items-center gap-2 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 scale-100 blur-0 delay-300'
-                              : `opacity-0 ${exitOffset} blur-[3px]`
-                          }`}
-                        >
-                          {pillar.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-3.5 py-1.5 rounded-full bg-[#131C17] border border-[#24362C] text-[10px] font-mono uppercase tracking-[0.1em] text-[#8DA094]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        {idx < ELECTRIC_PILLARS.length - 1 && (
+                          <div
+                            aria-hidden="true"
+                            className="w-px h-10 my-1 bg-[#1F2E26] overflow-hidden rounded-full"
+                          >
+                            <div
+                              style={{ height: `${connectorFill}%` }}
+                              className="w-full bg-[#52B788] transition-[height] duration-150 ease-out"
+                            />
+                          </div>
+                        )}
                       </div>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Bottom 3-Segment Continuous Progress Bar */}
-              <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-3 gap-6 pt-4">
+              {/* Left Pinned Copy */}
+              <div className="col-span-5 pr-8 border-r border-[#1F2E26]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#6E947D]">
+                  Everyday is full of possibility
+                </p>
+                <div id="electric-story-heading">
+                  <SplitText
+                    text="Less fuel. More life."
+                    tag="h2"
+                    effect="rise"
+                    splitType="words"
+                    delay={65}
+                    duration={0.8}
+                    rootMargin="0px"
+                    textAlign="left"
+                    className="mt-3 text-4xl xl:text-5xl font-medium tracking-tight text-white leading-[1.08]"
+                  />
+                </div>
+                <p className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-sm">
+                  There&apos;s more to switching electric than a different way
+                  to ride. It&apos;s a little more room for what matters.
+                </p>
+                <div className="mt-8">
+                  <Button
+                    variant="secondary"
+                    className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310] hover:border-white transition-colors duration-300"
+                    render={<Link href="/why-electric" />}
+                  >
+                    <span>Get to know electric</span>
+                    <span className="ml-2 w-1.5 h-1.5 rounded-full bg-[#52B788]" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Right Editorial Showcase */}
+              <div
+                ref={storyRightRef}
+                className="col-span-6 pl-4 xl:pl-10 grid grid-cols-1"
+              >
                 {ELECTRIC_PILLARS.map((pillar, idx) => {
                   const isCurrent = idx === activePillar;
-                  const segmentFill = Math.max(
-                    0,
-                    Math.min(
-                      100,
-                      (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
-                    )
-                  );
+                  const showCurrent = isCurrent && storyInView;
+                  const Icon = pillar.Icon;
 
                   return (
-                    <button
+                    <div
                       key={pillar.number}
-                      type="button"
-                      onClick={() => scrollToPillar(idx)}
-                      className="group text-left cursor-pointer"
+                      data-pillar-index={idx}
+                      aria-hidden={!isCurrent}
+                      className={`col-start-1 row-start-1 ${
+                        showCurrent
+                          ? 'opacity-100'
+                          : 'opacity-0 pointer-events-none select-none'
+                      }`}
                     >
-                      <div className="w-full h-[2px] bg-[#1F2E26] overflow-hidden rounded-full">
-                        <div
-                          style={{ width: `${segmentFill}%` }}
-                          className="h-full bg-[#52B788] transition-[width] duration-150 ease-out"
-                        />
-                      </div>
-                      <p
-                        className={`mt-2.5 text-[11px] font-mono tracking-[0.12em] uppercase transition-colors duration-500 ${
-                          isCurrent
-                            ? 'font-semibold text-white'
-                            : 'text-[#5C6E63] group-hover:text-[#9FAEA5]'
-                        }`}
+                      <div
+                        data-pillar-item
+                        className="flex items-baseline gap-4"
                       >
-                        {pillar.number} {pillar.shortLabel}
+                        <span className="text-6xl font-light tracking-tight text-white leading-none">
+                          {pillar.number}
+                        </span>
+                        <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#6E947D]">
+                          / 03 • {pillar.eyebrow}
+                        </span>
+                        <span className="ml-auto w-11 h-11 rounded-2xl bg-[#141F19] border border-[#24362C] text-[#52B788] inline-flex items-center justify-center">
+                          <Icon className="w-5 h-5" />
+                        </span>
+                      </div>
+
+                      <h3
+                        data-pillar-item
+                        className="mt-6 text-4xl xl:text-[44px] font-medium tracking-tight text-white leading-[1.1]"
+                      >
+                        {pillar.titleTop}
+                        <span className="block text-[#52B788] italic font-normal">
+                          {pillar.titleAccent}
+                        </span>
+                      </h3>
+
+                      <p
+                        data-pillar-item
+                        className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-lg"
+                      >
+                        {pillar.description}
                       </p>
-                    </button>
+
+                      <div
+                        data-pillar-item
+                        className="mt-6 flex flex-wrap items-center gap-2"
+                      >
+                        {pillar.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-3.5 py-1.5 rounded-full bg-[#131C17] border border-[#24362C] text-[10px] font-mono uppercase tracking-[0.1em] text-[#8DA094]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   );
                 })}
               </div>
+            </div>
+
+            {/* Bottom Progress Bar */}
+            <div className="relative z-10 w-full grid grid-cols-3 gap-6 pt-4">
+              {ELECTRIC_PILLARS.map((pillar, idx) => {
+                const isCurrent = idx === activePillar;
+                const segmentFill = Math.max(
+                  0,
+                  Math.min(
+                    100,
+                    (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
+                  )
+                );
+
+                return (
+                  <button
+                    key={pillar.number}
+                    type="button"
+                    onClick={() => scrollToPillar(idx)}
+                    className="group text-left cursor-pointer"
+                  >
+                    <div className="w-full h-[2px] bg-[#1F2E26] overflow-hidden rounded-full">
+                      <div
+                        style={{ width: `${segmentFill}%` }}
+                        className="h-full bg-[#52B788] transition-[width] duration-150 ease-out"
+                      />
+                    </div>
+                    <p
+                      className={`mt-2.5 text-[11px] font-mono tracking-[0.12em] uppercase transition-colors duration-300 ${
+                        isCurrent
+                          ? 'font-semibold text-white'
+                          : 'text-[#5C6E63] group-hover:text-[#9FAEA5]'
+                      }`}
+                    >
+                      {pillar.number} {pillar.shortLabel}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 4: SMALL SWITCHES. REAL POSSIBILITIES. (Savings Calculator)
+          SECTION 4: SMALL SWITCHES. REAL POSSIBILITIES. (Aligned + Site Theme)
          ===================================================================== */}
       <section
         aria-labelledby="savings-calculator-heading"
-        className="w-full bg-white pt-24 sm:pt-32 lg:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8"
+        className="w-full bg-white pt-16 sm:pt-24 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
       >
-        <div className="w-full max-w-6xl mx-auto">
-          {/* Section Header */}
+        <div className="w-full max-w-[1440px] mx-auto">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F4532]/80">
-              GOOD FOR YOUR EVERYDAY BUDGET
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+              Good for your everyday budget
             </p>
-            <h2
-              id="savings-calculator-heading"
-              className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.12]"
-            >
-              Small switches. Real possibilities.
-            </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-neutral-600">
+            <div id="savings-calculator-heading">
+              <SplitText
+                text="Small switches. Real possibilities."
+                tag="h2"
+                effect="rise"
+                splitType="words"
+                delay={55}
+                duration={0.75}
+                rootMargin="0px"
+                textAlign="left"
+                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.08]"
+              />
+            </div>
+            <p className="mt-2.5 text-sm sm:text-[15px] text-neutral-600">
               Your commute has a cost. See how the energy numbers compare.
             </p>
           </div>
 
-          {/* Two-Column Interactive Calculator Card */}
-          <div className="mt-10 sm:mt-12 rounded-[28px] border border-[#E2E8DF] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs">
-            {/* LEFT PANEL: Commute Slider & Assumptions */}
-            <div className="lg:col-span-6 bg-[#F6F8F5] p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
+          <AnimatedContent
+            distance={50}
+            scale={0.92}
+            duration={0.65}
+            ease="back.out(1.25)"
+            initialOpacity={0}
+            threshold={0.12}
+            trigger="scroll"
+            once={true}
+            className="mt-7 sm:mt-8 w-full rounded-[22px] border border-[#E2E8DF] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm"
+          >
+            {/* LEFT PANEL (Soft Sage) */}
+            <div className="lg:col-span-6 bg-[#F6F8F5] p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1F4532]/80">
-                  MAKE THE SWITCH
+                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+                  Make the switch
                 </p>
-                <h3 className="mt-2 text-2xl sm:text-[28px] font-medium tracking-tight text-neutral-950">
+                <h3 className="mt-1.5 text-xl sm:text-2xl font-medium tracking-tight text-neutral-950">
                   Your commute. Your savings.
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm">
+                <p className="mt-1.5 text-xs sm:text-[13px] text-neutral-600 leading-relaxed max-w-sm">
                   See what your everyday riding could cost on electricity.
                 </p>
 
-                {/* Daily Distance Slider */}
-                <div className="mt-8">
+                <div className="mt-5">
                   <div className="flex items-baseline justify-between gap-4">
                     <label
                       htmlFor="daily-km-slider"
-                      className="text-xs sm:text-sm font-medium text-neutral-800"
+                      className="text-xs sm:text-[13px] font-medium text-neutral-800"
                     >
                       How far do you ride each day?
                     </label>
-                    <div className="text-right">
-                      <span className="text-3xl sm:text-4xl font-medium tracking-tight text-neutral-950">
+                    <div className="text-right shrink-0">
+                      <span className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-950">
                         {dailyKm}
                       </span>
                       <span className="ml-1 text-xs text-neutral-500">km</span>
@@ -1309,23 +1435,22 @@ export default function HomePage() {
                     style={{
                       background: `linear-gradient(to right, #193A2B 0%, #193A2B ${sliderFillPct}%, #DCE4D8 ${sliderFillPct}%, #DCE4D8 100%)`,
                     }}
-                    className="mt-4 w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#193A2B]"
+                    className="mt-3 w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#193A2B]"
                   />
 
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-500">
+                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500">
                     <span>10 km</span>
                     <span>80 km</span>
                     <span>150 km</span>
                   </div>
 
-                  <p className="mt-5 text-xs text-neutral-600">
+                  <p className="mt-3.5 text-xs text-neutral-600">
                     {monthlyKm.toLocaleString('en-IN')} km a month, riding{' '}
                     {safeDays} days.
                   </p>
                 </div>
 
-                {/* Collapsible Assumptions Drawer */}
-                <div className="mt-6 pt-5 border-t border-[#E2E8DF]">
+                <div className="mt-4 pt-4 border-t border-[#E2E8DF]">
                   <button
                     type="button"
                     onClick={() => setShowAssumptions((prev) => !prev)}
@@ -1344,14 +1469,13 @@ export default function HomePage() {
                   </button>
 
                   {showAssumptions && (
-                    <div className="mt-5 space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        {/* Riding days per month */}
+                    <div className="mt-4 space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <label className="block text-[11px] font-medium text-neutral-700">
                             Riding days per month
                           </label>
-                          <div className="mt-1.5 flex items-center justify-between rounded-xl border border-[#DCE4D8] bg-white px-3 py-2">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
                             <input
                               type="number"
                               min={1}
@@ -1366,17 +1490,16 @@ export default function HomePage() {
                               days
                             </span>
                           </div>
-                          <span className="mt-1 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-400">
                             1–31 days
                           </span>
                         </div>
 
-                        {/* Petrol price */}
                         <div>
                           <label className="block text-[11px] font-medium text-neutral-700">
                             Petrol price
                           </label>
-                          <div className="mt-1.5 flex items-center justify-between rounded-xl border border-[#DCE4D8] bg-white px-3 py-2">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
                             <input
                               type="number"
                               min={1}
@@ -1391,17 +1514,16 @@ export default function HomePage() {
                               ₹/L
                             </span>
                           </div>
-                          <span className="mt-1 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-400">
                             1–250 ₹/L
                           </span>
                         </div>
 
-                        {/* Petrol vehicle mileage */}
                         <div>
                           <label className="block text-[11px] font-medium text-neutral-700">
                             Petrol vehicle mileage
                           </label>
-                          <div className="mt-1.5 flex items-center justify-between rounded-xl border border-[#DCE4D8] bg-white px-3 py-2">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
                             <input
                               type="number"
                               min={5}
@@ -1416,17 +1538,16 @@ export default function HomePage() {
                               km/L
                             </span>
                           </div>
-                          <span className="mt-1 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-400">
                             5–120 km/L
                           </span>
                         </div>
 
-                        {/* Electricity tariff */}
                         <div>
                           <label className="block text-[11px] font-medium text-neutral-700">
                             Electricity tariff
                           </label>
-                          <div className="mt-1.5 flex items-center justify-between rounded-xl border border-[#DCE4D8] bg-white px-3 py-2">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
                             <input
                               type="number"
                               min={0}
@@ -1442,18 +1563,17 @@ export default function HomePage() {
                               ₹/kWh
                             </span>
                           </div>
-                          <span className="mt-1 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-400">
                             0–50 ₹/kWh
                           </span>
                         </div>
                       </div>
 
-                      {/* EV energy from the wall */}
                       <div>
                         <label className="block text-[11px] font-medium text-neutral-700">
                           EV energy from the wall
                         </label>
-                        <div className="mt-1.5 flex items-center justify-between rounded-xl border border-[#DCE4D8] bg-white px-3 py-2">
+                        <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
                           <input
                             type="number"
                             min={1}
@@ -1469,7 +1589,7 @@ export default function HomePage() {
                             kWh/100 km
                           </span>
                         </div>
-                        <span className="mt-1 block text-[10px] text-neutral-500">
+                        <span className="mt-0.5 block text-[10px] text-neutral-500">
                           Include charging losses. Use the figure for your
                           vehicle and riding conditions.
                         </span>
@@ -1488,8 +1608,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Left Footer Disclaimer */}
-              <div className="mt-6 pt-4 border-t border-[#E2E8DF] flex items-start gap-2 text-[11px] text-neutral-500 leading-relaxed">
+              <div className="mt-4 pt-3 border-t border-[#E2E8DF] flex items-start gap-2 text-[10px] sm:text-[11px] text-neutral-500 leading-relaxed">
                 <Info className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
                 <p>
                   Illustrative energy costs, not a vehicle range claim. All
@@ -1499,40 +1618,35 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* RIGHT PANEL: Dark Forest Green Savings Breakdown */}
-            <div className="lg:col-span-6 bg-[#173628] text-white p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
+            {/* RIGHT PANEL (Forest Green) */}
+            <div className="lg:col-span-6 bg-[#173628] text-white p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
-                {/* Pill Icon + Label */}
-                <div className="inline-flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full border border-[#A6D37C]/40 bg-[#1F4532] text-[#A6D37C] inline-flex items-center justify-center">
-                    <Zap className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full border border-[#A6D37C]/40 bg-[#1F4532] text-[#A6D37C] inline-flex items-center justify-center">
+                    <Zap className="w-3 h-3" />
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B7C7BE]">
-                    EVERYDAY ELECTRIC
+                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#B7C7BE]">
+                    Everyday electric
                   </span>
                 </div>
 
-                <p className="mt-6 text-xs text-[#B7C7BE]">
+                <p className="mt-4 text-xs sm:text-[13px] text-[#B7C7BE]">
                   Estimated energy savings per year
                 </p>
 
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-white leading-none">
+                <div className="mt-1.5 flex items-baseline gap-2">
+                  <span className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-none">
                     ₹{yearlySavings.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#B7C7BE]">
-                    / year
-                  </span>
+                  <span className="text-xs text-[#B7C7BE]">/ year</span>
                 </div>
 
-                <p className="mt-3 text-xs text-[#A6D37C]">
+                <p className="mt-2 text-xs sm:text-[13px] text-[#A6D37C]">
                   ₹{Math.round(monthlySavings).toLocaleString('en-IN')} more in
                   your pocket each month.
                 </p>
 
-                {/* Monthly Comparison Bars */}
-                <div className="mt-9 space-y-5">
-                  {/* Petrol Bar */}
+                <div className="mt-6 space-y-4">
                   <div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="inline-flex items-center gap-2 text-white/90">
@@ -1544,7 +1658,7 @@ export default function HomePage() {
                         <span className="font-normal text-[#B7C7BE]">/mo</span>
                       </span>
                     </div>
-                    <div className="mt-2 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                       <div
                         style={{ width: `${petrolBarPct}%` }}
                         className="h-full rounded-full bg-[#C4CEC8] transition-all duration-300"
@@ -1552,7 +1666,6 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Electric Bar */}
                   <div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="inline-flex items-center gap-2 text-white/90">
@@ -1565,7 +1678,7 @@ export default function HomePage() {
                         <span className="font-normal text-[#B7C7BE]">/mo</span>
                       </span>
                     </div>
-                    <div className="mt-2 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                       <div
                         style={{ width: `${electricBarPct}%` }}
                         className="h-full rounded-full bg-[#A6D37C] transition-all duration-300"
@@ -1575,14 +1688,13 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Bottom Per-km Comparison & Footnote */}
-              <div className="mt-9 pt-6 border-t border-white/15">
+              <div className="mt-6 pt-4 border-t border-white/15">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className="text-[11px] text-[#B7C7BE]">
                       Petrol energy cost
                     </p>
-                    <p className="mt-1.5 text-2xl sm:text-[26px] font-medium text-white">
+                    <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
                       ₹{petrolCostPerKm.toFixed(2)}
                       <span className="ml-1 text-xs font-normal text-[#B7C7BE]">
                         /km
@@ -1594,7 +1706,7 @@ export default function HomePage() {
                     <p className="text-[11px] text-[#B7C7BE]">
                       Electric energy cost
                     </p>
-                    <p className="mt-1.5 text-2xl sm:text-[26px] font-medium text-white">
+                    <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
                       ₹{electricCostPerKm.toFixed(2)}
                       <span className="ml-1 text-xs font-normal text-[#B7C7BE]">
                         /km
@@ -1603,13 +1715,13 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <p className="mt-5 text-[11px] text-[#9FB3A8] leading-relaxed">
+                <p className="mt-4 text-[10px] sm:text-[11px] text-[#9FB3A8] leading-relaxed">
                   Based on your inputs. Actual costs depend on your tariff,
                   vehicle, load and riding conditions.
                 </p>
               </div>
             </div>
-          </div>
+          </AnimatedContent>
         </div>
       </section>
 

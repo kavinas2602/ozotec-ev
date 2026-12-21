@@ -118,6 +118,11 @@ export default function Footer() {
                       FAQs
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/feedback" className="hover:text-white transition-colors">
+                      Feedback
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
@@ -218,7 +223,7 @@ export default function Footer() {
                 Book a test ride
               </h2>
               <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your fit.
+                Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
               {/* Test Mode Banner */}
@@ -236,7 +241,7 @@ export default function Footer() {
                   <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
                 </svg>
                 <span>
-                  Test mode. This form won't send your details or create a real booking.
+                  Test mode. This form won&apos;t send your details or create a real booking.
                 </span>
               </div>
 

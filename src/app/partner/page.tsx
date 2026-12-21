@@ -1,4 +1,5 @@
 "use client";
+
 import ConsentCheckboxes from "@/components/shell/ConsentCheckboxes";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -9,27 +10,61 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-type ModalMode = "partner" | "service" | "fleet" | "test-ride" | null;
+type EnquiryType = "dealership" | "service" | "fleet";
+
+const START_TIMELINES = [
+  "Immediately",
+  "Within 1 month",
+  "Within 2 months",
+] as const;
+
+const INVESTMENT_RANGES = [
+  "Below ₹10 lakh",
+  "₹10–20 lakh",
+  "Above ₹20 lakh",
+] as const;
+
+interface PartnerFormState {
+  enquiryType: EnquiryType;
+  startTimeline: string;
+  investmentBudget: string;
+  runsAutoOrEvBusiness: "Yes" | "No" | "";
+  fullName: string;
+  phone: string;
+  email: string;
+  pinCode: string;
+  district: string;
+  stateName: string;
+  gpsLocation: { lat: number; lng: number } | null;
+  agreeContact: boolean;
+  agreeOffers: boolean;
+}
+
+const INITIAL_FORM: PartnerFormState = {
+  enquiryType: "dealership",
+  startTimeline: "",
+  investmentBudget: "",
+  runsAutoOrEvBusiness: "",
+  fullName: "",
+  phone: "",
+  email: "",
+  pinCode: "",
+  district: "",
+  stateName: "",
+  gpsLocation: null,
+  agreeContact: false,
+  agreeOffers: false,
+};
 
 export default function PartnerPage() {
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [form, setForm] = useState<PartnerFormState>(INITIAL_FORM);
+  const [gpsStatus, setGpsStatus] = useState<
+    "idle" | "loading" | "captured" | "unavailable"
+  >("idle");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const [form, setForm] = useState({
-    vehicle: "Help me choose",
-    pinCode: "",
-    preferredDate: "",
-    companyName: "",
-    message: "",
-    agreeContact: false,
-agreeOffers: false,
-    fullName: "",
-    phone: "",
-    email: "",
-  });
-
-  // Smooth-scroll to hash section (#fleets or #partnerships) when navigating from Footer
   useEffect(() => {
     const hash = window.location.hash;
     if (hash) {
@@ -45,32 +80,114 @@ agreeOffers: false,
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
-const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
-  setModalMode(mode);
-  setStep(1);
-  setSubmitted(false);
-};
-  const closeModal = () => {
-    setModalMode(null);
+
+  const scrollToFormWithType = (type: EnquiryType) => {
+    setForm((prev) => ({ ...prev, enquiryType: type }));
+    setSubmitted(false);
+    setErrorMsg(null);
+    document.getElementById("apply")?.scrollIntoView({ behavior: "smooth" });
   };
 
- const modalTitle =
-    modalMode === "service"
-      ? "Become an Ozotec service partner"
-      : modalMode === "fleet"
-        ? "Find your fleet solution"
-        : modalMode === "test-ride"
-          ? "Book a test ride"
-          : "Become an Ozotec partner";
+  const requestGpsLocation = () => {
+    if (!navigator.geolocation) {
+      setGpsStatus("unavailable");
+      return;
+    }
+
+    setGpsStatus("loading");
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setForm((prev) => ({
+          ...prev,
+          gpsLocation: {
+            lat: Number(position.coords.latitude.toFixed(6)),
+            lng: Number(position.coords.longitude.toFixed(6)),
+          },
+        }));
+        setGpsStatus("captured");
+      },
+      () => {
+        setGpsStatus("unavailable");
+      },
+      { timeout: 8000 }
+    );
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    if (
+      !form.startTimeline ||
+      !form.investmentBudget ||
+      !form.runsAutoOrEvBusiness
+    ) {
+      setErrorMsg("Please answer all three planning questions above.");
+      return;
+    }
+
+    if (
+      !form.gpsLocation &&
+      !form.pinCode &&
+      !(form.district && form.stateName)
+    ) {
+      setErrorMsg(
+        "Please share your GPS location or enter your PIN code / District & State."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+
+    const payload = {
+      enquiryType: form.enquiryType,
+      startTimeline: form.startTimeline,
+      investmentBudget: form.investmentBudget,
+      runsAutoOrEvBusiness: form.runsAutoOrEvBusiness === "Yes",
+      fullName: form.fullName.trim(),
+      phone: `+91${form.phone.replace(/\D/g, "").slice(-10)}`,
+      email: form.email.trim() || null,
+      location: {
+        pinCode: form.pinCode.trim() || null,
+        district: form.district.trim() || null,
+        state: form.stateName.trim() || null,
+        gps: form.gpsLocation,
+      },
+      consent: {
+        agreeContact: form.agreeContact,
+        agreeOffers: form.agreeOffers,
+      },
+      source: "website-partner-page",
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      // TODO: Connect this endpoint to your Ozotec One ERP inbound API route
+      // const res = await fetch("/api/erp/dealership-enquiry", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(payload),
+      // });
+      // if (!res.ok) throw new Error("Failed to submit application");
+
+      console.log("ERP Dealership Payload (ready for API):", payload);
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        "We could not submit your application right now. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <main
       className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
     >
       {/* 1. Hero Section */}
-      <section className="mx-auto w-full max-w-[1320px] px-6 pt-12 pb-16 sm:px-12 sm:pt-14 sm:pb-20 lg:px-16">
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-12 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Hero Copy */}
           <div className="lg:col-span-6">
             <span className="mb-4 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
               THE NEXT OPPORTUNITY IS ELECTRIC
@@ -78,7 +195,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
 
             <h1 className="mb-6 text-[46px] leading-[1.06] tracking-[-0.03em] sm:text-[58px] lg:text-[64px]">
               <span className="block font-medium text-[#1D2823]">
-                Let's move
+                Let&apos;s move
               </span>
               <span className="block font-medium tracking-[-0.025em] text-[#5B7553]">
                 business forward.
@@ -93,8 +210,8 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
             <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => openModal("partner")}
-                className="inline-flex items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(31,59,43,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
+                onClick={() => scrollToFormWithType("dealership")}
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(31,59,43,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
               >
                 Become a partner
               </button>
@@ -102,14 +219,13 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
               <button
                 type="button"
                 onClick={() => scrollToSection("fleets")}
-                className="inline-flex items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#F7F9F5]"
               >
                 Explore fleet solutions
               </button>
             </div>
           </div>
 
-          {/* Right Rounded Sage Card with Watermark + Overlapping Vehicle */}
           <div className="lg:col-span-6">
             <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#EBF1E5] p-7 sm:min-h-[430px] sm:p-9">
               <div
@@ -140,7 +256,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
       {/* 2. Dealership & Service Partnerships */}
       <section
         id="partnerships"
-        className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-14 sm:px-12 sm:py-16 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
       >
         <div className="mb-10 max-w-[780px]">
           <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
@@ -190,7 +306,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
 
               <p className="mb-6 max-w-[440px] text-[14px] leading-[1.68] text-[#5C6955]">
                 Tell us about your city, business experience, location and
-                plans. We'll help you explore the fit and discuss the
+                plans. We&apos;ll help you explore the fit and discuss the
                 requirements.
               </p>
 
@@ -211,8 +327,8 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
             <div>
               <button
                 type="button"
-                onClick={() => openModal("partner")}
-                className="inline-flex items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
+                onClick={() => scrollToFormWithType("dealership")}
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
               >
                 Explore a dealership
               </button>
@@ -269,8 +385,8 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
             <div>
               <button
                 type="button"
-                onClick={() => openModal("service")}
-                className="inline-flex items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-7 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                onClick={() => scrollToFormWithType("service")}
+                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-7 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#F7F9F5]"
               >
                 Enquire about service partnership
               </button>
@@ -284,7 +400,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
         id="fleets"
         className="w-full scroll-mt-24 bg-[#F3F6EF] py-16 sm:py-22"
       >
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="relative flex min-h-[340px] items-center justify-center lg:col-span-6 sm:min-h-[400px]">
               <div
@@ -321,7 +437,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
 
               <p className="mb-7 max-w-[500px] text-[14.5px] leading-[1.68] text-[#5C6955]">
                 From daily deliveries to business travel, the right setup starts
-                with your actual operation. Let's look at routes, load,
+                with your actual operation. Let&apos;s look at routes, load,
                 charging access and support together.
               </p>
 
@@ -345,7 +461,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
                       d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1"
                     />
                   </svg>
-                  <span>Daily distance & payload</span>
+                  <span>Daily distance &amp; payload</span>
                 </div>
 
                 <div className="flex items-center gap-3 text-[13.5px] font-medium text-[#5C6955]">
@@ -362,7 +478,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
                       d="M13 10V3L4 14h7v7l9-11h-7z"
                     />
                   </svg>
-                  <span>Charging & shift planning</span>
+                  <span>Charging &amp; shift planning</span>
                 </div>
 
                 <div className="flex items-center gap-3 text-[13.5px] font-medium text-[#5C6955]">
@@ -379,7 +495,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
                       d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
                     />
                   </svg>
-                  <span>Service & operating needs</span>
+                  <span>Service &amp; operating needs</span>
                 </div>
 
                 <div className="flex items-center gap-3 text-[13.5px] font-medium text-[#5C6955]">
@@ -402,8 +518,8 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
 
               <button
                 type="button"
-                onClick={() => openModal("fleet")}
-                className="inline-flex items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
+                onClick={() => scrollToFormWithType("fleet")}
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#162C20]"
               >
                 Discuss your fleet
               </button>
@@ -413,7 +529,7 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
       </section>
 
       {/* 4. From an Idea to the Next Step */}
-      <section className="mx-auto w-full max-w-[1320px] px-6 pt-16 pb-14 sm:px-12 sm:pt-20 lg:px-16">
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
         <div className="mb-10">
           <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
             A CONVERSATION, THEN A CLEAR PLAN
@@ -497,8 +613,443 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
         </div>
       </section>
 
-      {/* 5. Dark Forest Green Test Ride CTA Banner */}
-      <section className="mx-auto w-full max-w-[1320px] px-6 pt-6 pb-20 sm:px-12 lg:px-16">
+      {/* 5. Inline Dealership & Partnership Application Form (#apply) */}
+      <section
+        id="apply"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      >
+        <div className="overflow-hidden rounded-[24px] border border-neutral-200 bg-white p-6 sm:p-10 lg:p-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            {/* Left Intro Column */}
+            <div className="lg:col-span-4">
+              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-[#1F3B2B]">
+                Official Form
+              </span>
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1D2823] sm:text-[36px]">
+                Apply for an Ozotec EV dealership
+              </h2>
+              <p className="mt-3 text-[14.5px] leading-[1.65] text-[#5C6955]">
+                Three quick questions, then your contact details. Your enquiry
+                will go directly to the Ozotec dealership team.
+              </p>
+
+              {/* Safety Notice */}
+              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-neutral-200 bg-white p-4 text-[12.5px] leading-[1.55] text-[#4B5849]">
+                <svg
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F3B2B]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.9}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                  />
+                </svg>
+                <span>
+                  <strong className="font-semibold text-[#1D2823]">
+                    Application safety:
+                  </strong>{" "}
+                  Ozotec does not request payments, OTPs, bank details, or
+                  identity documents through this form.
+                </span>
+              </div>
+            </div>
+
+            {/* Right Clean Form Column */}
+            <div className="lg:col-span-8">
+              <div className="rounded-[20px] border border-neutral-200 bg-white p-6 sm:p-8">
+                {submitted ? (
+                  <div className="flex flex-col items-center justify-center py-10 text-center">
+                    <div className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-[#1F3B2B]/20 bg-white text-[#1F3B2B]">
+                      <svg
+                        className="h-7 w-7"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                    </div>
+                    <h3 className="text-[24px] font-semibold text-[#1D2823]">
+                      Application received
+                    </h3>
+                    <p className="mt-2 max-w-[400px] text-[14px] leading-[1.6] text-[#5C6955]">
+                      Thank you, {form.fullName || "partner"}. Our dealership
+                      team will reach out to you on +91 {form.phone} shortly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm(INITIAL_FORM);
+                        setGpsStatus("idle");
+                        setSubmitted(false);
+                      }}
+                      className="mt-7 cursor-pointer rounded-full border border-neutral-300 bg-white px-6 py-2.5 text-[13px] font-semibold text-[#1D2823] transition hover:border-[#1F3B2B]"
+                    >
+                      Submit another enquiry
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Enquiry Type Selector */}
+                    <div>
+                      <span className="mb-2.5 block text-[13px] font-semibold text-[#1D2823]">
+                        Partnership type
+                      </span>
+                      <div className="flex flex-wrap gap-2.5">
+                        {(
+                          [
+                            { id: "dealership", label: "Dealership" },
+                            { id: "service", label: "Service partner" },
+                            { id: "fleet", label: "Fleet solutions" },
+                          ] as const
+                        ).map((opt) => {
+                          const active = form.enquiryType === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  enquiryType: opt.id,
+                                }))
+                              }
+                              className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition ${
+                                active
+                                  ? "bg-[#1F3B2B] text-white"
+                                  : "border border-neutral-200 bg-white text-[#4B5849] hover:border-[#1F3B2B]"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Q1: When would you like to start? */}
+                    <div>
+                      <span className="mb-2.5 block text-[14px] font-semibold text-[#1D2823]">
+                        When would you like to start? *
+                      </span>
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                        {START_TIMELINES.map((option) => {
+                          const checked = form.startTimeline === option;
+                          return (
+                            <label
+                              key={option}
+                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-3.5 py-3 text-[13.5px] font-medium transition ${
+                                checked
+                                  ? "border-[#1F3B2B] text-[#1D2823] ring-1 ring-[#1F3B2B]"
+                                  : "border-neutral-200 text-[#4B5849] hover:border-neutral-400"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="startTimeline"
+                                value={option}
+                                checked={checked}
+                                onChange={(e) =>
+                                  setForm((prev) => ({
+                                    ...prev,
+                                    startTimeline: e.target.value,
+                                  }))
+                                }
+                                className="h-4 w-4 accent-[#1F3B2B]"
+                              />
+                              <span>{option}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Q2: How much are you planning to invest? */}
+                    <div>
+                      <span className="mb-2.5 block text-[14px] font-semibold text-[#1D2823]">
+                        How much are you planning to invest? *
+                      </span>
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                        {INVESTMENT_RANGES.map((option) => {
+                          const checked = form.investmentBudget === option;
+                          return (
+                            <label
+                              key={option}
+                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-3.5 py-3 text-[13.5px] font-medium transition ${
+                                checked
+                                  ? "border-[#1F3B2B] text-[#1D2823] ring-1 ring-[#1F3B2B]"
+                                  : "border-neutral-200 text-[#4B5849] hover:border-neutral-400"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="investmentBudget"
+                                value={option}
+                                checked={checked}
+                                onChange={(e) =>
+                                  setForm((prev) => ({
+                                    ...prev,
+                                    investmentBudget: e.target.value,
+                                  }))
+                                }
+                                className="h-4 w-4 accent-[#1F3B2B]"
+                              />
+                              <span>{option}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Q3: Do you currently run an automobile or EV business? */}
+                    <div>
+                      <span className="mb-2.5 block text-[14px] font-semibold text-[#1D2823]">
+                        Do you currently run an automobile or EV business? *
+                      </span>
+                      <div className="flex flex-wrap gap-3">
+                        {(["Yes", "No"] as const).map((option) => {
+                          const checked = form.runsAutoOrEvBusiness === option;
+                          return (
+                            <label
+                              key={option}
+                              className={`flex min-w-[120px] cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 py-3 text-[13.5px] font-medium transition ${
+                                checked
+                                  ? "border-[#1F3B2B] text-[#1D2823] ring-1 ring-[#1F3B2B]"
+                                  : "border-neutral-200 text-[#4B5849] hover:border-neutral-400"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="runsAutoOrEvBusiness"
+                                value={option}
+                                checked={checked}
+                                onChange={() =>
+                                  setForm((prev) => ({
+                                    ...prev,
+                                    runsAutoOrEvBusiness: option,
+                                  }))
+                                }
+                                className="h-4 w-4 accent-[#1F3B2B]"
+                              />
+                              <span>{option}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="border-t border-neutral-200 pt-6">
+                      <h3 className="mb-4 text-[15px] font-semibold text-[#1D2823]">
+                        How can our dealership team contact you?
+                      </h3>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="apply-full-name"
+                            className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                          >
+                            Full name *
+                          </label>
+                          <input
+                            id="apply-full-name"
+                            type="text"
+                            required
+                            value={form.fullName}
+                            onChange={(e) =>
+                              setForm((prev) => ({
+                                ...prev,
+                                fullName: e.target.value,
+                              }))
+                            }
+                            placeholder="Your full name"
+                            className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="apply-phone"
+                            className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                          >
+                            Mobile number *
+                          </label>
+                          <div className="flex items-center rounded-xl border border-neutral-200 bg-white px-3.5 transition focus-within:border-[#1F3B2B] focus-within:ring-1 focus-within:ring-[#1F3B2B]">
+                            <span className="mr-2.5 shrink-0 whitespace-nowrap text-[13px] font-medium text-[#5C6955]">
+                              IN +91
+                            </span>
+                            <input
+                              id="apply-phone"
+                              type="tel"
+                              required
+                              inputMode="numeric"
+                              maxLength={10}
+                              pattern="[0-9]{10}"
+                              value={form.phone}
+                              onChange={(e) =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  phone: e.target.value.replace(/\D/g, ""),
+                                }))
+                              }
+                              placeholder="98765 43210"
+                              className="w-full bg-transparent py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-4">
+                        <label
+                          htmlFor="apply-email"
+                          className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                        >
+                          Email address{" "}
+                          <span className="font-normal text-neutral-500">
+                            (optional)
+                          </span>
+                        </label>
+                        <input
+                          id="apply-email"
+                          type="email"
+                          value={form.email}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              email: e.target.value,
+                            }))
+                          }
+                          placeholder="you@example.com"
+                          className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                        />
+                      </div>
+
+                      {/* Location (GPS or PIN code / District & State fallback) */}
+                      <div className="mt-5 rounded-xl border border-neutral-200 bg-white p-4">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                          <p className="text-[12.5px] leading-[1.5] text-[#4B5849]">
+                            Share your current GPS location, or enter your PIN
+                            code / district and state below.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={requestGpsLocation}
+                            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-2 text-[12px] font-semibold text-[#1F3B2B] transition hover:border-[#1F3B2B]"
+                          >
+                            <svg
+                              className="h-3.5 w-3.5"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              strokeWidth={2}
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M12 2v2m0 16v2m10-10h-2M4 12H2m15 0a5 5 0 11-10 0 5 5 0 0110 0z"
+                              />
+                            </svg>
+                            {gpsStatus === "loading"
+                              ? "Locating..."
+                              : gpsStatus === "captured"
+                                ? "GPS captured"
+                                : "Use GPS location"}
+                          </button>
+                        </div>
+
+                        {gpsStatus === "unavailable" && (
+                          <p className="mt-2 text-[12px] text-neutral-500">
+                            GPS unavailable — please fill in your PIN code or
+                            district and state below.
+                          </p>
+                        )}
+
+                        <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={6}
+                            value={form.pinCode}
+                            onChange={(e) =>
+                              setForm((prev) => ({
+                                ...prev,
+                                pinCode: e.target.value.replace(/\D/g, ""),
+                              }))
+                            }
+                            placeholder="PIN code (e.g. 641659)"
+                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          />
+                          <input
+                            type="text"
+                            value={form.district}
+                            onChange={(e) =>
+                              setForm((prev) => ({
+                                ...prev,
+                                district: e.target.value,
+                              }))
+                            }
+                            placeholder="District"
+                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          />
+                          <input
+                            type="text"
+                            value={form.stateName}
+                            onChange={(e) =>
+                              setForm((prev) => ({
+                                ...prev,
+                                stateName: e.target.value,
+                              }))
+                            }
+                            placeholder="State"
+                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <ConsentCheckboxes
+                      agreeContact={form.agreeContact}
+                      agreeOffers={form.agreeOffers}
+                      onChange={(field, value) =>
+                        setForm((prev) => ({ ...prev, [field]: value }))
+                      }
+                    />
+
+                    {errorMsg && (
+                      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-red-700">
+                        {errorMsg}
+                      </p>
+                    )}
+
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="w-full cursor-pointer rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20] disabled:opacity-60 sm:w-auto sm:min-w-[220px]"
+                      >
+                        {submitting ? "Submitting..." : "Submit application"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Dark Forest Green Test Ride CTA Banner */}
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-20 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[24px] bg-[#21432D] px-8 py-12 sm:px-14 sm:py-16">
           <div
             aria-hidden="true"
@@ -534,13 +1085,12 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">
-                <button
-  type="button"
-  onClick={() => openModal("test-ride")}
-  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white cursor-pointer"
->
-  Book a test ride
-</button>
+                <Link
+                  href="/findozo"
+                  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+                >
+                  Book a test ride
+                </Link>
 
                 <Link
                   href="/findozo"
@@ -579,469 +1129,6 @@ const openModal = (mode: "partner" | "service" | "fleet" | "test-ride") => {
           </div>
         </div>
       </section>
-
-      {/* Centered Partner / Service Partner / Fleet Modal */}
-      {modalMode && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="partner-modal-title"
-          onClick={closeModal}
-        >
-          <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Top-Right Close Button */}
-            <button
-              type="button"
-              onClick={closeModal}
-              aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
-            >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-
-            <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-              {/* Eyebrow & Heading */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
-                EXPLORE THE EXPERIENCE
-              </span>
-              <h2
-                id="partner-modal-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]"
-              >
-                {modalTitle}
-              </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your
-                fit.
-              </p>
-
-              {/* Test Mode Info Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
-                <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 3h6" />
-                  <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
-                </svg>
-                <span>
-                  Test mode. This form won't send your details or create a
-                  real booking.
-                </span>
-              </div>
-
-              {/* 3-Step Indicator */}
-              <div className="mb-7 flex items-center justify-between gap-2">
-                {[
-                  { id: 1 as const, label: "Your plans" },
-                  { id: 2 as const, label: "Your details" },
-                  { id: 3 as const, label: "Review" },
-                ].map((s) => {
-                  const isActive = step === s.id;
-                  const isDone = step > s.id;
-                  return (
-                    <div key={s.id} className="flex items-center gap-2">
-                      <span
-                        className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
-                          isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
-                        }`}
-                      >
-                        {s.id}
-                      </span>
-                      <span
-                        className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
-                        }`}
-                      >
-                        {s.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Submitted Confirmation */}
-              {submitted ? (
-                <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
-                    <svg
-                      className="h-7 w-7"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
-                    Preview complete
-                  </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
-                    No personal details were saved or sent because this form is
-                    in test mode.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={closeModal}
-                    className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (step < 3) {
-                      setStep((prev) => (prev + 1) as 1 | 2 | 3);
-                    } else {
-                      setSubmitted(true);
-                    }
-                  }}
-                  className="flex flex-1 flex-col"
-                >
-                  {/* Step 1: Your plans */}
-                  {step === 1 && (
-                    <div className="space-y-5">
-                      <div>
-                        <label
-                          htmlFor="vehicle-interest"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Vehicle of interest
-                        </label>
-                        <div className="relative">
-                          <select
-                            id="vehicle-interest"
-                            value={form.vehicle}
-                            onChange={(e) =>
-                              setForm({ ...form, vehicle: e.target.value })
-                            }
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
-                          >
-                            <option value="Help me choose">
-                              Help me choose
-                            </option>
-                            <option value="Flio">Flio</option>
-                            <option value="Flio Pro">Flio Pro</option>
-                            <option value="Bheem">Bheem</option>
-                            <option value="Bheem Lite">Bheem Lite</option>
-                          </select>
-                          <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="partner-pin-code"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Your PIN code *
-                        </label>
-                        <input
-                          id="partner-pin-code"
-                          type="text"
-                          required
-                          inputMode="numeric"
-                          pattern="[0-9]{6}"
-                          maxLength={6}
-                          value={form.pinCode}
-                          onChange={(e) =>
-                            setForm({
-                              ...form,
-                              pinCode: e.target.value.replace(/\D/g, ""),
-                            })
-                          }
-                          placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
-                          Helps us connect you with the right team.
-                        </p>
-                      </div>
-
-                     {modalMode === "test-ride" ? (
-                        <div>
-                          <label
-                            htmlFor="partner-tr-date"
-                            className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                          >
-                            Preferred date{" "}
-                            <span className="font-normal text-[#6D796B]">
-                              optional
-                            </span>
-                          </label>
-                          <input
-                            id="partner-tr-date"
-                            type="date"
-                            value={form.preferredDate}
-                            onChange={(e) =>
-                              setForm({
-                                ...form,
-                                preferredDate: e.target.value,
-                              })
-                            }
-                            className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] outline-none transition focus:border-[#1F3B2B]"
-                          />
-                          <p className="mt-2 text-[12.5px] text-[#5C6955]">
-                            Your preferred date is a request, subject to
-                            availability.
-                          </p>
-                        </div>
-                      ) : (
-                        <>
-                          <div>
-                            <label
-                              htmlFor="company-name"
-                              className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                            >
-                              Company / business name{" "}
-                              <span className="font-normal text-[#6D796B]">
-                                optional
-                              </span>
-                            </label>
-                            <input
-                              id="company-name"
-                              type="text"
-                              value={form.companyName}
-                              onChange={(e) =>
-                                setForm({
-                                  ...form,
-                                  companyName: e.target.value,
-                                })
-                              }
-                              placeholder="Your business name"
-                              className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                            />
-                          </div>
-
-                          <div>
-                            <label
-                              htmlFor="partner-message"
-                              className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                            >
-                              How can we help?{" "}
-                              <span className="font-normal text-[#6D796B]">
-                                optional
-                              </span>
-                            </label>
-                            <textarea
-                              id="partner-message"
-                              rows={4}
-                              value={form.message}
-                              onChange={(e) =>
-                                setForm({ ...form, message: e.target.value })
-                              }
-                              placeholder="Tell us about your location, team or fleet needs."
-                              className="w-full resize-y rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                            />
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Step 2: Your details */}
-                  {step === 2 && (
-                    <div className="space-y-5">
-                      <div>
-                        <label
-                          htmlFor="partner-full-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Full name *
-                        </label>
-                        <input
-                          id="partner-full-name"
-                          type="text"
-                          required
-                          value={form.fullName}
-                          onChange={(e) =>
-                            setForm({ ...form, fullName: e.target.value })
-                          }
-                          placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="partner-phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Phone number *
-                        </label>
-                        <input
-                          id="partner-phone"
-                          type="tel"
-                          required
-                          value={form.phone}
-                          onChange={(e) =>
-                            setForm({ ...form, phone: e.target.value })
-                          }
-                          placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="partner-email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-                        >
-                          Email address{" "}
-                          <span className="font-normal text-[#6D796B]">
-                            optional
-                          </span>
-                        </label>
-                        <input
-                          id="partner-email"
-                          type="email"
-                          value={form.email}
-                          onChange={(e) =>
-                            setForm({ ...form, email: e.target.value })
-                          }
-                          placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-                        />
-                      </div>
-                      <ConsentCheckboxes
-  agreeContact={form.agreeContact}
-  agreeOffers={form.agreeOffers}
-  onChange={(field, value) =>
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
-/>
-                    </div>
-                  )}
-
-                  {/* Step 3: Review */}
-                  {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Enquiry type</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {modalMode === "service"
-                            ? "Service partner"
-                            : modalMode === "fleet"
-                              ? "Fleet solutions"
-                              : "Partner / Dealership"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {form.vehicle}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {form.pinCode || "—"}
-                        </span>
-                      </div>
-                      {form.companyName && (
-                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                          <span className="text-[#5C6955]">Company</span>
-                          <span className="font-medium text-[#1D2823]">
-                            {form.companyName}
-                          </span>
-                        </div>
-                      )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {form.fullName || "—"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">
-                          {form.phone || "—"}
-                        </span>
-                      </div>
-                      {form.message && (
-                        <div className="pt-1">
-                          <span className="mb-1 block text-[#5C6955]">
-                            Message
-                          </span>
-                          <p className="text-[#1D2823]">{form.message}</p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Bottom Actions */}
-                  <div className="mt-auto pt-8">
-                    <div className="flex items-center gap-3">
-                      {step > 1 && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setStep((prev) => (prev - 1) as 1 | 2 | 3)
-                          }
-                          className="rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
-                        >
-                          Back
-                        </button>
-                      )}
-                      <button
-                        type="submit"
-                        className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
-                      >
-                        {step === 3 ? "Submit preview" : "Continue"}
-                      </button>
-                    </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
-                      Preview only · No personal details are saved
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
