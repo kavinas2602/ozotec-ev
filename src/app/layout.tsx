@@ -5,6 +5,7 @@ import './globals.css';
 import Navbar from '@/components/shell/Navbar';
 import Footer from '@/components/shell/Footer';
 import { getVehicles } from '@/lib/vehicles';
+import { ThemeProvider } from '@/components/shared/ThemeProvider';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -32,15 +33,26 @@ export default async function RootLayout({
   const vehicles = await getVehicles();
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} overflow-x-clip`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} overflow-x-clip`}
+    >
       <body
-        className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-white text-neutral-900 antialiased overflow-x-clip`}
+        className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50 antialiased overflow-x-clip`}
       >
-        <Suspense fallback={<div className="h-16 w-full" />}>
-          <Navbar vehicles={vehicles} />
-        </Suspense>
-        <main className="flex-1 min-w-0 w-full">{children}</main>
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Suspense fallback={<div className="h-16 w-full" />}>
+            <Navbar vehicles={vehicles} />
+          </Suspense>
+          <main className="flex-1 min-w-0 w-full">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

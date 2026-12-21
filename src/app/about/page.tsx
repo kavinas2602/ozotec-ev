@@ -36,33 +36,51 @@ const MILESTONES = [
   },
 ];
 
+const LEADERS = [
+  {
+    name: "Barathan K",
+    role: "Founder & CEO",
+    image: "/images/leader-barathan.jpg",
+  },
+  {
+    name: "Padmavathi B",
+    role: "Joint Director",
+    image: "/images/leader-padmavathi.jpg",
+  },
+  {
+    name: "Monish Kumar J",
+    role: "Joint Director",
+    image: "/images/leader-monish.jpg",
+  },
+];
+
 export default function AboutPage() {
   const [activeYear, setActiveYear] = useState("2002");
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
       {/* 1. Hero Band */}
-      <section className="w-full bg-[#EEF2EB] pt-14 pb-10 sm:pt-20 sm:pb-12 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
+      <section className="w-full bg-[#EEF2EB] dark:bg-black border-b border-transparent dark:border-white/20 pt-14 pb-10 sm:pt-20 sm:pb-12 transition-colors duration-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <span className="mb-4 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-4 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 ABOUT OZOTEC
               </span>
 
               <h1 className="mb-5 text-[48px] leading-[1.06] tracking-[-0.03em] sm:text-[62px] lg:text-[68px]">
-                <span className="block font-medium text-[#1C2520]">
+                <span className="block font-medium text-neutral-950 dark:text-white">
                   Innovation to
                 </span>
-                <span className="block font-medium tracking-[-0.025em] text-[#627D5E]">
+                <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
                   Serve Society
                 </span>
               </h1>
 
-              <p className="mb-8 max-w-[490px] text-[15.5px] font-normal leading-[1.65] text-[#5C6955] sm:text-[16.5px]">
+              <p className="mb-8 max-w-[490px] text-[15.5px] font-normal leading-[1.65] text-neutral-600 dark:text-white sm:text-[16.5px]">
                 Meaningful innovation makes everyday life better. That belief
                 guides our work in electric mobility, for the people who ride
                 with us and the communities they serve.
@@ -71,13 +89,13 @@ export default function AboutPage() {
               <div className="flex flex-wrap items-center gap-5">
                 <Link
                   href="/vehicles"
-                  className="inline-flex items-center justify-center rounded-full bg-[#1F3B2B] px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                  className="inline-flex items-center justify-center rounded-full bg-[#1F4532] px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black"
                 >
                   Explore our vehicles
                 </Link>
                 <a
                   href="#our-story"
-                  className="text-[13.5px] font-medium text-[#224130] transition hover:underline"
+                  className="text-[13.5px] font-medium text-[#1F4532] dark:text-[#52B788] transition hover:underline underline-offset-4"
                 >
                   Discover our story
                 </a>
@@ -89,11 +107,11 @@ export default function AboutPage() {
               <div className="relative flex w-full max-w-[500px] items-center justify-center pt-6 pb-4">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-2 select-none text-[46px] font-semibold tracking-[0.04em] uppercase text-[#B9C8B4]/65 sm:text-[58px]"
+                  className="pointer-events-none absolute top-0 left-2 select-none text-[46px] font-semibold tracking-[0.04em] uppercase text-[#1F4532]/15 dark:text-[#52B788]/15 sm:text-[58px]"
                 >
                   PURPOSE
                 </span>
-                <div className="flex h-[320px] w-[320px] items-center justify-center rounded-full bg-[#DCE5D7] sm:h-[370px] sm:w-[370px]">
+                <div className="flex h-[320px] w-[320px] items-center justify-center rounded-full bg-[#DCE5D7] dark:bg-neutral-900 dark:border dark:border-white/20 sm:h-[370px] sm:w-[370px]">
                   <img
                     src="/images/ozotec-purpose-scooter.png"
                     alt="Ozotec electric scooter"
@@ -101,18 +119,18 @@ export default function AboutPage() {
                   />
                 </div>
               </div>
-              <div className="mt-2 flex items-center gap-2.5 text-[12.5px] text-[#5C6955]">
-                <span className="h-[1px] w-4 bg-[#7B8A76]" />
+              <div className="mt-2 flex items-center gap-2.5 text-[12.5px] text-neutral-600 dark:text-white">
+                <span className="h-[1px] w-4 bg-[#1F4532] dark:bg-[#52B788]" />
                 <span>Built around everyday life.</span>
               </div>
             </div>
           </div>
 
           {/* Bottom Strip */}
-          <div className="mt-12 grid grid-cols-1 gap-4 border-t border-[#DCE3D8] pt-5 text-[12.5px] text-[#5C6955] sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 border-t border-neutral-300/70 dark:border-white/20 pt-5 text-[12.5px] text-neutral-600 dark:text-white sm:grid-cols-3">
             <div className="flex items-center gap-2">
               <svg
-                className="h-4 w-4 text-[#4B634E]"
+                className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -134,7 +152,7 @@ export default function AboutPage() {
 
             <div className="flex items-center gap-2 sm:justify-center">
               <svg
-                className="h-4 w-4 text-[#4B634E]"
+                className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -151,7 +169,7 @@ export default function AboutPage() {
 
             <div className="flex items-center gap-2 sm:justify-end">
               <svg
-                className="h-4 w-4 text-[#4B634E]"
+                className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -170,20 +188,23 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Our Story & Timeline */}
-      <section id="our-story" className="w-full bg-white py-16 sm:py-24 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
+      <section
+        id="our-story"
+        className="w-full bg-white dark:bg-neutral-950 py-16 sm:py-24 transition-colors duration-200"
+      >
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 OUR STORY
               </span>
-              <h2 className="mb-5 text-[36px] font-medium leading-[1.1] tracking-[-0.025em] text-[#1C2520] sm:text-[44px]">
+              <h2 className="mb-5 text-[36px] font-medium leading-[1.1] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
                 An engineering spirit.
                 <br />
                 An everyday purpose.
               </h2>
 
-              <div className="space-y-4 text-[14.5px] leading-[1.68] text-[#5C6955]">
+              <div className="space-y-4 text-[14.5px] leading-[1.68] text-neutral-600 dark:text-white">
                 <p>
                   Founded in 2002 by K. Barathan, Ozotec began with technology
                   and engineering. Experience in telecom and textile engineering
@@ -199,22 +220,22 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded-[22px] border border-[#E4E9E2] bg-[#F6F8F4]">
+              <div className="overflow-hidden rounded-[22px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-[#F6F8F4] dark:bg-black">
                 <img
                   src="/images/ozotec-heritage-story.jpg"
                   alt="From Ozotec's journey in engineering and innovation"
                   className="h-[280px] w-full object-cover sm:h-[340px]"
                 />
               </div>
-              <p className="mt-2.5 text-[12px] text-[#6E7B68]">
-                From Ozotec's journey in engineering and innovation.
+              <p className="mt-2.5 text-[12px] text-neutral-500 dark:text-white">
+                From Ozotec&apos;s journey in engineering and innovation.
               </p>
             </div>
           </div>
 
-          {/* 4-Step Timeline */}
-          <div className="mt-14 border-t border-[#E6ECE3] pt-8">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4-Step Timeline with extra breathing room */}
+          <div className="mt-16 sm:mt-20 border-t border-neutral-200 dark:border-white/25 pt-12 pb-4">
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
               {MILESTONES.map((item) => {
                 const isSelected = activeYear === item.year;
                 return (
@@ -222,27 +243,31 @@ export default function AboutPage() {
                     key={item.year}
                     type="button"
                     onClick={() => setActiveYear(item.year)}
-                    className="group text-left transition focus:outline-none"
+                    className="group text-left py-2 transition focus:outline-none cursor-pointer"
                   >
-                    <div className="mb-3 flex items-center gap-3">
+                    <div className="mb-5 flex items-center gap-4">
                       <span
-                        className={`text-[15px] font-semibold transition ${
-                          isSelected ? "text-[#1F3B2B]" : "text-[#4F5D49]"
+                        className={`text-[16px] font-semibold transition ${
+                          isSelected
+                            ? "text-[#1F4532] dark:text-[#52B788]"
+                            : "text-neutral-500 dark:text-white/75 group-hover:text-[#1F4532] dark:group-hover:text-[#52B788]"
                         }`}
                       >
                         {item.year}
                       </span>
-                      <span className="h-[1px] flex-1 bg-[#DCE3D8]" />
+                      <span className="h-[1px] flex-1 bg-neutral-200 dark:bg-white/25" />
                       <span
-                        className={`h-2 w-2 rounded-full transition ${
-                          isSelected ? "bg-[#1F3B2B] scale-125" : "bg-[#627D5E]"
+                        className={`h-2.5 w-2.5 rounded-full transition ${
+                          isSelected
+                            ? "bg-[#1F4532] dark:bg-[#52B788] scale-125"
+                            : "bg-neutral-300 dark:bg-white/40 group-hover:bg-[#1F4532] dark:group-hover:bg-[#52B788]"
                         }`}
                       />
                     </div>
-                    <h3 className="mb-1.5 text-[15.5px] font-semibold text-[#1C2520] group-hover:text-[#1F3B2B]">
+                    <h3 className="mb-2 text-[16.5px] font-semibold text-neutral-950 dark:text-white group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-[13px] leading-[1.6] text-[#5C6955]">
+                    <p className="text-[13.5px] leading-[1.65] text-neutral-500 dark:text-white">
                       {item.description}
                     </p>
                   </button>
@@ -254,27 +279,27 @@ export default function AboutPage() {
       </section>
 
       {/* 3. What Drives Us */}
-      <section className="w-full border-t border-[#E6ECE3] bg-[#F7F9F5] py-16 sm:py-20 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
+      <section className="w-full border-t border-neutral-200 dark:border-white/20 bg-[#F7F9F5] dark:bg-black/40 py-16 sm:py-20 transition-colors duration-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 WHAT DRIVES US
               </span>
-              <h2 className="text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-[#1C2520] sm:text-[42px]">
+              <h2 className="text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
                 A purpose behind every decision.
               </h2>
             </div>
-           <p className="max-w-[380px] text-[13px] leading-[1.6] text-[#5C6955] text-left text-balance">
-  Three simple principles keep our work connected to the people and places it is
-  meant to serve.
-</p>
+            <p className="max-w-[380px] text-[13px] leading-[1.6] text-neutral-600 dark:text-white text-left text-balance">
+              Three simple principles keep our work connected to the people and
+              places it is meant to serve.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Sustainability first - Leaf Icon */}
-            <div className="rounded-[20px] border border-[#E2E8DF] bg-white p-7">
-              <div className="mb-6 text-[#3B5B3E]">
+            {/* Sustainability first */}
+            <div className="rounded-[22px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-7 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60">
+              <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -294,18 +319,18 @@ export default function AboutPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1C2520]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 Sustainability first
               </h3>
-              <p className="text-[13.5px] leading-[1.64] text-[#5C6955]">
+              <p className="text-[13.5px] leading-[1.64] text-neutral-600 dark:text-white">
                 We work towards lower-emission mobility and encourage more
                 sustainable choices in how people move.
               </p>
             </div>
 
             {/* Innovation with purpose */}
-            <div className="rounded-[20px] border border-[#E2E8DF] bg-white p-7">
-              <div className="mb-6 text-[#3B5B3E]">
+            <div className="rounded-[22px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-7 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60">
+              <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -320,18 +345,18 @@ export default function AboutPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1C2520]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 Innovation with purpose
               </h3>
-              <p className="text-[13.5px] leading-[1.64] text-[#5C6955]">
+              <p className="text-[13.5px] leading-[1.64] text-neutral-600 dark:text-white">
                 We keep exploring technology that makes the riding and ownership
                 experience more useful, thoughtful and practical.
               </p>
             </div>
 
-            {/* People at the centre - Heart Handshake Icon */}
-            <div className="rounded-[20px] border border-[#E2E8DF] bg-white p-7">
-              <div className="mb-6 text-[#3B5B3E]">
+            {/* People at the centre */}
+            <div className="rounded-[22px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-7 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60">
+              <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -361,11 +386,11 @@ export default function AboutPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1C2520]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 People at the centre
               </h3>
-              <p className="text-[13.5px] leading-[1.64] text-[#5C6955]">
-                Riders' needs, safety and satisfaction inform our decisions,
+              <p className="text-[13.5px] leading-[1.64] text-neutral-600 dark:text-white">
+                Riders&apos; needs, safety and satisfaction inform our decisions,
                 from product development to the support that follows.
               </p>
             </div>
@@ -374,13 +399,13 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Our Approach (Dark Forest Card) */}
-      <section className="w-full bg-white py-16 sm:py-20 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
-          <div className="rounded-[28px] bg-[#213B2C] p-8 text-white sm:p-12 lg:p-14">
+      <section className="w-full bg-white dark:bg-neutral-950 py-16 sm:py-20 transition-colors duration-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[28px] bg-[#173628] dark:bg-black dark:border-2 dark:border-white/30 p-8 text-white sm:p-12 lg:p-14">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
-                  <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9DB3A4]">
+                  <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                     OUR APPROACH
                   </span>
                   <h2 className="mb-5 text-[36px] font-medium leading-[1.1] tracking-[-0.025em] text-white sm:text-[44px]">
@@ -388,7 +413,7 @@ export default function AboutPage() {
                     <br />
                     Made for everyday needs.
                   </h2>
-                  <p className="mb-8 max-w-[450px] text-[14px] leading-[1.68] text-[#C4D2C8]">
+                  <p className="mb-8 max-w-[450px] text-[14px] leading-[1.68] text-white/85 dark:text-white">
                     From development to manufacturing, our focus is a practical
                     electric vehicle for Indian roads. We bring research,
                     engineering and an understanding of riders together in the
@@ -399,46 +424,46 @@ export default function AboutPage() {
                 <div>
                   <Link
                     href="/ownership"
-                    className="inline-block border-b border-white/60 pb-1 text-[13px] font-medium text-white transition hover:border-white"
+                    className="inline-block border-b border-[#52B788]/80 pb-1 text-[13px] font-medium text-[#52B788] transition hover:border-white hover:text-white"
                   >
                     Get to know electric ownership
                   </Link>
                 </div>
               </div>
 
-              <div className="divide-y divide-white/15 lg:col-span-6">
+              <div className="divide-y divide-white/20 lg:col-span-6">
                 <div className="pb-6">
-                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#9DB3A4]">
+                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                     RESEARCH
                   </span>
                   <h3 className="mb-1 text-[16.5px] font-semibold text-white">
                     Start with a useful question.
                   </h3>
-                  <p className="text-[13px] leading-[1.6] text-[#C4D2C8]">
+                  <p className="text-[13px] leading-[1.6] text-white/85 dark:text-white">
                     Understand the journeys and needs a vehicle has to serve.
                   </p>
                 </div>
 
                 <div className="py-6">
-                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#9DB3A4]">
+                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                     ENGINEERING
                   </span>
                   <h3 className="mb-1 text-[16.5px] font-semibold text-white">
                     Give ideas a practical form.
                   </h3>
-                  <p className="text-[13px] leading-[1.6] text-[#C4D2C8]">
+                  <p className="text-[13px] leading-[1.6] text-white/85 dark:text-white">
                     Connect technology with performance and everyday utility.
                   </p>
                 </div>
 
                 <div className="pt-6">
-                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#9DB3A4]">
+                  <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                     MANUFACTURING
                   </span>
                   <h3 className="mb-1 text-[16.5px] font-semibold text-white">
                     Bring the vision to the road.
                   </h3>
-                  <p className="text-[13px] leading-[1.6] text-[#C4D2C8]">
+                  <p className="text-[13px] leading-[1.6] text-white/85 dark:text-white">
                     Build electric vehicles around the realities of Indian use.
                   </p>
                 </div>
@@ -449,81 +474,60 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Our Leadership */}
-      <section className="w-full bg-white pt-4 pb-16 sm:pb-20 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
+      <section className="w-full bg-white dark:bg-neutral-950 pt-4 pb-16 sm:pb-20 transition-colors duration-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 OUR LEADERSHIP
               </span>
-              <h2 className="text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-[#1C2520] sm:text-[42px]">
+              <h2 className="text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
                 People behind the purpose.
               </h2>
             </div>
-            <p className="max-w-[320px] text-[13px] leading-[1.6] text-[#5C6955] md:text-right">
-              Meet the leadership guiding Ozotec's journey in technology,
+            <p className="max-w-[320px] text-[13px] leading-[1.6] text-neutral-600 dark:text-white md:text-right">
+              Meet the leadership guiding Ozotec&apos;s journey in technology,
               engineering and electric mobility.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="flex items-center gap-4 rounded-[20px] border border-[#E4E9E2] bg-white p-4">
-              <img
-                src="/images/leader-barathan.jpg"
-                alt="Barathan K"
-                className="h-20 w-20 shrink-0 rounded-[14px] object-cover"
-              />
-              <div>
-                <h3 className="text-[15.5px] font-semibold text-[#1C2520]">
-                  Barathan K
-                </h3>
-                <p className="text-[12.5px] text-[#5C6955]">Founder & CEO</p>
+            {LEADERS.map((leader) => (
+              <div
+                key={leader.name}
+                className="flex items-center gap-5 sm:gap-6 rounded-[24px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-7 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60"
+              >
+                <img
+                  src={leader.image}
+                  alt={leader.name}
+                  className="h-28 w-28 sm:h-32 sm:w-32 shrink-0 rounded-[18px] object-cover border border-neutral-200 dark:border-white/20"
+                />
+                <div className="min-w-0">
+                  <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+                    {leader.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#1F4532] dark:text-[#52B788]">
+                    {leader.role}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-4 rounded-[20px] border border-[#E4E9E2] bg-white p-4">
-              <img
-                src="/images/leader-padmavathi.jpg"
-                alt="Padmavathi B"
-                className="h-20 w-20 shrink-0 rounded-[14px] object-cover"
-              />
-              <div>
-                <h3 className="text-[15.5px] font-semibold text-[#1C2520]">
-                  Padmavathi B
-                </h3>
-                <p className="text-[12.5px] text-[#5C6955]">Joint Director</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 rounded-[20px] border border-[#E4E9E2] bg-white p-4">
-              <img
-                src="/images/leader-monish.jpg"
-                alt="Monish Kumar J"
-                className="h-20 w-20 shrink-0 rounded-[14px] object-cover"
-              />
-              <div>
-                <h3 className="text-[15.5px] font-semibold text-[#1C2520]">
-                  Monish Kumar J
-                </h3>
-                <p className="text-[12.5px] text-[#5C6955]">Joint Director</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 6. Let's Move Forward CTA Band */}
-      <section className="w-full border-t border-[#E4E9E2] bg-[#EEF2EB] py-12 sm:py-14 lg:px-20">
-        <div className="w-full px-6 sm:px-10 lg:px-0">
+      <section className="w-full border-t border-neutral-200 dark:border-white/25 bg-[#EEF2EB] dark:bg-black py-12 sm:py-14 transition-colors duration-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div>
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
-                LET'S MOVE FORWARD
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+                LET&apos;S MOVE FORWARD
               </span>
-              <h2 className="mb-1.5 text-[30px] font-medium tracking-[-0.025em] text-[#1C2520] sm:text-[36px]">
+              <h2 className="mb-1.5 text-[30px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[36px]">
                 Find your place in the journey.
               </h2>
-              <p className="text-[13.5px] text-[#5C6955]">
+              <p className="text-[13.5px] text-neutral-600 dark:text-white">
                 Explore an electric ride for your day, or help bring Ozotec to
                 more riders and businesses.
               </p>
@@ -532,13 +536,13 @@ export default function AboutPage() {
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/vehicles"
-                className="inline-flex items-center justify-center rounded-full bg-[#1F3B2B] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#162C20]"
+                className="inline-flex items-center justify-center rounded-full bg-[#1F4532] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black"
               >
                 Find your Ozotec
               </Link>
               <Link
                 href="/partner"
-                className="inline-flex items-center justify-center rounded-full border border-[#C9D3C5] bg-white px-6 py-3 text-[13px] font-semibold text-[#224130] transition hover:bg-[#F6F8F4]"
+                className="inline-flex items-center justify-center rounded-full border border-[#1F4532]/25 dark:border-white/30 bg-white dark:bg-transparent px-6 py-3 text-[13px] font-semibold text-[#1F4532] dark:text-white transition hover:bg-[#1F4532] hover:text-white dark:hover:bg-[#52B788] dark:hover:border-[#52B788] dark:hover:text-black"
               >
                 Partner with us
               </Link>

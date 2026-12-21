@@ -377,28 +377,28 @@ function FaqsContent() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
       {/* 1. Hero Band */}
-      <section className="w-full border-b border-[#E5E9DF] bg-[#F1F3EC] py-16 sm:py-22">
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
+      <section className="w-full border-b border-[#E5E9DF] dark:border-white/20 bg-[#F1F3EC] dark:bg-neutral-950 py-16 sm:py-22 transition-colors duration-200">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Headline */}
             <div className="lg:col-span-6">
-              <span className="mb-4 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-4 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 OZOTEC HELP CENTRE
               </span>
 
               <h1 className="mb-5 text-[44px] leading-[1.06] tracking-[-0.03em] sm:text-[58px] lg:text-[66px]">
-                <span className="block font-medium text-[#1D2823]">
+                <span className="block font-medium text-neutral-950 dark:text-white">
                   Good questions.
                 </span>
-                <span className="block font-medium tracking-[-0.025em] text-[#5B7553]">
+                <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
                   Clear answers.
                 </span>
               </h1>
 
-              <p className="max-w-[490px] text-[15px] leading-[1.65] text-[#5C6955] sm:text-[16px]">
+              <p className="max-w-[490px] text-[15px] leading-[1.65] text-neutral-600 dark:text-white sm:text-[16px]">
                 From your first electric ride to everyday ownership. Find
                 answers about charging, battery care, range and keeping your
                 Ozotec ready for the road.
@@ -407,14 +407,14 @@ function FaqsContent() {
 
             {/* Right Search Box Card */}
             <div className="lg:col-span-6">
-              <div className="rounded-[26px] border border-[#E5E8DF] bg-[#FAFBF8] p-7 shadow-[0_14px_34px_rgba(29,40,35,0.035)] sm:p-9">
-                <h2 className="mb-4 text-[17px] font-semibold tracking-[-0.015em] text-[#1D2823] sm:text-[18px]">
+              <div className="rounded-[26px] border border-[#E5E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-7 shadow-[0_14px_34px_rgba(29,40,35,0.035)] sm:p-9">
+                <h2 className="mb-4 text-[17px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white sm:text-[18px]">
                   What would you like to know?
                 </h2>
 
-                <div className="mb-3.5 flex items-center rounded-xl border border-[#DCE1D6] bg-white px-4 py-3.5 transition focus-within:border-[#234C32]">
+                <div className="mb-3.5 flex items-center rounded-xl border border-[#DCE1D6] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 transition focus-within:border-[#1F4532] dark:focus-within:border-[#52B788]">
                   <svg
-                    className="mr-3 h-4 w-4 shrink-0 text-[#7B8776]"
+                    className="mr-3 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -432,13 +432,13 @@ function FaqsContent() {
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Search range, charging, warranty..."
                     aria-label="Search FAQs"
-                    className="w-full bg-transparent text-[14px] text-[#1D2823] outline-none placeholder:text-[#84907F]"
+                    className="w-full bg-transparent text-[14px] text-neutral-950 dark:text-white outline-none placeholder:text-neutral-400 dark:placeholder:text-white/50"
                   />
                   {searchInput && (
                     <button
                       type="button"
                       onClick={() => setSearchInput("")}
-                      className="ml-2 text-[12px] text-[#7B8776] hover:text-[#1D2823]"
+                      className="ml-2 cursor-pointer text-[12px] text-neutral-500 dark:text-white/80 hover:text-neutral-950 dark:hover:text-white"
                       aria-label="Clear search"
                     >
                       ✕
@@ -446,11 +446,11 @@ function FaqsContent() {
                   )}
                 </div>
 
-                <p className="mb-5 text-[12.5px] text-[#6E7B68]">
+                <p className="mb-5 text-[12.5px] text-neutral-600 dark:text-white">
                   Search a topic or browse the categories below.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[12.5px] text-[#6E7B68]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[12.5px] text-neutral-600 dark:text-white">
                   <span>Popular:</span>
                   {[
                     { label: "Home charging", query: "home" },
@@ -461,7 +461,7 @@ function FaqsContent() {
                       key={item.label}
                       type="button"
                       onClick={() => handlePopularClick(item.query)}
-                      className="font-medium text-[#4F5D49] underline decoration-[#9AA696] underline-offset-4 transition hover:text-[#1D2823]"
+                      className="cursor-pointer font-medium text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 transition hover:opacity-80"
                     >
                       {item.label}
                     </button>
@@ -476,12 +476,12 @@ function FaqsContent() {
       {/* 2. Main Two-Column FAQ Directory */}
       <section
         id="faq-directory"
-        className="mx-auto w-full max-w-[1320px] px-6 py-14 sm:px-12 sm:py-16 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 py-14 sm:py-16"
       >
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Sidebar */}
           <aside className="lg:sticky lg:top-8 lg:col-span-3">
-            <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               BROWSE BY TOPIC
             </span>
 
@@ -489,18 +489,18 @@ function FaqsContent() {
               <button
                 type="button"
                 onClick={() => setSelectedTopic("all")}
-                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
                   selectedTopic === "all"
-                    ? "bg-[#F1F3EC] font-semibold text-[#1D2823]"
-                    : "font-medium text-[#5C6955] hover:bg-[#F7F9F5] hover:text-[#1D2823]"
+                    ? "bg-[#F1F3EC] dark:bg-black dark:border dark:border-[#52B788]/60 font-semibold text-[#1F4532] dark:text-[#52B788]"
+                    : "font-medium text-neutral-600 dark:text-white hover:bg-[#F7F9F5] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
                 }`}
               >
                 <span>All questions</span>
                 <span
-                  className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium ${
+                  className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium tabular-nums ${
                     selectedTopic === "all"
-                      ? "bg-white text-[#1D2823] shadow-2xs"
-                      : "bg-[#F3F6F1] text-[#6E7B68]"
+                      ? "bg-white dark:bg-neutral-900 text-[#1F4532] dark:text-[#52B788] shadow-2xs"
+                      : "bg-[#F3F6F1] dark:bg-white/10 text-neutral-600 dark:text-white"
                   }`}
                 >
                   {topicCounts.all}
@@ -514,18 +514,18 @@ function FaqsContent() {
                     key={topic.id}
                     type="button"
                     onClick={() => setSelectedTopic(topic.id)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
                       isActive
-                        ? "bg-[#F1F3EC] font-semibold text-[#1D2823]"
-                        : "font-medium text-[#5C6955] hover:bg-[#F7F9F5] hover:text-[#1D2823]"
+                        ? "bg-[#F1F3EC] dark:bg-black dark:border dark:border-[#52B788]/60 font-semibold text-[#1F4532] dark:text-[#52B788]"
+                        : "font-medium text-neutral-600 dark:text-white hover:bg-[#F7F9F5] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
                     }`}
                   >
                     <span>{topic.label}</span>
                     <span
-                      className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium ${
+                      className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium tabular-nums ${
                         isActive
-                          ? "bg-white text-[#1D2823] shadow-2xs"
-                          : "bg-[#F3F6F1] text-[#6E7B68]"
+                          ? "bg-white dark:bg-neutral-900 text-[#1F4532] dark:text-[#52B788] shadow-2xs"
+                          : "bg-[#F3F6F1] dark:bg-white/10 text-neutral-600 dark:text-white"
                       }`}
                     >
                       {topicCounts[topic.id]}
@@ -536,8 +536,8 @@ function FaqsContent() {
             </nav>
 
             {/* Prefer a conversation card */}
-            <div className="mt-7 rounded-2xl border border-[#E2E8DF] bg-[#F8FAF7] p-6">
-              <div className="mb-3.5 text-[#3B5B3E]">
+            <div className="mt-7 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-6">
+              <div className="mb-3.5 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -552,15 +552,15 @@ function FaqsContent() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-1.5 text-[15px] font-semibold text-[#1D2823]">
+              <h3 className="mb-1.5 text-[15px] font-semibold text-neutral-950 dark:text-white">
                 Prefer a conversation?
               </h3>
-              <p className="mb-4 text-[13px] leading-[1.6] text-[#5C6955]">
+              <p className="mb-4 text-[13px] leading-[1.6] text-neutral-600 dark:text-white">
                 Our support team can help you find the next step.
               </p>
               <Link
                 href="/support"
-                className="inline-block text-[13px] font-semibold text-[#1F3B2B] underline decoration-[#9AA696] underline-offset-4 hover:text-[#162C20]"
+                className="inline-block text-[13px] font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 hover:opacity-80"
               >
                 Contact support
               </Link>
@@ -570,9 +570,9 @@ function FaqsContent() {
           {/* Right FAQ Content Column */}
           <div className="lg:col-span-9">
             {/* Top Status & Controls Bar */}
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#ECEFEA] pb-4">
-              <p className="text-[13px] text-[#5C6955]">
-                <span className="font-semibold text-[#1D2823]">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-white/25 pb-4">
+              <p className="text-[13px] text-neutral-600 dark:text-white">
+                <span className="font-semibold text-neutral-950 dark:text-white tabular-nums">
                   {filteredFaqs.length}
                 </span>{" "}
                 {filteredFaqs.length === 1 ? "answer" : "answers"}{" "}
@@ -584,7 +584,7 @@ function FaqsContent() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="text-[#5C6955] transition hover:text-[#1D2823]"
+                    className="cursor-pointer text-neutral-600 dark:text-white transition hover:text-neutral-950 dark:hover:text-[#52B788]"
                   >
                     Reset filters
                   </button>
@@ -594,7 +594,7 @@ function FaqsContent() {
                   <button
                     type="button"
                     onClick={handleToggleAll}
-                    className="font-semibold text-[#1F3B2B] transition hover:underline"
+                    className="cursor-pointer font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:underline"
                   >
                     {allExpanded ? "Collapse all" : "Expand all"}
                   </button>
@@ -613,15 +613,15 @@ function FaqsContent() {
                   return (
                     <div key={topic.id}>
                       <div className="mb-5">
-                        <h2 className="mb-1 text-[23px] font-semibold tracking-[-0.02em] text-[#1D2823] sm:text-[26px]">
+                        <h2 className="mb-1 text-[23px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[26px]">
                           {topic.label}
                         </h2>
-                        <p className="text-[13.5px] text-[#5C6955]">
+                        <p className="text-[13.5px] text-neutral-600 dark:text-white">
                           {topic.subtitle}
                         </p>
                       </div>
 
-                      <div className="divide-y divide-[#E4E9E0] border-t border-b border-[#E4E9E0]">
+                      <div className="divide-y divide-neutral-200 dark:divide-white/20 border-t border-b border-neutral-200 dark:border-white/20">
                         {topicQuestions.map((faq) => {
                           const isOpen = Boolean(openIds[faq.id]);
                           return (
@@ -630,9 +630,9 @@ function FaqsContent() {
                                 type="button"
                                 onClick={() => toggleItem(faq.id)}
                                 aria-expanded={isOpen}
-                                className="group flex w-full items-center justify-between gap-6 py-5 text-left"
+                                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
                               >
-                                <span className="text-[15px] font-medium tracking-[-0.01em] text-[#1D2823] transition-colors group-hover:text-[#234C32] sm:text-[16px]">
+                                <span className="text-[15px] font-medium tracking-[-0.01em] text-neutral-950 dark:text-white transition-colors group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] sm:text-[16px]">
                                   {faq.question}
                                 </span>
 
@@ -641,8 +641,8 @@ function FaqsContent() {
                                   aria-hidden="true"
                                   className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
                                     isOpen
-                                      ? "scale-105 border-[#234C32] bg-[#234C32] text-white shadow-xs"
-                                      : "border-[#D5DDD1] bg-transparent text-[#3B5B3E] group-hover:border-[#234C32] group-hover:bg-[#F1F3EC]"
+                                      ? "scale-105 border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
+                                      : "border-[#D5DDD1] dark:border-white/30 bg-transparent text-[#1F4532] dark:text-[#52B788] group-hover:border-[#1F4532] dark:group-hover:border-[#52B788] group-hover:bg-[#F1F3EC] dark:group-hover:bg-white/10"
                                   }`}
                                 >
                                   <svg
@@ -680,7 +680,7 @@ function FaqsContent() {
                                 }`}
                               >
                                 <div className="overflow-hidden">
-                                  <p className="max-w-[780px] pr-12 text-[14px] leading-[1.68] text-[#5C6955]">
+                                  <p className="max-w-[780px] pr-12 text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                                     {faq.answer}
                                   </p>
                                 </div>
@@ -694,12 +694,12 @@ function FaqsContent() {
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#E2E8DF] bg-[#F8FAF7] p-8 text-[14px] text-[#5C6955]">
+              <div className="rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-8 text-[14px] text-neutral-600 dark:text-white">
                 No questions matched “{searchInput}”.{" "}
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="font-semibold text-[#1F3B2B] underline"
+                  className="cursor-pointer font-semibold text-[#1F4532] dark:text-[#52B788] underline"
                 >
                   Show all 28 answers
                 </button>
@@ -707,9 +707,9 @@ function FaqsContent() {
             )}
 
             {/* Bottom Guidance Disclaimer Box */}
-            <div className="mt-10 flex items-start gap-3.5 rounded-2xl border border-[#E2E8DF] bg-[#F8FAF7] px-5 py-4 text-[12.5px] leading-[1.6] text-[#5C6955]">
+            <div className="mt-10 flex items-start gap-3.5 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black px-5 py-4 text-[12.5px] leading-[1.6] text-neutral-600 dark:text-white">
               <svg
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#4B634E]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -723,11 +723,11 @@ function FaqsContent() {
               </svg>
               <p>
                 Guidance can vary by model, battery and configuration. Follow
-                your vehicle's owner manual and the warranty supplied with
+                your vehicle&apos;s owner manual and the warranty supplied with
                 it. For a specific concern,{" "}
                 <Link
                   href="/support"
-                  className="font-semibold text-[#1F3B2B] underline decoration-[#9AA696] underline-offset-4 hover:text-[#162C20]"
+                  className="font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 hover:opacity-80"
                 >
                   speak with our support team
                 </Link>
@@ -739,14 +739,14 @@ function FaqsContent() {
       </section>
 
       {/* 3. Your Next Step Band */}
-      <section className="w-full border-t border-[#E6ECE3] bg-[#F1F3EC] py-18 sm:py-22">
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
+      <section className="w-full border-t border-[#E6ECE3] dark:border-white/20 bg-[#F1F3EC] dark:bg-neutral-950 py-18 sm:py-22 transition-colors duration-200">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               YOUR NEXT STEP
             </span>
-            <h2 className="text-[34px] font-medium tracking-[-0.025em] text-[#1D2823] sm:text-[42px]">
-              Keep exploring. We're here to help.
+            <h2 className="text-[34px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
+              Keep exploring. We&apos;re here to help.
             </h2>
           </div>
 
@@ -754,10 +754,10 @@ function FaqsContent() {
             {/* Card 1 */}
             <Link
               href="/ownership"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] bg-[#FAFBF8] p-8 transition hover:border-[#C9D4C5] hover:bg-white hover:shadow-sm sm:p-9"
+              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-6 text-[#4B634E]">
+                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -773,14 +773,14 @@ function FaqsContent() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                   Understand EV ownership
                 </h3>
-                <p className="text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Explore charging, range and everyday care.
                 </p>
               </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F3B2B] group-hover:underline">
+              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Ownership guide
               </span>
             </Link>
@@ -788,10 +788,10 @@ function FaqsContent() {
             {/* Card 2 */}
             <Link
               href="/pricing"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] bg-[#FAFBF8] p-8 transition hover:border-[#C9D4C5] hover:bg-white hover:shadow-sm sm:p-9"
+              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-6 text-[#4B634E]">
+                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -806,14 +806,14 @@ function FaqsContent() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                   Plan your purchase
                 </h3>
-                <p className="text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Review vehicle pricing and what goes into your quote.
                 </p>
               </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F3B2B] group-hover:underline">
+              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Explore pricing
               </span>
             </Link>
@@ -821,10 +821,10 @@ function FaqsContent() {
             {/* Card 3 */}
             <Link
               href="/support"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] bg-[#FAFBF8] p-8 transition hover:border-[#C9D4C5] hover:bg-white hover:shadow-sm sm:p-9"
+              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-6 text-[#4B634E]">
+                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -839,14 +839,14 @@ function FaqsContent() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                   Speak with our team
                 </h3>
-                <p className="text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Find the right contact for your question.
                 </p>
               </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F3B2B] group-hover:underline">
+              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Visit support
               </span>
             </Link>
@@ -859,7 +859,9 @@ function FaqsContent() {
 
 export default function FaqsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={<div className="min-h-screen bg-white dark:bg-neutral-950" />}
+    >
       <FaqsContent />
     </Suspense>
   );

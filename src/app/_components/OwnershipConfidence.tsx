@@ -31,7 +31,7 @@ const CONFIDENCE_ITEMS = [
       'Make sense of range, riding conditions, battery lifespan, and your everyday commuting needs.',
     href: `/ownership#${OWNERSHIP_SECTION_IDS.range}`,
   },
- {
+  {
     title: 'People & Support',
     description:
       'Connect with Ozotec for the next step, servicing, or a friendly helping hand whenever needed.',
@@ -68,8 +68,7 @@ export default function OwnershipConfidence() {
         if (!dot) return;
         const threshold = index * 0.25;
         const active = progress >= threshold;
-        dot.style.borderColor = active ? '#1F4532' : '#d4d4d4';
-        dot.style.backgroundColor = active ? '#1F4532' : '#ffffff';
+        dot.dataset.active = active ? 'true' : 'false';
       });
     };
 
@@ -90,34 +89,34 @@ export default function OwnershipConfidence() {
   }, []);
 
   return (
-    <section className="w-full py-20 sm:py-24">
+    <section className="w-full py-20 sm:py-24 bg-white dark:bg-neutral-950 transition-colors duration-200">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto sm:mx-0 text-center sm:text-left mb-14 sm:mb-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4E6455] mb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#52B788] mb-4">
             Confidence comes from clarity
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-neutral-950">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-neutral-950 dark:text-white">
             Know your ride.
-            <span className="block text-[#1F4532] mt-1">
+            <span className="block text-[#1F4532] dark:text-[#52B788] mt-1">
               Love the journey.
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-neutral-500">
+          <p className="mt-4 text-sm sm:text-base text-neutral-500 dark:text-white">
             Let&apos;s make electric feel familiar.
           </p>
         </div>
 
         {/* Scroll-linked horizontal line + 4-column grid */}
         <div className="relative">
-          {/* Base gray track (desktop) */}
+          {/* Base track (desktop) */}
           <div
             ref={trackRef}
-            className="hidden lg:block relative h-[2px] w-full bg-neutral-200 overflow-hidden"
+            className="hidden lg:block relative h-[2px] w-full bg-neutral-200 dark:bg-white/25 overflow-hidden"
           >
             <div
               ref={fillRef}
-              className="h-full w-full bg-[#1F4532] origin-left will-change-transform"
+              className="h-full w-full bg-[#1F4532] dark:bg-[#52B788] origin-left will-change-transform"
               style={{ transform: 'scaleX(0)' }}
             />
           </div>
@@ -127,30 +126,30 @@ export default function OwnershipConfidence() {
               <Link
                 key={title}
                 href={href}
-                className="group relative flex flex-col items-center text-center sm:items-start sm:text-left justify-between pt-8 lg:pt-12 pb-8 lg:pb-6 lg:pr-8 lg:pl-6 first:lg:pl-0 border-t lg:border-t-0 lg:border-l first:lg:border-l-0 border-neutral-200 transition-colors"
+                className="group relative flex flex-col items-center text-center sm:items-start sm:text-left justify-between pt-8 lg:pt-12 pb-8 lg:pb-6 lg:pr-8 lg:pl-6 first:lg:pl-0 border-t lg:border-t-0 lg:border-l first:lg:border-l-0 border-neutral-200 dark:border-white/25 transition-colors"
               >
                 {/* Node dot sitting on the line (desktop) */}
                 <span
                   ref={(el) => {
                     dotRefs.current[index] = el;
                   }}
+                  data-active="false"
                   aria-hidden="true"
-                  className={`hidden lg:block absolute -top-[6px] left-0 h-2.5 w-2.5 rounded-full border-2 bg-white transition-colors duration-200 ${
+                  className={`hidden lg:block absolute -top-[6px] left-0 h-2.5 w-2.5 rounded-full border-2 transition-colors duration-200 border-neutral-300 bg-white dark:border-white/50 dark:bg-neutral-950 data-[active=true]:border-[#1F4532] data-[active=true]:bg-[#1F4532] dark:data-[active=true]:border-[#52B788] dark:data-[active=true]:bg-[#52B788] ${
                     index === 0 ? 'translate-x-0' : '-translate-x-1/2'
                   }`}
-                  style={{ borderColor: '#d4d4d4' }}
                 />
 
                 <div className="space-y-3">
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950 group-hover:text-[#1F4532] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950 dark:text-white group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] transition-colors">
                     {title}
                   </h3>
-                  <p className="text-sm text-neutral-500 leading-relaxed max-w-[260px] mx-auto sm:mx-0">
+                  <p className="text-sm text-neutral-500 dark:text-white leading-relaxed max-w-[260px] mx-auto sm:mx-0">
                     {description}
                   </p>
                 </div>
 
-                <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-[#1F4532]">
+                <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-[#1F4532] dark:text-[#52B788]">
                   Learn more
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -160,18 +159,18 @@ export default function OwnershipConfidence() {
         </div>
 
         {/* Bottom Partner Strip */}
-        <div className="mt-14 sm:mt-16 rounded-2xl border border-neutral-200 bg-[#F3F6F1]/60 px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
-          <p className="text-sm text-neutral-600">
-            <span className="font-semibold uppercase tracking-[0.18em] text-[11px] text-[#4E6455]">
+        <div className="mt-14 sm:mt-16 rounded-2xl border border-neutral-200 dark:border-2 dark:border-white/30 bg-[#F3F6F1]/60 dark:bg-black px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-sm text-neutral-600 dark:text-white">
+            <span className="font-semibold uppercase tracking-[0.18em] text-[11px] text-[#52B788]">
               Grow with Ozotec
             </span>
-            <span className="mx-2.5 text-neutral-300">&bull;</span>
+            <span className="mx-2.5 text-neutral-300 dark:text-white/50">&bull;</span>
             Big plans deserve an electric partner. Explore dealership opportunities.
           </p>
 
           <Link
             href="/partner"
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#1F4532]/25 bg-white px-6 py-2.5 text-sm font-medium text-[#1F4532] hover:bg-[#1F4532] hover:text-white transition-colors self-center shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#1F4532]/25 dark:border-[#52B788]/60 bg-white dark:bg-[#1F4532] px-6 py-2.5 text-sm font-medium text-[#1F4532] dark:text-white hover:bg-[#1F4532] hover:text-white dark:hover:bg-[#52B788] dark:hover:text-black transition-colors self-center shrink-0"
           >
             Let&apos;s build together
             <ArrowUpRight className="w-4 h-4" />

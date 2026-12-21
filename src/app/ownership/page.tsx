@@ -173,52 +173,54 @@ const JUMP_ITEMS: { id: SectionId; label: string; icon: React.ReactNode }[] = [
 
 export default function OwnershipPage() {
   const [isSupportOpen, setIsSupportOpen] = useState(false);
-const [supportStep, setSupportStep] = useState<1 | 2 | 3>(1);
-const [supportSubmitted, setSupportSubmitted] = useState(false);
-const [supportForm, setSupportForm] = useState({
-  vehicle: "Help me choose",
-  pinCode: "",
-  message: "",
-  agreeContact: false,
-  agreeOffers: false,
-  fullName: "",
-  phone: "",
-  email: "",
-});
+  const [supportStep, setSupportStep] = useState<1 | 2 | 3>(1);
+  const [supportSubmitted, setSupportSubmitted] = useState(false);
+  const [supportForm, setSupportForm] = useState({
+    vehicle: "Help me choose",
+    pinCode: "",
+    message: "",
+    agreeContact: false,
+    agreeOffers: false,
+    fullName: "",
+    phone: "",
+    email: "",
+  });
 
-const openSupportModal = () => {
-  setSupportStep(1);
-  setSupportSubmitted(false);
-  setIsSupportOpen(true);
-};
+  const openSupportModal = () => {
+    setSupportStep(1);
+    setSupportSubmitted(false);
+    setIsSupportOpen(true);
+  };
 
-const closeSupportModal = () => {
-  setIsSupportOpen(false);
-};
+  const closeSupportModal = () => {
+    setIsSupportOpen(false);
+  };
+
   const [isTestRideOpen, setIsTestRideOpen] = useState(false);
-const [step, setStep] = useState<1 | 2 | 3>(1);
-const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [submitted, setSubmitted] = useState(false);
 
-const [form, setForm] = useState({
-  vehicle: "Help me choose",
-  pinCode: "",
-  preferredDate: "",
-  fullName: "",
-  phone: "",
-  agreeContact: false,
-agreeOffers: false,
-  email: "",
-});
+  const [form, setForm] = useState({
+    vehicle: "Help me choose",
+    pinCode: "",
+    preferredDate: "",
+    fullName: "",
+    phone: "",
+    agreeContact: false,
+    agreeOffers: false,
+    email: "",
+  });
 
-const openTestRideModal = () => {
-  setStep(1);
-  setSubmitted(false);
-  setIsTestRideOpen(true);
-};
+  const openTestRideModal = () => {
+    setStep(1);
+    setSubmitted(false);
+    setIsTestRideOpen(true);
+  };
 
-const closeTestRideModal = () => {
-  setIsTestRideOpen(false);
-};
+  const closeTestRideModal = () => {
+    setIsTestRideOpen(false);
+  };
+
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<SectionId>("charging");
   const [selectedDistance, setSelectedDistance] =
@@ -273,26 +275,26 @@ const closeTestRideModal = () => {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
       {/* 1. Tinted Hero Band (matches Support & FAQ pages) */}
-      <section className="w-full border-b border-[#E5E9DF] bg-[#F1F3EC] pt-16 pb-14 sm:pt-20 sm:pb-16">
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
+      <section className="w-full border-b border-[#E5E9DF] dark:border-white/25 bg-[#F1F3EC] dark:bg-black pt-16 pb-14 sm:pt-20 sm:pb-16 transition-colors duration-200">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-[740px]">
-     <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F4532]/80">
-            Make electric feel familiar
-          </p>
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
+              Make electric feel familiar
+            </p>
 
             <h1 className="mb-6 text-[46px] leading-[1.05] tracking-[-0.03em] sm:text-[60px] lg:text-[68px]">
-              <span className="block font-semibold text-[#1D2823]">
+              <span className="block font-semibold text-neutral-950 dark:text-white">
                 Know more.
               </span>
-              <span className="block font-medium tracking-[-0.025em] text-[#5B7553]">
+              <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
                 Ride with confidence.
               </span>
             </h1>
 
-            <p className="max-w-[560px] text-[16px] leading-[1.68] text-[#5C6955] sm:text-[17.5px]">
+            <p className="max-w-[560px] text-[16px] leading-[1.68] text-neutral-600 dark:text-white sm:text-[17.5px]">
               Practical answers about charging, range, batteries and everything
               that comes after your first ride.
             </p>
@@ -301,8 +303,8 @@ const closeTestRideModal = () => {
       </section>
 
       {/* Sticky Active Jump Bar */}
-      <div className="sticky top-0 z-30 border-b border-[#E8ECE4] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-[1320px] items-center gap-2.5 overflow-x-auto px-6 py-3.5 sm:px-12 lg:px-16">
+      <div className="sticky top-0 z-30 border-b border-[#E8ECE4] dark:border-white/25 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md transition-colors duration-200">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center gap-2.5 overflow-x-auto px-4 py-3.5 sm:px-6 lg:px-8">
           {JUMP_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -310,13 +312,19 @@ const closeTestRideModal = () => {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4.5 py-2 text-[13px] font-medium transition-all duration-200 ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4.5 py-2 text-[13px] font-medium transition-all duration-200 ${
                   isActive
-                    ? "border-[#1F3B2B] bg-[#1F3B2B] text-white shadow-xs"
-                    : "border-[#DCE2D8] bg-white text-[#1D2823] hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                    ? "border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
+                    : "border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-black text-neutral-950 dark:text-white hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
                 }`}
               >
-                <span className={isActive ? "text-[#B8D0BC]" : "text-[#4B634E]"}>
+                <span
+                  className={
+                    isActive
+                      ? "text-[#B8D0BC] dark:text-black"
+                      : "text-[#1F4532] dark:text-[#52B788]"
+                  }
+                >
                   {item.icon}
                 </span>
                 {item.label}
@@ -329,15 +337,15 @@ const closeTestRideModal = () => {
       {/* 2. Charging That Fits Your Life */}
       <section
         id="charging"
-        className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-14 sm:px-12 sm:py-20 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sage Graphic Card */}
+          {/* Left Graphic Card */}
           <div className="lg:col-span-6">
-            <div className="relative flex min-h-[330px] flex-col justify-end overflow-hidden rounded-[28px] border border-[#D4DFCA] bg-gradient-to-br from-[#E9EFE1] to-[#DCE6D0] p-8 shadow-[0_14px_40px_rgba(33,67,45,0.06)] sm:min-h-[430px] sm:p-12">
-              {/* Top-Right Diagonal Plug & Z-Bolt Illustration (scaled cleanly on mobile) */}
+            <div className="relative flex min-h-[330px] flex-col justify-end overflow-hidden rounded-[28px] border border-[#D4DFCA] dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#E9EFE1] to-[#DCE6D0] dark:from-black dark:to-black p-8 shadow-[0_14px_40px_rgba(33,67,45,0.06)] sm:min-h-[430px] sm:p-12">
+              {/* Top-Right Diagonal Plug & Z-Bolt Illustration */}
               <svg
-                className="absolute top-6 right-6 h-16 w-16 text-[#64825A] sm:top-9 sm:right-9 sm:h-24 sm:w-24"
+                className="absolute top-6 right-6 h-16 w-16 text-[#1F4532] dark:text-[#52B788] sm:top-9 sm:right-9 sm:h-24 sm:w-24"
                 viewBox="0 0 96 96"
                 fill="none"
                 stroke="currentColor"
@@ -355,14 +363,14 @@ const closeTestRideModal = () => {
               {/* Decorative Bottom-Right Arc */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -bottom-20 h-56 w-56 rounded-full border-[16px] border-[#C1D1B2]/75 sm:-right-20 sm:-bottom-24 sm:h-80 sm:w-80 sm:border-[22px]"
+                className="pointer-events-none absolute -right-16 -bottom-20 h-56 w-56 rounded-full border-[16px] border-[#C1D1B2]/75 dark:border-[#52B788]/20 sm:-right-20 sm:-bottom-24 sm:h-80 sm:w-80 sm:border-[22px]"
               />
 
               <div className="relative z-10">
-                <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#536D4D]">
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                   YOUR ROUTINE, ELECTRIFIED
                 </span>
-                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1D2823] sm:text-[40px]">
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[40px]">
                   Come home.
                   <br />
                   Plug in.
@@ -375,21 +383,21 @@ const closeTestRideModal = () => {
 
           {/* Right Checklist Copy */}
           <div className="lg:col-span-6">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               CHARGING THAT FITS YOUR LIFE
             </span>
 
-            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1D2823] sm:text-[44px]">
+            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
               A new habit.
               <br />A familiar feeling.
             </h2>
 
-            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-[#5C6955]">
+            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600 dark:text-white">
               Think about where you park, how far you travel and when you can
               plug in. Your charging setup should fit your routine.
             </p>
 
-            <ul className="mb-9 space-y-4 text-[14.5px] text-[#3E4C3C]">
+            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800 dark:text-white">
               {[
                 "Confirm your battery and approved charger.",
                 "Check the outlet and electrical requirements.",
@@ -398,7 +406,7 @@ const closeTestRideModal = () => {
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#5B7553]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -416,21 +424,20 @@ const closeTestRideModal = () => {
             </ul>
 
             <button
-  type="button"
-  onClick={() => {
-    setSupportStep(1);
-    setIsSupportOpen(true); // <-- use your exact setter name from Step 1
-  }}
-  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1F3B2B] bg-white px-6 py-3 text-[14px] font-medium text-[#1F3B2B] transition hover:bg-[#1F3B2B] hover:text-white"
->
-  Ask a charging question
-</button>
+              type="button"
+              onClick={() => {
+                setSupportStep(1);
+                setIsSupportOpen(true);
+              }}
+              className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1F4532] dark:border-[#52B788] bg-white dark:bg-black px-6 py-3 text-[14px] font-medium text-[#1F4532] dark:text-[#52B788] transition hover:bg-[#1F4532] hover:text-white dark:hover:bg-[#52B788] dark:hover:text-black"
+            >
+              Ask a charging question
+            </button>
           </div>
-          
         </div>
 
         {/* 3-Step First Charge Strip */}
-        <div className="mt-14 grid grid-cols-1 gap-4 rounded-[24px] border border-[#E2E8DF] bg-[#F8FAF7] p-6 sm:grid-cols-3 sm:gap-6 sm:p-8">
+        <div className="mt-14 grid grid-cols-1 gap-4 rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-6 sm:grid-cols-3 sm:gap-6 sm:p-8 transition-colors duration-200">
           {[
             {
               step: "01",
@@ -452,17 +459,17 @@ const closeTestRideModal = () => {
               key={item.step}
               className={`flex flex-col ${
                 idx !== 0
-                  ? "border-t border-[#E2E8DF] pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6"
+                  ? "border-t border-[#E2E8DF] dark:border-white/25 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6"
                   : ""
               }`}
             >
-              <span className="mb-2 text-[11.5px] font-bold tracking-[0.12em] text-[#5B7553]">
+              <span className="mb-2 text-[11.5px] font-bold tracking-[0.14em] text-[#1F4532] dark:text-[#52B788]">
                 STEP {item.step}
               </span>
-              <h3 className="mb-1 text-[16px] font-semibold text-[#1D2823]">
+              <h3 className="mb-1 text-[16px] font-semibold text-neutral-950 dark:text-white">
                 {item.title}
               </h3>
-              <p className="text-[13.5px] leading-[1.6] text-[#5C6955]">
+              <p className="text-[13.5px] leading-[1.6] text-neutral-600 dark:text-white">
                 {item.desc}
               </p>
             </div>
@@ -473,17 +480,17 @@ const closeTestRideModal = () => {
       {/* 3. Make Range Relevant + Interactive Distance Check */}
       <section
         id="range"
-        className="w-full scroll-mt-24 border-y border-[#E4EAE0] bg-[#F1F3EC] py-18 sm:py-22"
+        className="w-full scroll-mt-24 border-y border-[#E4EAE0] dark:border-white/25 bg-[#F1F3EC] dark:bg-black py-18 sm:py-22 transition-colors duration-200"
       >
-        <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-12 lg:px-16">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-[680px]">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               MAKE RANGE RELEVANT
             </span>
-            <h2 className="mb-3 text-[34px] font-semibold tracking-[-0.025em] text-[#1D2823] sm:text-[44px]">
+            <h2 className="mb-3 text-[34px] font-semibold tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
               Start with your everyday distance.
             </h2>
-            <p className="text-[15.5px] leading-[1.6] text-[#5C6955]">
+            <p className="text-[15.5px] leading-[1.6] text-neutral-600 dark:text-white">
               A published range figure is a reference. Your route is what
               matters.
             </p>
@@ -491,8 +498,8 @@ const closeTestRideModal = () => {
 
           <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* Card 1 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] bg-white p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C5] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] text-[#224130]">
+            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
+              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -507,10 +514,10 @@ const closeTestRideModal = () => {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1D2823]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 Know the test figure
               </h3>
-              <p className="text-[14px] leading-[1.68] text-[#5C6955]">
+              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                 IDC range comes from a standardized cycle. It helps you
                 understand a stated configuration, but everyday results will
                 vary.
@@ -518,8 +525,8 @@ const closeTestRideModal = () => {
             </div>
 
             {/* Card 2 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] bg-white p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C5] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] text-[#224130]">
+            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
+              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -539,18 +546,18 @@ const closeTestRideModal = () => {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1D2823]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 Consider your conditions
               </h3>
-              <p className="text-[14px] leading-[1.68] text-[#5C6955]">
+              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                 Speed, hills, load, weather and battery condition influence how
                 far you can ride on a charge.
               </p>
             </div>
 
             {/* Card 3 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] bg-white p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9D4C5] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] text-[#224130]">
+            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
+              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -570,10 +577,10 @@ const closeTestRideModal = () => {
                   />
                 </svg>
               </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-[#1D2823]">
+              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
                 Leave room in your routine
               </h3>
-              <p className="text-[14px] leading-[1.68] text-[#5C6955]">
+              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                 Discuss your regular route and charging access. Choose with a
                 practical margin and take a test ride before deciding.
               </p>
@@ -581,18 +588,18 @@ const closeTestRideModal = () => {
           </div>
 
           {/* Interactive Everyday Distance Quick Check */}
-          <div className="mb-10 rounded-[24px] border border-[#DCE2D8] bg-white p-6 sm:p-8">
+          <div className="mb-10 rounded-[24px] border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <span className="mb-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5B7553]">
+                <span className="mb-1.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                   QUICK ROUTINE CHECK
                 </span>
-                <h3 className="text-[19px] font-semibold text-[#1D2823]">
+                <h3 className="text-[19px] font-semibold text-neutral-950 dark:text-white">
                   How far do you ride on a typical day?
                 </h3>
               </div>
 
-              <div className="inline-flex flex-wrap gap-2 rounded-full bg-[#F1F3EC] p-1.5">
+              <div className="inline-flex flex-wrap gap-2 rounded-full border border-transparent dark:border-white/25 bg-[#F1F3EC] dark:bg-black p-1.5">
                 {(Object.keys(DISTANCE_GUIDANCE) as DistanceKey[]).map(
                   (key) => {
                     const active = selectedDistance === key;
@@ -601,10 +608,10 @@ const closeTestRideModal = () => {
                         key={key}
                         type="button"
                         onClick={() => setSelectedDistance(key)}
-                        className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
+                        className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
                           active
-                            ? "bg-[#1F3B2B] text-white shadow-xs"
-                            : "text-[#4B5849] hover:text-[#1D2823]"
+                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
+                            : "text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788]"
                         }`}
                       >
                         {DISTANCE_GUIDANCE[key].label}
@@ -615,11 +622,11 @@ const closeTestRideModal = () => {
               </div>
             </div>
 
-            <div className="mt-5 border-t border-[#ECEFEA] pt-5">
-              <p className="mb-1 text-[14.5px] font-semibold text-[#1D2823]">
+            <div className="mt-5 border-t border-[#ECEFEA] dark:border-white/25 pt-5">
+              <p className="mb-1 text-[14.5px] font-semibold text-neutral-950 dark:text-white">
                 {activeDistance.headline}
               </p>
-              <p className="max-w-[760px] text-[14px] leading-[1.65] text-[#5C6955]">
+              <p className="max-w-[760px] text-[14px] leading-[1.65] text-neutral-600 dark:text-white">
                 {activeDistance.tip}
               </p>
             </div>
@@ -627,7 +634,7 @@ const closeTestRideModal = () => {
 
           <Link
             href="/vehicles"
-            className="inline-flex items-center justify-center rounded-full border border-[#D4DDD0] bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#1D2823] shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#FAFBF8]"
+            className="inline-flex items-center justify-center rounded-full border border-[#D4DDD0] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 px-7 py-3.5 text-[13.5px] font-semibold text-neutral-950 dark:text-white shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
           >
             Compare battery configurations
           </Link>
@@ -637,28 +644,28 @@ const closeTestRideModal = () => {
       {/* 4. Your Battery. Your Written Cover (Warranty Anchor #warranty) */}
       <section
         id="warranty"
-        className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-16 sm:px-12 sm:py-22 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-16 sm:px-6 sm:py-22 lg:px-8"
       >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Checklist Column */}
           <div className="lg:col-span-6">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               CONFIDENCE IN THE DETAILS
             </span>
 
-            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1D2823] sm:text-[44px]">
+            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
               Your battery.
               <br />
               Your written cover.
             </h2>
 
-            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-[#5C6955]">
+            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600 dark:text-white">
               Battery options and warranty terms vary. Get clarity on the exact
-              vehicle you're buying, so you know where you stand from the
+              vehicle you&apos;re buying, so you know where you stand from the
               first day.
             </p>
 
-            <ul className="mb-9 space-y-4 text-[14.5px] text-[#3E4C3C]">
+            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800 dark:text-white">
               {[
                 "Battery chemistry, capacity and configuration.",
                 "Warranty duration and any usage limits.",
@@ -667,7 +674,7 @@ const closeTestRideModal = () => {
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#5B7553]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -684,24 +691,24 @@ const closeTestRideModal = () => {
               ))}
             </ul>
 
-          <button
-  type="button"
-  onClick={openSupportModal}
-  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F3B2B] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#162C20]"
->
-  Talk to our team
-</button>
+            <button
+              type="button"
+              onClick={openSupportModal}
+              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3 text-[13px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+            >
+              Talk to our team
+            </button>
           </div>
 
           {/* Right Dark Forest Green Card */}
           <div className="lg:col-span-6">
-            <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-[#234A31] to-[#1A3524] p-9 text-white shadow-[0_18px_42px_rgba(26,53,36,0.2)] sm:min-h-[420px] sm:p-12">
+            <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#234A31] to-[#1A3524] dark:from-black dark:to-black p-9 text-white shadow-[0_18px_42px_rgba(26,53,36,0.2)] sm:min-h-[420px] sm:p-12">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/[0.04] blur-2xl"
               />
 
-              <div className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-[#B8D0BC]">
+              <div className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/10 dark:bg-neutral-950 dark:border dark:border-white/25 text-[#52B788]">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -718,7 +725,7 @@ const closeTestRideModal = () => {
               </div>
 
               <div className="relative z-10">
-                <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9AB59E]">
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                   BEFORE YOU BRING IT HOME
                 </span>
 
@@ -728,15 +735,15 @@ const closeTestRideModal = () => {
                   Keep the answers.
                 </h3>
 
-                <p className="mb-7 max-w-[430px] text-[14.5px] leading-[1.68] text-[#C6D5C8]">
+                <p className="mb-7 max-w-[430px] text-[14.5px] leading-[1.68] text-white/85 dark:text-white">
                   Request the applicable warranty document, invoice, vehicle
                   manual and service schedule for your selected model.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-5 text-[13px] font-medium text-[#D8E5DA]">
+                <div className="flex flex-wrap items-center gap-6 border-t border-white/15 dark:border-white/25 pt-5 text-[13px] font-medium text-white">
                   <span className="inline-flex items-center gap-2">
                     <svg
-                      className="h-4 w-4 text-[#8AB18E]"
+                      className="h-4 w-4 text-[#52B788]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -752,7 +759,7 @@ const closeTestRideModal = () => {
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <svg
-                      className="h-4 w-4 text-[#8AB18E]"
+                      className="h-4 w-4 text-[#52B788]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -773,9 +780,9 @@ const closeTestRideModal = () => {
         </div>
 
         {/* Sleek Two-Column Sustainability Strip */}
-        <div className="mt-16 grid grid-cols-1 items-center gap-5 rounded-[24px] border border-[#DFE6DB] bg-[#F5F7F2] px-7 py-6 sm:px-9 md:grid-cols-12">
+        <div className="mt-16 grid grid-cols-1 items-center gap-5 rounded-[24px] border border-[#DFE6DB] dark:border-2 dark:border-white/30 bg-[#F5F7F2] dark:bg-black px-7 py-6 sm:px-9 md:grid-cols-12 transition-colors duration-200">
           <div className="flex items-center gap-4 md:col-span-5">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#64825A] shadow-[0_2px_8px_rgba(29,40,35,0.04)]">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white dark:bg-neutral-950 dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788] shadow-[0_2px_8px_rgba(29,40,35,0.04)]">
               <svg
                 className="h-6 w-6"
                 viewBox="0 0 24 24"
@@ -789,12 +796,12 @@ const closeTestRideModal = () => {
                 <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
               </svg>
             </div>
-            <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+            <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
               A thoughtful step forward.
             </h3>
           </div>
 
-          <p className="text-[14px] leading-[1.68] text-[#5C6955] md:col-span-7 md:border-l md:border-[#DCE2D8] md:pl-7">
+          <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white md:col-span-7 md:border-l md:border-[#DCE2D8] dark:md:border-white/25 md:pl-7">
             Electric vehicles have no tailpipe exhaust while riding. Their wider
             environmental impact depends on manufacturing, electricity supply,
             use and end-of-life treatment. We believe progress should come with
@@ -806,33 +813,33 @@ const closeTestRideModal = () => {
       {/* 5. Ask Away — Good Questions. Clearer Decisions. */}
       <section
         id="faqs"
-        className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 pt-4 pb-18 sm:px-12 lg:px-16"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 pt-4 pb-18 sm:px-6 lg:px-8"
       >
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Left Sticky Header */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               ASK AWAY
             </span>
 
-            <h2 className="mb-4 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1D2823] sm:text-[44px]">
+            <h2 className="mb-4 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
               Good questions.
               <br />
               Clearer decisions.
             </h2>
 
-            <p className="mb-7 text-[15px] leading-[1.6] text-[#5C6955]">
+            <p className="mb-7 text-[15px] leading-[1.6] text-neutral-600 dark:text-white">
               Have something else on your mind?
             </p>
 
             {/* Phone Call + One-Click Copy */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#DCE2D8] bg-[#F8FAF7] p-1.5 pl-4">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-1.5 pl-4">
               <a
                 href="tel:+919943755556"
-                className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1D2823] transition hover:text-[#234C32]"
+                className="inline-flex items-center gap-2 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:text-[#1F4532] dark:hover:text-[#52B788]"
               >
                 <svg
-                  className="h-4 w-4 text-[#4B634E]"
+                  className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -850,7 +857,7 @@ const closeTestRideModal = () => {
               <button
                 type="button"
                 onClick={handleCopyPhone}
-                className="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#4B634E] shadow-2xs transition hover:bg-[#EDF2EA] hover:text-[#1D2823]"
+                className="cursor-pointer rounded-full bg-white dark:bg-neutral-950 border border-transparent dark:border-white/25 px-3.5 py-1.5 text-[12px] font-semibold text-[#1F4532] dark:text-[#52B788] shadow-2xs transition hover:bg-[#EDF2EA] dark:hover:bg-white/10"
                 aria-label="Copy phone number"
               >
                 {copiedPhone ? "Copied!" : "Copy"}
@@ -860,7 +867,7 @@ const closeTestRideModal = () => {
 
           {/* Right Accordion List */}
           <div className="lg:col-span-7">
-            <div className="divide-y divide-[#E4E9E0] border-t border-b border-[#E4E9E0]">
+            <div className="divide-y divide-[#E4E9E0] dark:divide-white/20 border-t border-b border-[#E4E9E0] dark:border-white/20">
               {OWNERSHIP_FAQS.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
@@ -869,9 +876,9 @@ const closeTestRideModal = () => {
                       type="button"
                       onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                       aria-expanded={isOpen}
-                      className="group flex w-full items-center justify-between gap-6 py-5 text-left"
+                      className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
                     >
-                      <span className="text-[15.5px] font-medium text-[#1D2823] transition-colors group-hover:text-[#234C32] sm:text-[16.5px]">
+                      <span className="text-[15.5px] font-medium text-neutral-950 dark:text-white transition-colors group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] sm:text-[16.5px]">
                         {faq.question}
                       </span>
 
@@ -879,8 +886,8 @@ const closeTestRideModal = () => {
                         aria-hidden="true"
                         className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
                           isOpen
-                            ? "scale-105 border-[#234C32] bg-[#234C32] text-white shadow-xs"
-                            : "border-[#DCE2D8] bg-transparent text-[#3B5B3E] group-hover:border-[#234C32] group-hover:bg-[#F1F3EC]"
+                            ? "scale-105 border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
+                            : "border-[#DCE2D8] dark:border-white/30 bg-transparent text-[#1F4532] dark:text-[#52B788] group-hover:border-[#1F4532] dark:group-hover:border-[#52B788] group-hover:bg-[#F1F3EC] dark:group-hover:bg-white/10"
                         }`}
                       >
                         <svg
@@ -917,12 +924,12 @@ const closeTestRideModal = () => {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="mb-3 pr-10 text-[14.5px] leading-[1.7] text-[#5C6955]">
+                        <p className="mb-3 pr-10 text-[14.5px] leading-[1.7] text-neutral-600 dark:text-white">
                           {faq.answer}
                         </p>
                         <Link
                           href={`/faqs?q=${faq.faqQuery}`}
-                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1F3B2B] underline decoration-[#9AA696] underline-offset-4 transition hover:text-[#162C20]"
+                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 transition hover:opacity-80"
                         >
                           {faq.faqLabel} →
                         </Link>
@@ -937,14 +944,14 @@ const closeTestRideModal = () => {
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Link
                 href="/faqs"
-                className="inline-flex items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#1D2823] shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                className="inline-flex items-center justify-center rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black px-7 py-3.5 text-[13.5px] font-semibold text-neutral-950 dark:text-white shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
               >
                 Browse all FAQs
               </Link>
 
               <Link
                 href="/support"
-                className="text-[13.5px] font-semibold text-[#1D2823] underline decoration-[#B6C2B2] underline-offset-4 transition hover:text-[#234C32] hover:decoration-[#234C32]"
+                className="text-[13.5px] font-semibold text-neutral-950 dark:text-white underline decoration-[#B6C2B2] dark:decoration-white/40 underline-offset-4 transition hover:text-[#1F4532] dark:hover:text-[#52B788] hover:decoration-[#1F4532] dark:hover:decoration-[#52B788]"
               >
                 Visit support centre
               </Link>
@@ -954,8 +961,8 @@ const closeTestRideModal = () => {
       </section>
 
       {/* 6. Dark Forest Green Test Ride CTA Banner */}
-      <section className="mx-auto w-full max-w-[1320px] px-6 pb-22 sm:px-12 lg:px-16">
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#234A31] to-[#1A3524] px-8 py-14 shadow-[0_20px_50px_rgba(26,53,36,0.22)] sm:px-14 sm:py-16">
+      <section className="mx-auto w-full max-w-[1440px] px-4 pb-22 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#234A31] to-[#1A3524] dark:from-black dark:to-black px-8 py-14 shadow-[0_20px_50px_rgba(26,53,36,0.22)] sm:px-14 sm:py-16">
           {/* Decorative Concentric Rings & Lightning Bolt Watermark */}
           <div
             aria-hidden="true"
@@ -977,7 +984,7 @@ const closeTestRideModal = () => {
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Copy & CTAs */}
             <div className="lg:col-span-7">
-              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9AB59E]">
+              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                 LESS WONDERING. MORE WANDERING.
               </span>
 
@@ -987,25 +994,25 @@ const closeTestRideModal = () => {
                 starts with a test ride.
               </h2>
 
-              <p className="mb-9 text-[15.5px] text-[#C6D5C8]">
+              <p className="mb-9 text-[15.5px] text-white/85 dark:text-white">
                 Meet your Ozotec. Take it for a spin. Make it your own.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">
                 <button
-  type="button"
-  onClick={openTestRideModal}
-  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#1D2823] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white cursor-pointer"
->
-  Book a test ride
-</button>
+                  type="button"
+                  onClick={openTestRideModal}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#173628] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white dark:hover:bg-[#52B788] dark:hover:text-black"
+                >
+                  Book a test ride
+                </button>
 
                 <Link
                   href="/findozo"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#52B788] hover:text-[#52B788]"
                 >
                   <svg
-                    className="h-4 w-4 text-[#9AB59E]"
+                    className="h-4 w-4 text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -1038,17 +1045,18 @@ const closeTestRideModal = () => {
           </div>
         </div>
       </section>
+
       {/* Centered Book a Test Ride Modal */}
       {isTestRideOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ownership-test-ride-title"
           onClick={closeTestRideModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top-Right Close Button */}
@@ -1056,7 +1064,7 @@ const closeTestRideModal = () => {
               type="button"
               onClick={closeTestRideModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F4F6F1] dark:bg-neutral-950 border border-transparent dark:border-white/25 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
             >
               <svg
                 className="h-5 w-5"
@@ -1075,23 +1083,23 @@ const closeTestRideModal = () => {
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
               {/* Eyebrow & Heading */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 EXPLORE THE EXPERIENCE
               </span>
               <h2
                 id="ownership-test-ride-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
               >
                 Book a test ride
               </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your fit.
+              <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
+                Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
               {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1103,7 +1111,7 @@ const closeTestRideModal = () => {
                   <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
                 </svg>
                 <span>
-                  Test mode. This form won't send your details or create a real booking.
+                  Test mode. This form won&apos;t send your details or create a real booking.
                 </span>
               </div>
 
@@ -1121,15 +1129,17 @@ const closeTestRideModal = () => {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
+                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
+                            : "border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
+                          isActive
+                            ? "text-[#1F4532] dark:text-[#52B788]"
+                            : "text-neutral-500 dark:text-white/75"
                         }`}
                       >
                         {s.label}
@@ -1142,7 +1152,7 @@ const closeTestRideModal = () => {
               {/* Confirmation Screen */}
               {submitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] dark:bg-neutral-950 dark:border dark:border-[#52B788]/50 text-[#1F4532] dark:text-[#52B788]">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -1153,16 +1163,16 @@ const closeTestRideModal = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
+                  <h3 className="mb-2 text-[22px] font-semibold text-neutral-950 dark:text-white">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
                     No personal details were saved or sent because this form is in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeTestRideModal}
-                    className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                    className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                   >
                     Done
                   </button>
@@ -1185,7 +1195,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-tr-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -1194,7 +1204,7 @@ const closeTestRideModal = () => {
                             id="ownership-tr-vehicle"
                             value={form.vehicle}
                             onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
+                            className="w-full appearance-none rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 pr-10 text-[15px] text-neutral-950 dark:text-white outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                           >
                             <option value="Help me choose">Help me choose</option>
                             <option value="Flio">Flio</option>
@@ -1203,7 +1213,7 @@ const closeTestRideModal = () => {
                             <option value="Bheem Lite">Bheem Lite</option>
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -1217,7 +1227,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-tr-pin"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Your PIN code *
                         </label>
@@ -1233,9 +1243,9 @@ const closeTestRideModal = () => {
                             setForm({ ...form, pinCode: e.target.value.replace(/\D/g, "") })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
                           Helps us connect you with the right team.
                         </p>
                       </div>
@@ -1243,19 +1253,19 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-tr-date"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Preferred date{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
                         </label>
                         <input
                           id="ownership-tr-date"
                           type="date"
                           value={form.preferredDate}
                           onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
                           Your preferred date is a request, subject to availability.
                         </p>
                       </div>
@@ -1268,7 +1278,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-tr-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Full name *
                         </label>
@@ -1279,14 +1289,14 @@ const closeTestRideModal = () => {
                           value={form.fullName}
                           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-tr-phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Phone number *
                         </label>
@@ -1297,17 +1307,17 @@ const closeTestRideModal = () => {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-tr-email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Email address{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
                         </label>
                         <input
                           id="ownership-tr-email"
@@ -1315,43 +1325,43 @@ const closeTestRideModal = () => {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
-                     <ConsentCheckboxes
-  agreeContact={form.agreeContact}
-  agreeOffers={form.agreeOffers}
-  onChange={(field, value) =>
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
-/>
+                      <ConsentCheckboxes
+                        agreeContact={form.agreeContact}
+                        agreeOffers={form.agreeOffers}
+                        onChange={(field, value) =>
+                          setForm((prev) => ({ ...prev, [field]: value }))
+                        }
+                      />
                     </div>
                   )}
 
                   {/* Step 3: Review */}
                   {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">{form.vehicle}</span>
+                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">Vehicle</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">{form.vehicle}</span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">{form.pinCode || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">PIN code</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">{form.pinCode || "—"}</span>
                       </div>
                       {form.preferredDate && (
-                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                          <span className="text-[#5C6955]">Preferred date</span>
-                          <span className="font-medium text-[#1D2823]">{form.preferredDate}</span>
+                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                          <span className="text-neutral-600 dark:text-white/80">Preferred date</span>
+                          <span className="font-medium text-neutral-950 dark:text-white">{form.preferredDate}</span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">{form.fullName || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">Name</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">{form.fullName || "—"}</span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">{form.phone || "—"}</span>
+                        <span className="text-neutral-600 dark:text-white/80">Phone</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">{form.phone || "—"}</span>
                       </div>
                     </div>
                   )}
@@ -1363,19 +1373,19 @@ const closeTestRideModal = () => {
                         <button
                           type="button"
                           onClick={() => setStep((prev) => (prev - 1) as 1 | 2 | 3)}
-                          className="rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                          className="cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3.5 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                        className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                       >
                         {step === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
+                    <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
                       Preview only · No personal details are saved
                     </p>
                   </div>
@@ -1385,17 +1395,18 @@ const closeTestRideModal = () => {
           </div>
         </div>
       )}
+
       {/* Talk to our support team Popup */}
       {isSupportOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="support-modal-title"
           onClick={closeSupportModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -1403,7 +1414,7 @@ const closeTestRideModal = () => {
               type="button"
               onClick={closeSupportModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F4F6F1] dark:bg-neutral-950 border border-transparent dark:border-white/25 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
             >
               <svg
                 className="h-5 w-5"
@@ -1422,23 +1433,23 @@ const closeTestRideModal = () => {
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
               {/* Header */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 EXPLORE THE EXPERIENCE
               </span>
               <h2
                 id="support-modal-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
               >
                 Talk to our support team
               </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your fit.
+              <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
+                Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
               {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1450,7 +1461,7 @@ const closeTestRideModal = () => {
                   <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
                 </svg>
                 <span>
-                  Test mode. This form won't send your details or create a real booking.
+                  Test mode. This form won&apos;t send your details or create a real booking.
                 </span>
               </div>
 
@@ -1468,15 +1479,17 @@ const closeTestRideModal = () => {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
+                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
+                            : "border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
+                          isActive
+                            ? "text-[#1F4532] dark:text-[#52B788]"
+                            : "text-neutral-500 dark:text-white/75"
                         }`}
                       >
                         {s.label}
@@ -1489,7 +1502,7 @@ const closeTestRideModal = () => {
               {/* Submitted State */}
               {supportSubmitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] dark:bg-neutral-950 dark:border dark:border-[#52B788]/50 text-[#1F4532] dark:text-[#52B788]">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -1504,16 +1517,16 @@ const closeTestRideModal = () => {
                       />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
+                  <h3 className="mb-2 text-[22px] font-semibold text-neutral-950 dark:text-white">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
                     No personal details were saved or sent because this form is in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeSupportModal}
-                    className="w-full cursor-pointer rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                    className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                   >
                     Done
                   </button>
@@ -1536,7 +1549,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-support-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -1547,7 +1560,7 @@ const closeTestRideModal = () => {
                             onChange={(e) =>
                               setSupportForm({ ...supportForm, vehicle: e.target.value })
                             }
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
+                            className="w-full appearance-none rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 pr-10 text-[15px] text-neutral-950 dark:text-white outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                           >
                             <option value="Help me choose">Help me choose</option>
                             <option value="Flio">Flio</option>
@@ -1558,7 +1571,7 @@ const closeTestRideModal = () => {
                             <option value="Bheem Lite">Bheem Lite</option>
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -1576,7 +1589,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-support-pin"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Your PIN code *
                         </label>
@@ -1595,9 +1608,9 @@ const closeTestRideModal = () => {
                             })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
                           Helps us connect you with the right team.
                         </p>
                       </div>
@@ -1605,10 +1618,10 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-support-message"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           How can we help?{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
                         </label>
                         <textarea
                           id="ownership-support-message"
@@ -1618,7 +1631,7 @@ const closeTestRideModal = () => {
                             setSupportForm({ ...supportForm, message: e.target.value })
                           }
                           placeholder="Tell us what you need help with."
-                          className="w-full resize-y rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full resize-y rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
                     </div>
@@ -1630,7 +1643,7 @@ const closeTestRideModal = () => {
                       <div>
                         <label
                           htmlFor="ownership-support-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Full name *
                         </label>
@@ -1643,14 +1656,14 @@ const closeTestRideModal = () => {
                             setSupportForm({ ...supportForm, fullName: e.target.value })
                           }
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-support-phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Phone number *
                         </label>
@@ -1663,17 +1676,17 @@ const closeTestRideModal = () => {
                             setSupportForm({ ...supportForm, phone: e.target.value })
                           }
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-support-email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Email address{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
                         </label>
                         <input
                           id="ownership-support-email"
@@ -1683,7 +1696,7 @@ const closeTestRideModal = () => {
                             setSupportForm({ ...supportForm, email: e.target.value })
                           }
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
                     </div>
@@ -1691,36 +1704,36 @@ const closeTestRideModal = () => {
 
                   {/* Step 3: Review */}
                   {supportStep === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">
+                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">Vehicle</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {supportForm.vehicle}
                         </span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">PIN code</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {supportForm.pinCode || "—"}
                         </span>
                       </div>
                       {supportForm.message && (
-                        <div className="border-b border-[#E4E9E0] pb-3">
-                          <span className="mb-1 block text-[#5C6955]">Message</span>
-                          <span className="font-medium text-[#1D2823]">
+                        <div className="border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                          <span className="mb-1 block text-neutral-600 dark:text-white/80">Message</span>
+                          <span className="font-medium text-neutral-950 dark:text-white">
                             {supportForm.message}
                           </span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/80">Name</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {supportForm.fullName || "—"}
                         </span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">
+                        <span className="text-neutral-600 dark:text-white/80">Phone</span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {supportForm.phone || "—"}
                         </span>
                       </div>
@@ -1736,19 +1749,19 @@ const closeTestRideModal = () => {
                           onClick={() =>
                             setSupportStep((prev) => (prev - 1) as 1 | 2 | 3)
                           }
-                          className="cursor-pointer rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                          className="cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3.5 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full cursor-pointer rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                        className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                       >
                         {supportStep === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
+                    <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
                       Preview only · No personal details are saved
                     </p>
                   </div>

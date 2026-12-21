@@ -59,7 +59,7 @@
   body {
     font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
     overflow-x: clip;
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground transition-colors duration-200;
   }
 }
 

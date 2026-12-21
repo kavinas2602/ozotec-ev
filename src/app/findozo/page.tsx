@@ -224,34 +224,34 @@ export default function ContactPage() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 pt-14 pb-24 sm:px-12 lg:px-16">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-14 pb-24 sm:px-6 lg:px-8">
         {/* 1. Header Section */}
         <header className="mb-9">
-          <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
-            LET'S CONNECT
+          <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            LET&apos;S CONNECT
           </span>
 
           <h1 className="mb-4 text-[42px] leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-            <span className="block font-medium text-[#1C2520]">
+            <span className="block font-medium text-neutral-950 dark:text-white">
               Your electric journey.
             </span>
-            <span className="block font-medium tracking-[-0.025em] text-[#627D5E]">
+            <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
               A personal connection.
             </span>
           </h1>
 
-          <p className="max-w-[540px] text-[15px] leading-[1.6] text-[#5C6955] sm:text-[16px]">
+          <p className="max-w-[540px] text-[15px] leading-[1.6] text-neutral-600 dark:text-white sm:text-[16px]">
             Find a place to connect with Ozotec, or ask our team to help with
             your next step.
           </p>
         </header>
 
         {/* 2. Top Notice Banner */}
-        <div className="mb-7 flex items-center gap-3 rounded-2xl border border-[#E2E8DF] bg-[#F7F9F5] px-5 py-3.5 text-[12.5px] text-[#5C6955]">
+        <div className="mb-7 flex items-center gap-3 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F7F9F5] dark:bg-black px-5 py-3.5 text-[12.5px] text-neutral-600 dark:text-white transition-colors duration-200">
           <svg
-            className="h-4 w-4 shrink-0 text-[#4B634E]"
+            className="h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -277,12 +277,12 @@ export default function ContactPage() {
         {/* 3. Main Split Finder & Google Maps Container */}
         <section
           id="location-finder"
-          className="grid grid-cols-1 overflow-hidden rounded-[26px] border border-[#E2E8DF] bg-white shadow-[0_8px_30px_rgba(28,37,32,0.03)] lg:grid-cols-12"
+          className="grid grid-cols-1 overflow-hidden rounded-[26px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_8px_30px_rgba(28,37,32,0.03)] transition-colors duration-200 lg:grid-cols-12"
         >
           {/* Left Column: Search, Filters & Location List */}
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-[#E6ECE3]">
+          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-[#E6ECE3] dark:lg:border-white/25">
             <div>
-              <h2 className="mb-4 text-[16px] font-semibold tracking-[-0.01em] text-[#1C2520]">
+              <h2 className="mb-4 text-[16px] font-semibold tracking-[-0.01em] text-neutral-950 dark:text-white">
                 Find a place to connect
               </h2>
 
@@ -291,9 +291,9 @@ export default function ContactPage() {
                 onSubmit={handleSearchSubmit}
                 className="mb-4 flex items-center gap-2.5"
               >
-                <div className="flex flex-1 items-center rounded-xl border border-[#DCE2D9] bg-white px-3.5 py-2.5 focus-within:border-[#1F3B2B]">
+                <div className="flex flex-1 items-center rounded-xl border border-[#DCE2D9] dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 py-2.5 focus-within:border-[#1F4532] dark:focus-within:border-[#52B788]">
                   <svg
-                    className="mr-2.5 h-4 w-4 shrink-0 text-[#7B8776]"
+                    className="mr-2.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -314,12 +314,12 @@ export default function ContactPage() {
                     }}
                     placeholder="City, PIN code or location"
                     aria-label="Search city, PIN code or location"
-                    className="w-full bg-transparent text-[13.5px] text-[#1C2520] outline-none placeholder:text-[#84907F]"
+                    className="w-full bg-transparent text-[13.5px] text-neutral-950 dark:text-white outline-none placeholder:text-neutral-400 dark:placeholder:text-white/50"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#1F3B2B] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                  className="cursor-pointer rounded-xl bg-[#1F4532] dark:bg-[#52B788] px-5 py-2.5 text-[13.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                 >
                   Search
                 </button>
@@ -334,10 +334,10 @@ export default function ContactPage() {
                       key={tab}
                       type="button"
                       onClick={() => handleFilterClick(tab)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
+                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
                         isActive
-                          ? "bg-[#1F3B2B] text-white"
-                          : "border border-[#E2E8DF] bg-[#F8FAF7] text-[#4F5D49] hover:border-[#C7D2C3] hover:bg-[#EEF2EB]"
+                          ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
+                          : "border border-[#E2E8DF] dark:border-white/30 bg-[#F8FAF7] dark:bg-neutral-950 text-neutral-600 dark:text-white hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:bg-[#EEF2EB] dark:hover:bg-white/10"
                       }`}
                     >
                       {tab}
@@ -347,7 +347,7 @@ export default function ContactPage() {
               </div>
 
               {/* Location Count */}
-              <p className="mb-3 text-[12px] font-medium text-[#6E7B68]">
+              <p className="mb-3 text-[12px] font-medium text-neutral-600 dark:text-white">
                 {filteredLocations.length}{" "}
                 {filteredLocations.length === 1
                   ? "location available"
@@ -372,30 +372,30 @@ export default function ContactPage() {
                         }}
                         className={`cursor-pointer rounded-2xl border p-5 transition ${
                           isSelected
-                            ? "border-[#224130] bg-[#F7F9F5]"
-                            : "border-[#E4E9E2] bg-white hover:border-[#C9D4C5]"
+                            ? "border-[#1F4532] dark:border-[#52B788] bg-[#F7F9F5] dark:bg-[#131C17] ring-1 ring-[#1F4532]/20 dark:ring-[#52B788]/40"
+                            : "border-[#E4E9E2] dark:border-white/25 bg-white dark:bg-neutral-950 hover:border-[#1F4532]/40 dark:hover:border-white/60"
                         }`}
                       >
-                        <div className="mb-2 flex items-center gap-1.5 text-[11.5px] font-medium text-[#5C6955]">
-                          <span className="text-[#3B5B3E]">
+                        <div className="mb-2 flex items-center gap-1.5 text-[11.5px] font-medium text-neutral-600 dark:text-white">
+                          <span className="text-[#1F4532] dark:text-[#52B788]">
                             {getCategoryIcon(loc.category)}
                           </span>
                           <span>{loc.category}</span>
                         </div>
 
-                        <h3 className="mb-1.5 text-[16px] font-semibold text-[#1C2520]">
+                        <h3 className="mb-1.5 text-[16px] font-semibold text-neutral-950 dark:text-white">
                           {loc.name}
                         </h3>
 
-                        <div className="mb-4 space-y-0.5 text-[13px] leading-[1.55] text-[#5C6955]">
+                        <div className="mb-4 space-y-0.5 text-[13px] leading-[1.55] text-neutral-600 dark:text-white">
                           <p>{loc.addressLine1}</p>
                           <p>{loc.addressLine2}</p>
-                          <p className="pt-1 text-[#6E7B68]">
+                          <p className="pt-1 text-neutral-500 dark:text-white/80">
                             {loc.cityStatePin}
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-5 border-t border-[#E6ECE3] pt-3 text-[12.5px] font-semibold text-[#224130]">
+                        <div className="flex items-center gap-5 border-t border-[#E6ECE3] dark:border-white/20 pt-3 text-[12.5px] font-semibold text-[#1F4532] dark:text-[#52B788]">
                           <a
                             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
                               loc.mapQuery
@@ -451,7 +451,7 @@ export default function ContactPage() {
                     );
                   })
                 ) : (
-                  <div className="rounded-2xl border border-[#E4E9E2] bg-[#F8FAF7] p-6 text-[13.5px] text-[#5C6955]">
+                  <div className="rounded-2xl border border-[#E4E9E2] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-6 text-[13.5px] text-neutral-600 dark:text-white">
                     No locations matched “{appliedQuery}”.{" "}
                     <button
                       type="button"
@@ -460,7 +460,7 @@ export default function ContactPage() {
                         setAppliedQuery("");
                         setActiveFilter("All locations");
                       }}
-                      className="font-semibold text-[#1F3B2B] underline"
+                      className="cursor-pointer font-semibold text-[#1F4532] dark:text-[#52B788] underline"
                     >
                       Reset filters
                     </button>
@@ -470,8 +470,8 @@ export default function ContactPage() {
             </div>
 
             {/* Bottom Callback Box inside Left Panel */}
-            <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[#E6ECE3] bg-[#F8FAF7] p-4">
-              <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E8EFE4] text-[#224130]">
+            <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[#E6ECE3] dark:border-white/30 bg-[#F8FAF7] dark:bg-neutral-950 p-4">
+              <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E8EFE4] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
                 <svg
                   className="h-4 w-4"
                   fill="none"
@@ -487,10 +487,10 @@ export default function ContactPage() {
                 </svg>
               </div>
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#1C2520]">
+                <h3 className="text-[13.5px] font-semibold text-neutral-950 dark:text-white">
                   Looking for a showroom or service?
                 </h3>
-                <p className="mt-0.5 mb-2 text-[12.5px] leading-[1.55] text-[#5C6955]">
+                <p className="mt-0.5 mb-2 text-[12.5px] leading-[1.55] text-neutral-600 dark:text-white">
                   Our team can help confirm a suitable location and
                   appointment.
                 </p>
@@ -500,7 +500,7 @@ export default function ContactPage() {
                     setCallbackSubmitted(false);
                     setIsCallbackOpen(true);
                   }}
-                  className="text-[12.5px] font-semibold text-[#1F3B2B] underline decoration-[#9AA696] underline-offset-4 hover:text-[#162C20]"
+                  className="cursor-pointer text-[12.5px] font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 hover:opacity-80"
                 >
                   Request a callback
                 </button>
@@ -509,7 +509,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Interactive Google Maps + Floating Location Detail Card */}
-          <div className="relative flex min-h-[540px] flex-col justify-between bg-[#E3EBE0] p-5 sm:p-6 lg:col-span-6">
+          <div className="relative flex min-h-[540px] flex-col justify-between bg-[#E3EBE0] dark:bg-neutral-900 p-5 sm:p-6 lg:col-span-6">
             {/* Live Google Map Background */}
             <iframe
               key={activeLocation.id}
@@ -521,9 +521,9 @@ export default function ContactPage() {
             />
 
             {/* Top-Left Floating Pill */}
-            <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-[#DCE3D8] bg-white/95 px-3.5 py-1.5 text-[12px] font-medium text-[#1C2520] shadow-sm backdrop-blur-xs">
+            <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-[#DCE3D8] dark:border-2 dark:border-white/30 bg-white/95 dark:bg-black/95 px-3.5 py-1.5 text-[12px] font-medium text-neutral-950 dark:text-white shadow-sm backdrop-blur-xs">
               <svg
-                className="h-3.5 w-3.5 text-[#224130]"
+                className="h-3.5 w-3.5 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -543,18 +543,18 @@ export default function ContactPage() {
               <span>Location overview</span>
             </div>
 
-            {/* Bottom Floating White Card */}
-            <div className="relative z-10 mt-auto rounded-2xl border border-[#E2E8DF] bg-white/98 p-6 shadow-[0_12px_32px_rgba(28,37,32,0.1)] backdrop-blur-xs">
-              <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            {/* Bottom Floating Card */}
+            <div className="relative z-10 mt-auto rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white/98 dark:bg-black/95 p-6 shadow-[0_12px_32px_rgba(28,37,32,0.1)] backdrop-blur-xs">
+              <span className="mb-1.5 block text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 {activeLocation.category.toUpperCase()} ·{" "}
                 {activeLocation.cityTag}
               </span>
 
-              <h3 className="mb-1.5 text-[19px] font-semibold tracking-[-0.015em] text-[#1C2520]">
+              <h3 className="mb-1.5 text-[19px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                 {activeLocation.name}
               </h3>
 
-              <p className="mb-5 text-[13px] leading-[1.55] text-[#5C6955]">
+              <p className="mb-5 text-[13px] leading-[1.55] text-neutral-600 dark:text-white">
                 {activeLocation.addressLine1} {activeLocation.addressLine2}
                 <br />
                 {activeLocation.cityStatePin}
@@ -564,7 +564,7 @@ export default function ContactPage() {
                 href={googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F3B2B] px-5 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F4532] dark:bg-[#52B788] px-5 py-3 text-[13.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
               >
                 <svg
                   className="h-4 w-4"
@@ -587,7 +587,7 @@ export default function ContactPage() {
                 Get directions
               </a>
 
-              <p className="mt-3 text-[11.5px] text-[#6E7B68]">
+              <p className="mt-3 text-[11.5px] text-neutral-500 dark:text-white/80">
                 Interactive Google Maps view. Click Get directions for
                 turn-by-turn navigation.
               </p>
@@ -596,9 +596,9 @@ export default function ContactPage() {
         </section>
 
         {/* 4. Bottom Conversation Strip */}
-        <section className="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8DF] bg-[#F6F8F4] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+        <section className="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F6F8F4] dark:bg-black px-6 py-5 sm:flex-row sm:items-center sm:px-8 transition-colors duration-200">
           <div className="flex items-start gap-3.5 sm:items-center">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E8EFE4] text-[#224130]">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E8EFE4] dark:bg-neutral-950 dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
               <svg
                 className="h-4 w-4"
                 fill="none"
@@ -614,10 +614,10 @@ export default function ContactPage() {
               </svg>
             </div>
             <div>
-              <h2 className="text-[15px] font-semibold text-[#1C2520]">
+              <h2 className="text-[15px] font-semibold text-neutral-950 dark:text-white">
                 A conversation is a good place to start.
               </h2>
-              <p className="text-[13px] text-[#5C6955]">
+              <p className="text-[13px] text-neutral-600 dark:text-white">
                 Ask about a test ride, service support or a location near you.
               </p>
             </div>
@@ -625,22 +625,22 @@ export default function ContactPage() {
 
           <a
             href="tel:+919943755556"
-            className="inline-flex w-fit items-center justify-center rounded-full border border-[#DCE2D9] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#1C2520] transition hover:border-[#C2CEC0] hover:bg-[#EEF2EB]"
+            className="inline-flex w-fit items-center justify-center rounded-full border border-[#DCE2D9] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 px-5 py-2.5 text-[13px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] hover:text-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
           >
             +91 99437 55556
           </a>
         </section>
 
         {/* 5. Test Ride Banner Section */}
-        <section className="relative mt-10 overflow-hidden rounded-[26px] bg-[#234832] px-8 pt-12 pb-12 text-white sm:px-14 sm:py-14 lg:py-16">
+        <section className="relative mt-10 overflow-hidden rounded-[26px] bg-[#173628] dark:bg-black dark:border-2 dark:border-white/30 px-8 pt-12 pb-12 text-white sm:px-14 sm:py-14 lg:py-16">
           {/* Subtle Decorative Concentric Circles */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-[22%] hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-white/[0.06] md:block"
+            className="pointer-events-none absolute top-1/2 right-[22%] hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-white/[0.08] md:block"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-[16%] hidden h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-white/[0.05] md:block"
+            className="pointer-events-none absolute top-1/2 right-[16%] hidden h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-white/[0.06] md:block"
           />
 
           {/* Subtle Decorative Lightning Bolt Watermark */}
@@ -656,7 +656,7 @@ export default function ContactPage() {
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Copy & Buttons */}
             <div className="lg:col-span-7">
-              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#B5C8B9]">
+              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
                 LESS WONDERING. MORE WANDERING.
               </span>
 
@@ -666,14 +666,14 @@ export default function ContactPage() {
                 starts with a test ride.
               </h2>
 
-              <p className="mb-8 max-w-[440px] text-[14.5px] leading-[1.6] text-[#C8D7CC] sm:text-[15.5px]">
+              <p className="mb-8 max-w-[440px] text-[14.5px] leading-[1.6] text-white/85 dark:text-white sm:text-[15.5px]">
                 Meet your Ozotec. Take it for a spin. Make it your own.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/test-ride"
-                  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F3] px-6 py-3 text-[13.5px] font-semibold text-[#1C2520] transition hover:bg-white"
+                  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F3] px-6 py-3 text-[13.5px] font-semibold text-[#173628] transition hover:bg-white dark:hover:bg-[#52B788] dark:hover:text-black"
                 >
                   Book a test ride
                 </Link>
@@ -681,10 +681,10 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={scrollToFinder}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-transparent px-6 py-3 text-[13.5px] font-medium text-white transition hover:border-white/50 hover:bg-white/5"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/25 bg-transparent px-6 py-3 text-[13.5px] font-medium text-white transition hover:border-[#52B788] hover:text-[#52B788]"
                 >
                   <svg
-                    className="h-4 w-4 text-[#B5C8B9]"
+                    className="h-4 w-4 text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -720,16 +720,16 @@ export default function ContactPage() {
 
       {/* Callback Request Modal */}
       {isCallbackOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C2520]/45 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-[440px] rounded-[24px] border border-[#E2E7DF] bg-white p-7 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-[440px] rounded-[24px] border border-[#E2E7DF] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-7 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#5C6955]">
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 REQUEST A CALLBACK
               </span>
               <button
                 type="button"
                 onClick={() => setIsCallbackOpen(false)}
-                className="rounded-full p-1.5 text-[#5C6955] hover:bg-[#F3F6F2] hover:text-[#1C2520]"
+                className="cursor-pointer rounded-full p-1.5 text-neutral-500 dark:text-white hover:bg-[#F3F6F2] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-[#52B788]"
                 aria-label="Close modal"
               >
                 ✕
@@ -737,16 +737,16 @@ export default function ContactPage() {
             </div>
 
             {callbackSubmitted ? (
-              <div className="rounded-2xl bg-[#EEF2EB] p-5 text-[13.5px] text-[#1C2520]">
+              <div className="rounded-2xl border border-transparent dark:border-white/25 bg-[#EEF2EB] dark:bg-neutral-950 p-5 text-[13.5px] text-neutral-950 dark:text-white">
                 <p className="mb-1 font-semibold">Callback request noted</p>
-                <p className="mb-4 text-[12.5px] text-[#5C6955]">
+                <p className="mb-4 text-[12.5px] text-neutral-600 dark:text-white">
                   Our team will reach out shortly to help confirm a showroom or
                   service appointment near you.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsCallbackOpen(false)}
-                  className="rounded-full bg-[#1F3B2B] px-5 py-2 text-[12.5px] font-semibold text-white"
+                  className="cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-5 py-2 text-[12.5px] font-semibold text-white dark:text-black"
                 >
                   Done
                 </button>
@@ -759,43 +759,43 @@ export default function ContactPage() {
                 }}
                 className="space-y-4"
               >
-                <h3 className="text-[20px] font-medium tracking-[-0.02em] text-[#1C2520]">
+                <h3 className="text-[20px] font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">
                   Connect with our team
                 </h3>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#1C2520]">
+                  <label className="mb-1 block text-[12px] font-semibold text-neutral-950 dark:text-white">
                     Your Name
                   </label>
                   <input
                     type="text"
                     required
                     placeholder="Enter your name"
-                    className="w-full rounded-xl border border-[#DCE2D9] px-3.5 py-2.5 text-[13.5px] text-[#1C2520] outline-none focus:border-[#1F3B2B]"
+                    className="w-full rounded-xl border border-[#DCE2D9] dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#1C2520]">
+                  <label className="mb-1 block text-[12px] font-semibold text-neutral-950 dark:text-white">
                     Phone Number
                   </label>
                   <input
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-[#DCE2D9] px-3.5 py-2.5 text-[13.5px] text-[#1C2520] outline-none focus:border-[#1F3B2B]"
+                    className="w-full rounded-xl border border-[#DCE2D9] dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#1C2520]">
+                  <label className="mb-1 block text-[12px] font-semibold text-neutral-950 dark:text-white">
                     City or PIN Code
                   </label>
                   <input
                     type="text"
                     required
                     placeholder="e.g., Coimbatore 641659"
-                    className="w-full rounded-xl border border-[#DCE2D9] px-3.5 py-2.5 text-[13.5px] text-[#1C2520] outline-none focus:border-[#1F3B2B]"
+                    className="w-full rounded-xl border border-[#DCE2D9] dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                   />
                 </div>
 
@@ -803,13 +803,13 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setIsCallbackOpen(false)}
-                    className="rounded-full border border-[#DCE2D9] px-5 py-2.5 text-[12.5px] font-semibold text-[#1C2520]"
+                    className="cursor-pointer rounded-full border border-[#DCE2D9] dark:border-white/30 bg-white dark:bg-neutral-950 px-5 py-2.5 text-[12.5px] font-semibold text-neutral-950 dark:text-white hover:border-[#1F4532] dark:hover:border-[#52B788]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-full bg-[#1F3B2B] px-5 py-2.5 text-[12.5px] font-semibold text-white hover:bg-[#162C20]"
+                    className="cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-5 py-2.5 text-[12.5px] font-semibold text-white dark:text-black hover:bg-[#173627] dark:hover:bg-[#40916C]"
                   >
                     Submit request
                   </button>

@@ -162,27 +162,27 @@ export default function SupportFeedbackForm({
       id={isFeedback ? "feedback-form" : "support-form"}
       className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="overflow-hidden rounded-[24px] border border-neutral-200 bg-white p-6 sm:p-10 lg:p-12">
+      <div className="overflow-hidden rounded-[24px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-10 lg:p-12 transition-colors duration-200">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Intro Column */}
           <div className="lg:col-span-4">
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-[#1F3B2B]">
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-[#1F4532] dark:text-[#52B788]">
               Official {isFeedback ? "feedback" : "support"} request
             </span>
 
-            <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#1D2823] sm:text-[36px]">
+            <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[36px]">
               {isFeedback ? "Share your feedback" : "How can we help?"}
             </h2>
 
-            <p className="mt-3 text-[14.5px] leading-[1.65] text-[#5C6955]">
+            <p className="mt-3 text-[14.5px] leading-[1.65] text-neutral-600 dark:text-white">
               Provide your contact details, pick the closest category, and tell
               us what happened so our team can route your request accurately.
             </p>
 
             {/* Privacy & Safety Notice */}
-            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-neutral-200 bg-white p-4 text-[12.5px] leading-[1.55] text-[#4B5849]">
+            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 p-4 text-[12.5px] leading-[1.55] text-neutral-600 dark:text-white">
               <svg
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#1F3B2B]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -195,7 +195,7 @@ export default function SupportFeedbackForm({
                 />
               </svg>
               <span>
-                <strong className="font-semibold text-[#1D2823]">
+                <strong className="font-semibold text-neutral-950 dark:text-white">
                   Privacy and safety:
                 </strong>{" "}
                 Details are used to review this request and contact you. Never
@@ -207,10 +207,10 @@ export default function SupportFeedbackForm({
 
           {/* Right Form Column */}
           <div className="lg:col-span-8">
-            <div className="rounded-[20px] border border-neutral-200 bg-white p-6 sm:p-8">
+            <div className="rounded-[20px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-8">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-[#1F3B2B]/20 bg-white text-[#1F3B2B]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-[#1F4532]/20 dark:border-[#52B788]/50 bg-white dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788]">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -225,10 +225,10 @@ export default function SupportFeedbackForm({
                       />
                     </svg>
                   </div>
-                  <h3 className="text-[24px] font-semibold text-[#1D2823]">
+                  <h3 className="text-[24px] font-semibold text-neutral-950 dark:text-white">
                     Request received
                   </h3>
-                  <p className="mt-2 max-w-[400px] text-[14px] leading-[1.6] text-[#5C6955]">
+                  <p className="mt-2 max-w-[400px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
                     Thank you, {form.fullName || "rider"}. Your {form.category}{" "}
                     request is ready for our support team to review and follow
                     up on +91 {form.phone}.
@@ -240,7 +240,7 @@ export default function SupportFeedbackForm({
                       setGpsStatus("idle");
                       setSubmitted(false);
                     }}
-                    className="mt-7 cursor-pointer rounded-full border border-neutral-300 bg-white px-6 py-2.5 text-[13px] font-semibold text-[#1D2823] transition hover:border-[#1F3B2B]"
+                    className="mt-7 cursor-pointer rounded-full border border-neutral-300 dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-2.5 text-[13px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
                   >
                     Submit another request
                   </button>
@@ -249,7 +249,7 @@ export default function SupportFeedbackForm({
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* 1. Contact Details */}
                   <div>
-                    <h3 className="mb-4 text-[15px] font-semibold text-[#1D2823]">
+                    <h3 className="mb-4 text-[15px] font-semibold text-neutral-950 dark:text-white">
                       1. How can we contact you?
                     </h3>
 
@@ -257,7 +257,7 @@ export default function SupportFeedbackForm({
                       <div>
                         <label
                           htmlFor="support-full-name"
-                          className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                          className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
                         >
                           Name *
                         </label>
@@ -273,19 +273,19 @@ export default function SupportFeedbackForm({
                             }))
                           }
                           placeholder="Your full name"
-                          className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="support-phone"
-                          className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                          className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
                         >
                           Mobile number *
                         </label>
-                        <div className="flex items-center rounded-xl border border-neutral-200 bg-white px-3.5 transition focus-within:border-[#1F3B2B] focus-within:ring-1 focus-within:ring-[#1F3B2B]">
-                          <span className="mr-2.5 shrink-0 whitespace-nowrap text-[13px] font-medium text-[#5C6955]">
+                        <div className="flex items-center rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 transition focus-within:border-[#1F4532] dark:focus-within:border-[#52B788] focus-within:ring-1 focus-within:ring-[#1F4532] dark:focus-within:ring-[#52B788]">
+                          <span className="mr-2.5 shrink-0 whitespace-nowrap text-[13px] font-medium text-neutral-600 dark:text-white">
                             IN +91
                           </span>
                           <input
@@ -303,7 +303,7 @@ export default function SupportFeedbackForm({
                               }))
                             }
                             placeholder="98765 43210"
-                            className="w-full bg-transparent py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none"
+                            className="w-full bg-transparent py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none"
                           />
                         </div>
                       </div>
@@ -312,10 +312,10 @@ export default function SupportFeedbackForm({
                     <div className="mt-4">
                       <label
                         htmlFor="support-email"
-                        className="mb-1.5 block text-[13px] font-medium text-[#1D2823]"
+                        className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
                       >
                         Email{" "}
-                        <span className="font-normal text-neutral-500">
+                        <span className="font-normal text-neutral-500 dark:text-white/70">
                           (optional)
                         </span>
                       </label>
@@ -330,20 +330,20 @@ export default function SupportFeedbackForm({
                           }))
                         }
                         placeholder="name@example.com"
-                        className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                        className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                       />
                     </div>
                   </div>
 
                   {/* 2. Issue Category */}
-                  <div className="border-t border-neutral-200 pt-6">
+                  <div className="border-t border-neutral-200 dark:border-white/25 pt-6">
                     <label
                       htmlFor="support-category"
-                      className="mb-2 block text-[15px] font-semibold text-[#1D2823]"
+                      className="mb-2 block text-[15px] font-semibold text-neutral-950 dark:text-white"
                     >
                       2. What needs attention? *
                     </label>
-                    <p className="mb-3 text-[13px] text-[#5C6955]">
+                    <p className="mb-3 text-[13px] text-neutral-600 dark:text-white">
                       Choose the category that most closely matches the concern.
                     </p>
                     <div className="relative">
@@ -356,16 +356,20 @@ export default function SupportFeedbackForm({
                             category: e.target.value,
                           }))
                         }
-                        className="w-full appearance-none rounded-xl border border-neutral-200 bg-white px-4 py-3 pr-10 text-[14px] text-[#1D2823] outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                        className="w-full appearance-none rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 pr-10 text-[14px] text-neutral-950 dark:text-white outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                       >
                         {ISSUE_CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
+                          <option
+                            key={cat}
+                            value={cat}
+                            className="bg-white dark:bg-neutral-950 text-neutral-950 dark:text-white"
+                          >
                             {cat}
                           </option>
                         ))}
                       </select>
                       <svg
-                        className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
+                        className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -381,14 +385,14 @@ export default function SupportFeedbackForm({
                   </div>
 
                   {/* 3. Feedback or Complaint */}
-                  <div className="border-t border-neutral-200 pt-6">
+                  <div className="border-t border-neutral-200 dark:border-white/25 pt-6">
                     <label
                       htmlFor="support-details"
-                      className="mb-2 block text-[15px] font-semibold text-[#1D2823]"
+                      className="mb-2 block text-[15px] font-semibold text-neutral-950 dark:text-white"
                     >
                       3. Tell us what happened *
                     </label>
-                    <p className="mb-3 text-[13px] text-[#5C6955]">
+                    <p className="mb-3 text-[13px] text-neutral-600 dark:text-white">
                       Share the important facts so the support team can route
                       the request correctly.
                     </p>
@@ -405,22 +409,24 @@ export default function SupportFeedbackForm({
                         }))
                       }
                       placeholder="Describe the issue, when it happened, vehicle symptoms, previous service visits, and the support you need."
-                      className="w-full resize-y rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] text-[#1D2823] placeholder-neutral-400 outline-none transition focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                      className="w-full resize-y rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                     />
-                    <div className="mt-1.5 flex items-center justify-between text-[12px] text-neutral-500">
+                    <div className="mt-1.5 flex items-center justify-between text-[12px] text-neutral-500 dark:text-white/80">
                       <span>
                         Clear details help us resolve your request faster.
                       </span>
-                      <span>{form.details.length}/8000</span>
+                      <span className="tabular-nums">
+                        {form.details.length}/8000
+                      </span>
                     </div>
                   </div>
 
                   {/* 4. Location */}
-                  <div className="border-t border-neutral-200 pt-6">
-                    <h3 className="mb-2 text-[15px] font-semibold text-[#1D2823]">
+                  <div className="border-t border-neutral-200 dark:border-white/25 pt-6">
+                    <h3 className="mb-2 text-[15px] font-semibold text-neutral-950 dark:text-white">
                       4. Where should we follow up?
                     </h3>
-                    <p className="mb-4 text-[13px] text-[#5C6955]">
+                    <p className="mb-4 text-[13px] text-neutral-600 dark:text-white">
                       Choose a current GPS position or enter the relevant
                       address manually.
                     </p>
@@ -434,16 +440,16 @@ export default function SupportFeedbackForm({
                             locationMethod: "gps",
                           }))
                         }
-                        className={`cursor-pointer rounded-xl border bg-white p-4 text-left transition ${
+                        className={`cursor-pointer rounded-xl border p-4 text-left transition ${
                           form.locationMethod === "gps"
-                            ? "border-[#1F3B2B] ring-1 ring-[#1F3B2B]"
-                            : "border-neutral-200 hover:border-neutral-400"
+                            ? "border-[#1F4532] dark:border-[#52B788] bg-[#F3F6F1] dark:bg-[#131C17] ring-1 ring-[#1F4532] dark:ring-[#52B788]"
+                            : "border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/60"
                         }`}
                       >
-                        <p className="text-[13.5px] font-semibold text-[#1D2823]">
+                        <p className="text-[13.5px] font-semibold text-neutral-950 dark:text-white">
                           Use current location
                         </p>
-                        <p className="mt-0.5 text-[12px] text-[#5C6955]">
+                        <p className="mt-0.5 text-[12px] text-neutral-600 dark:text-white">
                           Fastest when you are at the relevant service location.
                         </p>
                       </button>
@@ -456,25 +462,25 @@ export default function SupportFeedbackForm({
                             locationMethod: "manual",
                           }))
                         }
-                        className={`cursor-pointer rounded-xl border bg-white p-4 text-left transition ${
+                        className={`cursor-pointer rounded-xl border p-4 text-left transition ${
                           form.locationMethod === "manual"
-                            ? "border-[#1F3B2B] ring-1 ring-[#1F3B2B]"
-                            : "border-neutral-200 hover:border-neutral-400"
+                            ? "border-[#1F4532] dark:border-[#52B788] bg-[#F3F6F1] dark:bg-[#131C17] ring-1 ring-[#1F4532] dark:ring-[#52B788]"
+                            : "border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/60"
                         }`}
                       >
-                        <p className="text-[13.5px] font-semibold text-[#1D2823]">
+                        <p className="text-[13.5px] font-semibold text-neutral-950 dark:text-white">
                           Enter address
                         </p>
-                        <p className="mt-0.5 text-[12px] text-[#5C6955]">
+                        <p className="mt-0.5 text-[12px] text-neutral-600 dark:text-white">
                           Use this when location permission is unavailable.
                         </p>
                       </button>
                     </div>
 
                     {form.locationMethod === "gps" ? (
-                      <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-4">
+                      <div className="mt-4 rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 p-4">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                          <p className="text-[12.5px] text-[#4B5849]">
+                          <p className="text-[12.5px] text-neutral-600 dark:text-white">
                             {gpsStatus === "captured" && form.gpsLocation
                               ? `Location captured (${form.gpsLocation.lat}, ${form.gpsLocation.lng})`
                               : gpsStatus === "unavailable"
@@ -484,7 +490,7 @@ export default function SupportFeedbackForm({
                           <button
                             type="button"
                             onClick={requestGpsLocation}
-                            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-2 text-[12.5px] font-semibold text-[#1F3B2B] transition hover:border-[#1F3B2B]"
+                            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-300 dark:border-white/30 bg-white dark:bg-black px-4 py-2 text-[12.5px] font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
                           >
                             {gpsStatus === "loading"
                               ? "Locating..."
@@ -495,7 +501,7 @@ export default function SupportFeedbackForm({
                         </div>
                       </div>
                     ) : (
-                      <div className="mt-4 space-y-3 rounded-xl border border-neutral-200 bg-white p-4">
+                      <div className="mt-4 space-y-3 rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 p-4">
                         <input
                           type="text"
                           value={form.manualAddress}
@@ -506,7 +512,7 @@ export default function SupportFeedbackForm({
                             }))
                           }
                           placeholder="Street / area / landmark"
-                          className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                          className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                         />
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                           <input
@@ -521,7 +527,7 @@ export default function SupportFeedbackForm({
                               }))
                             }
                             placeholder="PIN code (e.g. 641659)"
-                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                           />
                           <input
                             type="text"
@@ -533,7 +539,7 @@ export default function SupportFeedbackForm({
                               }))
                             }
                             placeholder="District"
-                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                           />
                           <input
                             type="text"
@@ -545,7 +551,7 @@ export default function SupportFeedbackForm({
                               }))
                             }
                             placeholder="State"
-                            className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D2823] placeholder-neutral-400 outline-none focus:border-[#1F3B2B] focus:ring-1 focus:ring-[#1F3B2B]"
+                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
                           />
                         </div>
                       </div>
@@ -561,7 +567,7 @@ export default function SupportFeedbackForm({
                   />
 
                   {errorMsg && (
-                    <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-red-700">
+                    <p className="rounded-xl border border-red-200 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 px-4 py-2.5 text-[13px] text-red-700 dark:text-red-300">
                       {errorMsg}
                     </p>
                   )}
@@ -570,7 +576,7 @@ export default function SupportFeedbackForm({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full cursor-pointer rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20] disabled:opacity-60 sm:w-auto sm:min-w-[220px]"
+                      className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-7 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C] disabled:opacity-60 sm:w-auto sm:min-w-[220px]"
                     >
                       {submitting
                         ? "Submitting..."
@@ -578,7 +584,7 @@ export default function SupportFeedbackForm({
                           ? "Submit feedback"
                           : "Submit support request"}
                     </button>
-                    <p className="mt-3 text-[12px] text-neutral-500">
+                    <p className="mt-3 text-[12px] text-neutral-500 dark:text-white/80">
                       By submitting, you confirm that the information is
                       accurate and authorize Ozotec EV to contact you about this
                       request.

@@ -6,7 +6,7 @@ import Link from "next/link";
 type ModalMode = "test-ride" | "quote" | null;
 
 export default function SavingsCalculatorPage() {
-  // Calculator inputs (defaults match the screenshot values)
+  // Calculator inputs
   const [dailyKm, setDailyKm] = useState(40);
   const [ridingDays, setRidingDays] = useState(26);
   const [petrolPrice, setPetrolPrice] = useState(100); // ₹/L
@@ -19,17 +19,17 @@ export default function SavingsCalculatorPage() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [submitted, setSubmitted] = useState(false);
- const [form, setForm] = useState({
-  vehicle: "Help me choose",
-  pinCode: "",
-  preferredDate: "",
-  message: "",
-  fullName: "",
-  phone: "",
-  email: "",
-  agreeContact: false, // <-- Add this line
-  agreeOffers: false,  // <-- Add this line
-});
+  const [form, setForm] = useState({
+    vehicle: "Help me choose",
+    pinCode: "",
+    preferredDate: "",
+    message: "",
+    fullName: "",
+    phone: "",
+    email: "",
+    agreeContact: false,
+    agreeOffers: false,
+  });
 
   const openModal = (mode: "test-ride" | "quote") => {
     setModalMode(mode);
@@ -69,43 +69,54 @@ export default function SavingsCalculatorPage() {
       yearlySavings,
       electricBarPercent,
     };
-  }, [dailyKm, ridingDays, petrolPrice, petrolMileage, evEnergyPer100Km, electricityTariff]);
+  }, [
+    dailyKm,
+    ridingDays,
+    petrolPrice,
+    petrolMileage,
+    evEnergyPer100Km,
+    electricityTariff,
+  ]);
 
   const sliderPercent = ((dailyKm - 10) / (150 - 10)) * 100;
 
   return (
-    <main className="min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased">
+    <main className="min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200">
       {/* 1. Savings Calculator Section */}
       <section
         id="calculator"
-        className="mx-auto w-full max-w-[1200px] scroll-mt-24 px-5 pt-12 pb-12 sm:px-8 sm:pt-16 lg:px-10"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 pt-12 pb-12 sm:px-6 sm:pt-16 lg:px-8"
       >
         {/* Header */}
         <div className="mb-8 sm:mb-10">
-          <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+          <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
             MAKE ROOM FOR MORE
           </span>
           <h1 className="mb-4 text-[38px] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
-            <span className="block text-[#1D2823]">Your kilometres.</span>
-            <span className="block text-[#5B7553]">Your kind of savings.</span>
+            <span className="block text-neutral-950 dark:text-white">
+              Your kilometres.
+            </span>
+            <span className="block text-[#1F4532] dark:text-[#52B788]">
+              Your kind of savings.
+            </span>
           </h1>
-          <p className="max-w-[520px] text-[14.5px] leading-[1.6] text-[#5C6955] sm:text-[15.5px]">
+          <p className="max-w-[520px] text-[14.5px] leading-[1.6] text-neutral-600 dark:text-white sm:text-[15.5px]">
             A clear energy-cost comparison, built around the way you ride.
           </p>
         </div>
 
         {/* Split Calculator Card */}
-        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#E6ECE1] shadow-[0_8px_30px_rgba(29,40,35,0.04)] lg:grid-cols-12">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#E6ECE1] dark:border-2 dark:border-white/30 shadow-[0_8px_30px_rgba(29,40,35,0.04)] lg:grid-cols-12">
           {/* Left Panel: Inputs */}
-          <div className="flex flex-col justify-between bg-[#F7F9F4] p-6 sm:p-9 lg:col-span-6 lg:p-11">
+          <div className="flex flex-col justify-between bg-[#F7F9F4] dark:bg-black p-6 sm:p-9 lg:col-span-6 lg:p-11">
             <div>
-              <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 MAKE THE SWITCH
               </span>
-              <h2 className="mb-2 text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]">
+              <h2 className="mb-2 text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]">
                 Your commute. Your savings.
               </h2>
-              <p className="mb-8 max-w-[340px] text-[14px] leading-[1.55] text-[#5C6955]">
+              <p className="mb-8 max-w-[340px] text-[14px] leading-[1.55] text-neutral-600 dark:text-white">
                 See what your everyday riding could cost on electricity.
               </p>
 
@@ -114,20 +125,28 @@ export default function SavingsCalculatorPage() {
                 <div className="mb-4 flex items-end justify-between gap-4">
                   <label
                     htmlFor="daily-km-slider"
-                    className="text-[13.5px] font-semibold text-[#1D2823] sm:text-[14px]"
+                    className="text-[13.5px] font-semibold text-neutral-950 dark:text-white sm:text-[14px]"
                   >
                     How far do you ride each day?
                   </label>
                   <div className="shrink-0 whitespace-nowrap">
-                    <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-[#1D2823] sm:text-[34px]">
+                    <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-neutral-950 dark:text-white sm:text-[34px]">
                       {dailyKm}
                     </span>
-                    <span className="ml-1 text-[13px] text-[#5C6955]">km</span>
+                    <span className="ml-1 text-[13px] text-neutral-600 dark:text-white/80">
+                      km
+                    </span>
                   </div>
                 </div>
 
-                {/* Custom Range Slider */}
-                <div className="relative flex items-center">
+                {/* Theme-Aware Range Slider */}
+                <div className="relative flex h-5 items-center">
+                  <div className="pointer-events-none h-1.5 w-full overflow-hidden rounded-full bg-[#DDE5D8] dark:bg-white/20">
+                    <div
+                      className="h-full rounded-full bg-[#1F4532] dark:bg-[#52B788]"
+                      style={{ width: `${sliderPercent}%` }}
+                    />
+                  </div>
                   <input
                     id="daily-km-slider"
                     type="range"
@@ -137,36 +156,33 @@ export default function SavingsCalculatorPage() {
                     value={dailyKm}
                     onChange={(e) => setDailyKm(Number(e.target.value))}
                     aria-label="How far do you ride each day in kilometres"
-                    style={{
-                      background: `linear-gradient(to right, #1B4332 0%, #1B4332 ${sliderPercent}%, #DDE5D8 ${sliderPercent}%, #DDE5D8 100%)`,
-                    }}
-                    className="h-1.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#1B4332] [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#1B4332,0_2px_6px_rgba(27,67,50,0.28)] [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#1B4332]"
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent outline-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white dark:[&::-webkit-slider-thumb]:border-black [&::-webkit-slider-thumb]:bg-[#1F4532] dark:[&::-webkit-slider-thumb]:bg-[#52B788] [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#1F4532,0_2px_6px_rgba(27,67,50,0.28)] dark:[&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#52B788] [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white dark:[&::-moz-range-thumb]:border-black [&::-moz-range-thumb]:bg-[#1F4532] dark:[&::-moz-range-thumb]:bg-[#52B788]"
                   />
                 </div>
 
-                <div className="mt-2.5 flex justify-between text-[11.5px] text-[#6D796B]">
+                <div className="mt-2.5 flex justify-between text-[11.5px] text-neutral-500 dark:text-white/75">
                   <span>10 km</span>
                   <span>80 km</span>
                   <span>150 km</span>
                 </div>
 
-                <p className="mt-4 text-[12.5px] text-[#5C6955]">
+                <p className="mt-4 text-[12.5px] text-neutral-600 dark:text-white">
                   {calc.monthlyKm.toLocaleString("en-IN")} km a month, riding{" "}
                   {ridingDays} days.
                 </p>
               </div>
 
               {/* Collapsible Assumptions Accordion */}
-              <div className="border-t border-b border-[#E2E8DC] py-3.5">
+              <div className="border-t border-b border-[#E2E8DC] dark:border-white/25 py-3.5">
                 <button
                   type="button"
                   onClick={() => setShowAssumptions((prev) => !prev)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 text-left text-[13.5px] font-semibold text-[#1D2823]"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 text-left text-[13.5px] font-semibold text-neutral-950 dark:text-white"
                   aria-expanded={showAssumptions}
                 >
                   <span className="flex items-center gap-2.5">
                     <svg
-                      className="h-4 w-4 text-[#5C6955]"
+                      className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -181,7 +197,7 @@ export default function SavingsCalculatorPage() {
                     Adjust your assumptions
                   </span>
                   <svg
-                    className={`h-4 w-4 text-[#5C6955] transition-transform duration-200 ${
+                    className={`h-4 w-4 text-neutral-500 dark:text-white transition-transform duration-200 ${
                       showAssumptions ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -200,7 +216,7 @@ export default function SavingsCalculatorPage() {
                 {showAssumptions && (
                   <div className="mt-4 grid grid-cols-1 gap-3.5 pt-2 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1 block text-[11.5px] font-medium text-[#5C6955]">
+                      <span className="mb-1 block text-[11.5px] font-medium text-neutral-600 dark:text-white/85">
                         Riding days / month
                       </span>
                       <input
@@ -213,12 +229,12 @@ export default function SavingsCalculatorPage() {
                             Math.min(31, Math.max(1, Number(e.target.value) || 1))
                           )
                         }
-                        className="w-full rounded-xl border border-[#DCE2D8] bg-white px-3 py-2 text-[13.5px] text-[#1D2823] outline-none focus:border-[#1B4332]"
+                        className="w-full rounded-xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-2 text-[13.5px] text-neutral-950 dark:text-white outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                       />
                     </label>
 
                     <label className="block">
-                      <span className="mb-1 block text-[11.5px] font-medium text-[#5C6955]">
+                      <span className="mb-1 block text-[11.5px] font-medium text-neutral-600 dark:text-white/85">
                         Petrol price (₹ / L)
                       </span>
                       <input
@@ -228,12 +244,12 @@ export default function SavingsCalculatorPage() {
                         onChange={(e) =>
                           setPetrolPrice(Math.max(1, Number(e.target.value) || 1))
                         }
-                        className="w-full rounded-xl border border-[#DCE2D8] bg-white px-3 py-2 text-[13.5px] text-[#1D2823] outline-none focus:border-[#1B4332]"
+                        className="w-full rounded-xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-2 text-[13.5px] text-neutral-950 dark:text-white outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                       />
                     </label>
 
                     <label className="block">
-                      <span className="mb-1 block text-[11.5px] font-medium text-[#5C6955]">
+                      <span className="mb-1 block text-[11.5px] font-medium text-neutral-600 dark:text-white/85">
                         Petrol mileage (km / L)
                       </span>
                       <input
@@ -241,14 +257,16 @@ export default function SavingsCalculatorPage() {
                         min={1}
                         value={petrolMileage}
                         onChange={(e) =>
-                          setPetrolMileage(Math.max(1, Number(e.target.value) || 1))
+                          setPetrolMileage(
+                            Math.max(1, Number(e.target.value) || 1)
+                          )
                         }
-                        className="w-full rounded-xl border border-[#DCE2D8] bg-white px-3 py-2 text-[13.5px] text-[#1D2823] outline-none focus:border-[#1B4332]"
+                        className="w-full rounded-xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-2 text-[13.5px] text-neutral-950 dark:text-white outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                       />
                     </label>
 
                     <label className="block">
-                      <span className="mb-1 block text-[11.5px] font-medium text-[#5C6955]">
+                      <span className="mb-1 block text-[11.5px] font-medium text-neutral-600 dark:text-white/85">
                         Electricity tariff (₹ / kWh)
                       </span>
                       <input
@@ -260,12 +278,12 @@ export default function SavingsCalculatorPage() {
                             Math.max(1, Number(e.target.value) || 1)
                           )
                         }
-                        className="w-full rounded-xl border border-[#DCE2D8] bg-white px-3 py-2 text-[13.5px] text-[#1D2823] outline-none focus:border-[#1B4332]"
+                        className="w-full rounded-xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-2 text-[13.5px] text-neutral-950 dark:text-white outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                       />
                     </label>
 
                     <label className="block sm:col-span-2">
-                      <span className="mb-1 block text-[11.5px] font-medium text-[#5C6955]">
+                      <span className="mb-1 block text-[11.5px] font-medium text-neutral-600 dark:text-white/85">
                         EV wall energy use (kWh / 100 km)
                       </span>
                       <input
@@ -278,7 +296,7 @@ export default function SavingsCalculatorPage() {
                             Math.max(0.5, Number(e.target.value) || 1)
                           )
                         }
-                        className="w-full rounded-xl border border-[#DCE2D8] bg-white px-3 py-2 text-[13.5px] text-[#1D2823] outline-none focus:border-[#1B4332]"
+                        className="w-full rounded-xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-2 text-[13.5px] text-neutral-950 dark:text-white outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
                       />
                     </label>
                   </div>
@@ -287,10 +305,10 @@ export default function SavingsCalculatorPage() {
             </div>
 
             {/* Footnote */}
-            <div className="mt-6 space-y-2 text-[11.5px] leading-[1.55] text-[#6D796B]">
+            <div className="mt-6 space-y-2 text-[11.5px] leading-[1.55] text-neutral-500 dark:text-white/80">
               <p className="flex items-start gap-2">
                 <svg
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6D796B]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -309,7 +327,7 @@ export default function SavingsCalculatorPage() {
                   finance, insurance and incentives are excluded.
                 </span>
               </p>
-              <p className="text-[11px] text-[#7D887B]">
+              <p className="text-[11px] text-neutral-500 dark:text-white/70">
                 Petrol: distance ÷ mileage × fuel price. Electric: distance ×
                 wall energy per 100 km ÷ 100 × tariff.
               </p>
@@ -336,7 +354,7 @@ export default function SavingsCalculatorPage() {
                     />
                   </svg>
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#C7D7C5]">
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C7D7C5]">
                   EVERYDAY ELECTRIC
                 </span>
               </div>
@@ -346,7 +364,7 @@ export default function SavingsCalculatorPage() {
                 Estimated energy savings per year
               </p>
               <div className="mb-2 flex flex-wrap items-baseline gap-1.5">
-                <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[56px]">
+                <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-white sm:text-[56px]">
                   ₹{calc.yearlySavings.toLocaleString("en-IN")}
                 </span>
                 <span className="text-[13.5px] text-[#B9CCB8]">/ year</span>
@@ -376,7 +394,7 @@ export default function SavingsCalculatorPage() {
                       </svg>
                       Petrol vehicle
                     </span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold tabular-nums text-white">
                       ₹{calc.monthlyPetrol.toLocaleString("en-IN")}
                       <span className="ml-0.5 text-[11px] font-normal text-[#A9BCA9]">
                         /mo
@@ -406,7 +424,7 @@ export default function SavingsCalculatorPage() {
                       </svg>
                       Electric vehicle
                     </span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold tabular-nums text-white">
                       ₹{calc.monthlyElectric.toLocaleString("en-IN")}
                       <span className="ml-0.5 text-[11px] font-normal text-[#A9BCA9]">
                         /mo
@@ -430,7 +448,7 @@ export default function SavingsCalculatorPage() {
                   <span className="mb-1 block text-[11.5px] text-[#A9BCA9]">
                     Petrol energy cost
                   </span>
-                  <div className="text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">
+                  <div className="text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-white sm:text-[26px]">
                     ₹{calc.petrolCostPerKm.toFixed(2)}
                     <span className="ml-0.5 text-[12px] font-normal text-[#A9BCA9]">
                       /km
@@ -441,7 +459,7 @@ export default function SavingsCalculatorPage() {
                   <span className="mb-1 block text-[11.5px] text-[#A9BCA9]">
                     Electric energy cost
                   </span>
-                  <div className="text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">
+                  <div className="text-[22px] font-semibold tracking-[-0.02em] tabular-nums text-white sm:text-[26px]">
                     ₹{calc.electricCostPerKm.toFixed(2)}
                     <span className="ml-0.5 text-[12px] font-normal text-[#A9BCA9]">
                       /km
@@ -460,10 +478,10 @@ export default function SavingsCalculatorPage() {
       </section>
 
       {/* 2. Transparent Inputs Callout Card */}
-      <section className="mx-auto w-full max-w-[1200px] px-5 py-6 sm:px-8 lg:px-10">
-        <div className="rounded-[20px] border border-[#EDF1E8] bg-[#F7F9F4] p-6 sm:p-9 lg:p-11">
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#EDF1E8] dark:border-2 dark:border-white/30 bg-[#F7F9F4] dark:bg-black p-6 sm:p-9 lg:p-11">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#E9EFE3] text-[#4E6B48]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-transparent dark:border-white/25 bg-[#E9EFE3] dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788]">
               <svg
                 className="h-5 w-5"
                 fill="none"
@@ -480,26 +498,26 @@ export default function SavingsCalculatorPage() {
             </span>
 
             <div className="max-w-[780px]">
-              <h2 className="mb-3 text-[19px] font-semibold tracking-[-0.015em] text-[#1D2823] sm:text-[21px]">
+              <h2 className="mb-3 text-[19px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white sm:text-[21px]">
                 Transparent inputs. Useful estimates.
               </h2>
-              <p className="mb-4 text-[14px] leading-[1.68] text-[#5C6955]">
+              <p className="mb-4 text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                 Change the distance, riding days, petrol price, vehicle mileage
                 and electricity tariff to reflect your situation. EV energy use
                 is measured at the wall, including charging losses. This
                 compares energy costs only; purchase price, maintenance,
                 finance, insurance and incentives are separate.
               </p>
-              <p className="mb-7 text-[14px] leading-[1.68] text-[#5C6955]">
+              <p className="mb-7 text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
                 Use this as a starting point. A real test ride and a written,
                 city-specific quote help you make the final decision.
               </p>
               <button
                 type="button"
                 onClick={() => openModal("quote")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#D4DDD0] bg-white px-6 py-3 text-[13px] font-semibold text-[#1D2823] transition hover:border-[#1B4332] hover:bg-[#F1F5EC]"
+                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#D4DDD0] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3 text-[13px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] hover:text-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
               >
-                Ask for a price & finance quote
+                Ask for a price &amp; finance quote
               </button>
             </div>
           </div>
@@ -507,8 +525,8 @@ export default function SavingsCalculatorPage() {
       </section>
 
       {/* 3. Dark Forest Green Test Ride CTA Banner */}
-      <section className="mx-auto w-full max-w-[1200px] px-5 pt-6 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <div className="relative overflow-hidden rounded-[24px] bg-[#21432D] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+        <div className="relative overflow-hidden rounded-[24px] border border-transparent dark:border-2 dark:border-white/30 bg-[#21432D] px-6 py-10 sm:px-12 sm:py-14 lg:px-14">
           {/* Decorative Rings & Bolt */}
           <div
             aria-hidden="true"
@@ -529,7 +547,7 @@ export default function SavingsCalculatorPage() {
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9AB59E]">
+              <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9AB59E]">
                 LESS WONDERING. MORE WANDERING.
               </span>
               <h2 className="mb-4 text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[42px]">
@@ -591,21 +609,21 @@ export default function SavingsCalculatorPage() {
       {/* Centered 3-Step Modal (Test Ride / Quote) */}
       {modalMode && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="savings-modal-title"
           onClick={closeModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-transparent dark:border-white/25 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
             >
               <svg
                 className="h-5 w-5"
@@ -623,26 +641,26 @@ export default function SavingsCalculatorPage() {
             </button>
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 EXPLORE THE EXPERIENCE
               </span>
               <h2
                 id="savings-modal-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
               >
                 {modalMode === "quote"
                   ? "Get a price & finance quote"
                   : "Book a test ride"}
               </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
-                Tell us a little about your plans. We'll help you find your
+              <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
+                Tell us a little about your plans. We&apos;ll help you find your
                 fit.
               </p>
 
               {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -654,7 +672,7 @@ export default function SavingsCalculatorPage() {
                   <path d="M10 3v6l-5 8a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-8V3" />
                 </svg>
                 <span>
-                  Test mode. This form won't send your details or create a
+                  Test mode. This form won&apos;t send your details or create a
                   real booking.
                 </span>
               </div>
@@ -673,15 +691,17 @@ export default function SavingsCalculatorPage() {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
+                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
+                            : "border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
+                          isActive
+                            ? "text-[#1F4532] dark:text-[#52B788]"
+                            : "text-neutral-500 dark:text-white/75"
                         }`}
                       >
                         {s.label}
@@ -693,7 +713,7 @@ export default function SavingsCalculatorPage() {
 
               {submitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-transparent dark:border-[#52B788]/40 bg-[#EDF2EA] dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788]">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -708,17 +728,17 @@ export default function SavingsCalculatorPage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
+                  <h3 className="mb-2 text-[22px] font-semibold text-neutral-950 dark:text-white">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
                     No personal details were saved or sent because this form is
                     in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                    className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                   >
                     Done
                   </button>
@@ -740,7 +760,7 @@ export default function SavingsCalculatorPage() {
                       <div>
                         <label
                           htmlFor="calc-modal-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -751,7 +771,7 @@ export default function SavingsCalculatorPage() {
                             onChange={(e) =>
                               setForm({ ...form, vehicle: e.target.value })
                             }
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
+                            className="w-full appearance-none rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 pr-10 text-[15px] text-neutral-950 dark:text-white outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                           >
                             <option value="Help me choose">
                               Help me choose
@@ -762,7 +782,7 @@ export default function SavingsCalculatorPage() {
                             <option value="Bheem Lite">Bheem Lite</option>
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -780,7 +800,7 @@ export default function SavingsCalculatorPage() {
                       <div>
                         <label
                           htmlFor="calc-modal-pin"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Your PIN code *
                         </label>
@@ -799,40 +819,45 @@ export default function SavingsCalculatorPage() {
                             })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
                           Helps us connect you with the right team.
                         </p>
                       </div>
+
                       {modalMode === "quote" && (
-  <div>
-    <label
-      htmlFor="calc-modal-message"
-      className="mb-2 block text-[14px] font-medium text-[#1D2823]"
-    >
-      How can we help?{" "}
-      <span className="font-normal text-[#6D796B]">optional</span>
-    </label>
-    <textarea
-      id="calc-modal-message"
-      rows={4}
-      value={form.message}
-      onChange={(e) => setForm({ ...form, message: e.target.value })}
-      placeholder="Tell us what you need help with."
-      className="w-full resize-y rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
-    />
-  </div>
-)}
+                        <div>
+                          <label
+                            htmlFor="calc-modal-message"
+                            className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          >
+                            How can we help?{" "}
+                            <span className="font-normal text-neutral-500 dark:text-white/70">
+                              optional
+                            </span>
+                          </label>
+                          <textarea
+                            id="calc-modal-message"
+                            rows={4}
+                            value={form.message}
+                            onChange={(e) =>
+                              setForm({ ...form, message: e.target.value })
+                            }
+                            placeholder="Tell us what you need help with."
+                            className="w-full resize-y rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          />
+                        </div>
+                      )}
 
                       {modalMode === "test-ride" && (
                         <div>
                           <label
                             htmlFor="calc-modal-date"
-                            className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                            className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                           >
                             Preferred date{" "}
-                            <span className="font-normal text-[#6D796B]">
+                            <span className="font-normal text-neutral-500 dark:text-white/70">
                               optional
                             </span>
                           </label>
@@ -846,9 +871,9 @@ export default function SavingsCalculatorPage() {
                                 preferredDate: e.target.value,
                               })
                             }
-                            className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] outline-none transition focus:border-[#1F3B2B]"
+                            className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] dark:[color-scheme:dark]"
                           />
-                          <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                          <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
                             Your preferred date is a request, subject to
                             availability.
                           </p>
@@ -862,7 +887,7 @@ export default function SavingsCalculatorPage() {
                       <div>
                         <label
                           htmlFor="calc-modal-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Full name *
                         </label>
@@ -875,14 +900,14 @@ export default function SavingsCalculatorPage() {
                             setForm({ ...form, fullName: e.target.value })
                           }
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="calc-modal-phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Phone number *
                         </label>
@@ -895,17 +920,17 @@ export default function SavingsCalculatorPage() {
                             setForm({ ...form, phone: e.target.value })
                           }
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="calc-modal-email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
                         >
                           Email address{" "}
-                          <span className="font-normal text-[#6D796B]">
+                          <span className="font-normal text-neutral-500 dark:text-white/70">
                             optional
                           </span>
                         </label>
@@ -917,89 +942,111 @@ export default function SavingsCalculatorPage() {
                             setForm({ ...form, email: e.target.value })
                           }
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
                         />
                       </div>
-                      <div className="space-y-3 pt-2">
-  <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-[#5C6955]">
-    <input
-      type="checkbox"
-      required
-      checked={form.agreeContact}
-      onChange={(e) =>
-        setForm({ ...form, agreeContact: e.target.checked })
-      }
-      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#BFC9BA] accent-[#1F3B2B]"
-    />
-    <span>
-      I agree to be contacted about this request and have read the{" "}
-      <a
-        href="/privacy-policy"
-        className="underline underline-offset-2 hover:text-[#1F3B2B]"
-      >
-        privacy notice
-      </a>
-      . No contact will be made in test mode.
-    </span>
-  </label>
 
-  <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-[#5C6955]">
-    <input
-      type="checkbox"
-      checked={form.agreeOffers}
-      onChange={(e) =>
-        setForm({ ...form, agreeOffers: e.target.checked })
-      }
-      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#BFC9BA] accent-[#1F3B2B]"
-    />
-    <span>
-      Keep me informed about Ozotec news and offers.{" "}
-      <span className="text-[#6D796B]">optional</span>
-    </span>
-  </label>
-</div>
+                      <div className="space-y-3 pt-2">
+                        <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-neutral-600 dark:text-white">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={form.agreeContact}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                agreeContact: e.target.checked,
+                              })
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#BFC9BA] dark:border-white/30 accent-[#1F4532] dark:accent-[#52B788]"
+                          />
+                          <span>
+                            I agree to be contacted about this request and have
+                            read the{" "}
+                            <Link
+                              href="/privacy-policy"
+                              className="text-[#1F4532] dark:text-[#52B788] underline underline-offset-2 hover:opacity-80"
+                            >
+                              privacy notice
+                            </Link>
+                            . No contact will be made in test mode.
+                          </span>
+                        </label>
+
+                        <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.45] text-neutral-600 dark:text-white">
+                          <input
+                            type="checkbox"
+                            checked={form.agreeOffers}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                agreeOffers: e.target.checked,
+                              })
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#BFC9BA] dark:border-white/30 accent-[#1F4532] dark:accent-[#52B788]"
+                          />
+                          <span>
+                            Keep me informed about Ozotec news and offers.{" "}
+                            <span className="text-neutral-500 dark:text-white/70">
+                              optional
+                            </span>
+                          </span>
+                        </label>
+                      </div>
                     </div>
                   )}
 
                   {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Request</span>
-                        <span className="font-medium text-[#1D2823]">
+                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/75">
+                          Request
+                        </span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {modalMode === "quote"
                             ? "Price & finance quote"
                             : "Test ride"}
                         </span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/75">
+                          Vehicle
+                        </span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {form.vehicle}
                         </span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/75">
+                          PIN code
+                        </span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {form.pinCode || "—"}
                         </span>
                       </div>
                       {modalMode === "test-ride" && form.preferredDate && (
-                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                          <span className="text-[#5C6955]">Preferred date</span>
-                          <span className="font-medium text-[#1D2823]">
+                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                          <span className="text-neutral-600 dark:text-white/75">
+                            Preferred date
+                          </span>
+                          <span className="font-medium text-neutral-950 dark:text-white">
                             {form.preferredDate}
                           </span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">
+                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
+                        <span className="text-neutral-600 dark:text-white/75">
+                          Name
+                        </span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {form.fullName || "—"}
                         </span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">
+                        <span className="text-neutral-600 dark:text-white/75">
+                          Phone
+                        </span>
+                        <span className="font-medium text-neutral-950 dark:text-white">
                           {form.phone || "—"}
                         </span>
                       </div>
@@ -1014,19 +1061,19 @@ export default function SavingsCalculatorPage() {
                           onClick={() =>
                             setStep((prev) => (prev - 1) as 1 | 2 | 3)
                           }
-                          className="rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                          className="cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3.5 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                        className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                       >
                         {step === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
+                    <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
                       Preview only · No personal details are saved
                     </p>
                   </div>

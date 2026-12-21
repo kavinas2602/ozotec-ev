@@ -50,22 +50,24 @@ export default function FeedbackPage() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
       {/* 1. Hero Section */}
-      <section className="w-full bg-[#EEF2EB] py-16 sm:py-20">
+      <section className="w-full border-b border-[#E5E9DF] dark:border-white/20 bg-[#EEF2EB] dark:bg-neutral-950 py-16 sm:py-20 transition-colors duration-200">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-[680px]">
-            <span className="mb-4 block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-4 block text-[12px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               RIDER STORIES &amp; FEEDBACK
             </span>
 
-            <h1 className="mb-5 text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-[#1D2823] sm:text-[58px]">
+            <h1 className="mb-5 text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-neutral-950 dark:text-white sm:text-[58px]">
               Real rides.
-              <span className="block text-[#627D5E]">Honest feedback.</span>
+              <span className="block text-[#1F4532] dark:text-[#52B788]">
+                Honest feedback.
+              </span>
             </h1>
 
-            <p className="mb-8 max-w-[560px] text-[15.5px] leading-[1.65] text-[#5C6955] sm:text-[17px]">
+            <p className="mb-8 max-w-[560px] text-[15.5px] leading-[1.65] text-neutral-600 dark:text-white sm:text-[17px]">
               Hear from our earliest Ozotec riders, and share your own
               experience to help us keep improving every journey.
             </p>
@@ -73,7 +75,7 @@ export default function FeedbackPage() {
             <button
               type="button"
               onClick={scrollToFeedbackForm}
-              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[13.5px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#162C20]"
+              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] dark:bg-[#52B788] px-7 py-3.5 text-[13.5px] font-semibold text-white dark:text-black transition hover:-translate-y-0.5 hover:bg-[#163425] dark:hover:bg-[#40916C]"
             >
               Share your feedback
             </button>
@@ -85,13 +87,13 @@ export default function FeedbackPage() {
       <section className="w-full pt-16 pb-4 sm:pt-20">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-9 max-w-[680px]">
-            <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+            <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
               EARLY CUSTOMERS
             </span>
-            <h2 className="mb-2.5 text-[32px] font-medium leading-[1.15] tracking-[-0.025em] text-[#1D2823] sm:text-[40px]">
+            <h2 className="mb-2.5 text-[32px] font-medium leading-[1.15] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[40px]">
               Stories from the first riders.
             </h2>
-            <p className="text-[14.5px] leading-[1.65] text-[#5C6955]">
+            <p className="text-[14.5px] leading-[1.65] text-neutral-600 dark:text-white">
               A quick look at how early Ozotec EV owners experience their
               everyday commute.
             </p>
@@ -101,7 +103,7 @@ export default function FeedbackPage() {
             {CUSTOMER_VIDEOS.map((item) => (
               <div
                 key={item.id}
-                className="relative aspect-video w-full overflow-hidden rounded-[22px] border border-neutral-200 bg-neutral-100"
+                className="relative aspect-video w-full overflow-hidden rounded-[22px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-neutral-100 dark:bg-black transition-colors duration-200"
               >
                 {item.embedUrl ? (
                   <iframe
@@ -121,7 +123,7 @@ export default function FeedbackPage() {
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-                    <div className="grid h-14 w-14 place-items-center rounded-full border border-neutral-300 bg-white text-[#1F3B2B] shadow-xs">
+                    <div className="grid h-14 w-14 place-items-center rounded-full border border-neutral-300 dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788] shadow-xs">
                       <svg
                         className="ml-0.5 h-5 w-5"
                         viewBox="0 0 24 24"
@@ -130,7 +132,7 @@ export default function FeedbackPage() {
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </div>
-                    <span className="text-[13px] font-medium text-[#5C6955]">
+                    <span className="text-[13px] font-medium text-neutral-600 dark:text-white">
                       {item.label}
                     </span>
                   </div>

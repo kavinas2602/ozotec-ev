@@ -61,28 +61,28 @@ export default function SupportPage() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white text-[#5C6955] antialiased`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
     >
       {/* Full-Width Hero Section */}
-      <section className="w-full bg-[#EEF2EB] py-16 sm:py-20 lg:py-24">
+      <section className="w-full border-b border-[#E1E7DC] dark:border-white/25 bg-[#EEF2EB] dark:bg-black py-16 sm:py-20 lg:py-24 transition-colors duration-200">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Left Column */}
             <div className="lg:col-span-7">
-              <span className="mb-4 block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-4 block text-[12px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 OZOTEC SUPPORT
               </span>
 
               <h1 className="mb-5 text-[48px] leading-[1.06] tracking-[-0.03em] sm:text-[62px] lg:text-[70px]">
-                <span className="block font-medium text-[#1D2823]">
+                <span className="block font-medium text-neutral-950 dark:text-white">
                   Here for you.
                 </span>
-                <span className="block font-medium tracking-[-0.025em] text-[#627D5E]">
+                <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
                   Every step of the ride.
                 </span>
               </h1>
 
-              <p className="mb-8 max-w-[600px] text-[16.5px] font-normal leading-[1.6] text-[#5C6955] sm:text-[18px]">
+              <p className="mb-8 max-w-[600px] text-[16.5px] font-normal leading-[1.6] text-neutral-600 dark:text-white sm:text-[18px]">
                 From your first charge to everyday care, find a helpful answer
                 or a person who can guide you.
               </p>
@@ -90,10 +90,10 @@ export default function SupportPage() {
               {/* Wide Search Pill */}
               <form
                 onSubmit={handleSearch}
-                className="mb-4 flex w-full max-w-[680px] items-center rounded-full border border-[#DCE2D9] bg-white p-2 pl-5 shadow-[0_3px_14px_rgba(29,40,35,0.04)]"
+                className="mb-4 flex w-full max-w-[680px] items-center rounded-full border border-[#DCE2D9] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-2 pl-5 shadow-[0_3px_14px_rgba(29,40,35,0.04)] transition focus-within:border-[#1F4532] dark:focus-within:border-[#52B788]"
               >
                 <svg
-                  className="mr-3 h-5 w-5 shrink-0 text-[#7B8776]"
+                  className="mr-3 h-5 w-5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -111,18 +111,18 @@ export default function SupportPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Try charging, battery or service"
                   aria-label="Search support"
-                  className="flex-1 bg-transparent text-[15px] text-[#1D2823] outline-none placeholder:text-[#84907F]"
+                  className="flex-1 bg-transparent text-[15px] text-neutral-950 dark:text-white outline-none placeholder:text-neutral-400 dark:placeholder:text-white/50"
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[#1F3B2B] px-7 py-3 text-[13.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                  className="cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-7 py-3 text-[13.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                 >
                   Search
                 </button>
               </form>
 
               {/* Popular Links */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-[#6B7865]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-neutral-500 dark:text-white/80">
                 <span>Popular:</span>
                 {[
                   { label: "Charging at home", q: "charging" },
@@ -132,7 +132,7 @@ export default function SupportPage() {
                   <Link
                     key={item.label}
                     href={`/faqs?q=${encodeURIComponent(item.q)}`}
-                    className="text-[#4F5D49] underline decoration-[#9AA696] underline-offset-4 transition hover:text-[#1D2823]"
+                    className="text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 transition hover:opacity-80"
                   >
                     {item.label}
                   </Link>
@@ -142,9 +142,9 @@ export default function SupportPage() {
 
             {/* Right Conversation Card */}
             <div className="lg:col-span-5">
-              <div className="flex min-h-[430px] w-full flex-col justify-between rounded-[28px] border border-[#E2E7DF] bg-white p-8 shadow-[0_12px_32px_rgba(29,40,35,0.04)] sm:p-10">
+              <div className="flex min-h-[430px] w-full flex-col justify-between rounded-[28px] border border-[#E2E7DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_12px_32px_rgba(29,40,35,0.04)] sm:p-10">
                 <div>
-                  <div className="mb-6 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] text-[#224130]">
+                  <div className="mb-6 grid h-11 w-11 place-items-center rounded-xl border border-transparent dark:border-white/25 bg-[#EDF2EA] dark:bg-black text-[#1F4532] dark:text-[#52B788]">
                     <svg
                       className="h-5 w-5"
                       fill="none"
@@ -160,22 +160,22 @@ export default function SupportPage() {
                     </svg>
                   </div>
 
-                  <h2 className="mb-2.5 text-[24px] font-semibold tracking-[-0.015em] text-[#1D2823] sm:text-[26px]">
+                  <h2 className="mb-2.5 text-[24px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white sm:text-[26px]">
                     A conversation can help.
                   </h2>
-                  <p className="mb-7 max-w-[460px] text-[14px] leading-[1.62] text-[#5C6955]">
+                  <p className="mb-7 max-w-[460px] text-[14px] leading-[1.62] text-neutral-600 dark:text-white">
                     Reach the Ozotec team for a vehicle question, purchase
                     guidance or help with ownership.
                   </p>
                 </div>
 
-                <div className="divide-y divide-[#ECEFEA] border-t border-[#ECEFEA] pt-1">
+                <div className="divide-y divide-[#ECEFEA] dark:divide-white/20 border-t border-[#ECEFEA] dark:border-white/20 pt-1">
                   <a
                     href="tel:+919943755556"
                     className="group flex items-center gap-3.5 py-4 transition"
                   >
                     <svg
-                      className="h-4 w-4 shrink-0 text-[#4B634E]"
+                      className="h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -188,10 +188,10 @@ export default function SupportPage() {
                       />
                     </svg>
                     <div>
-                      <span className="block text-[12px] text-[#7B8776]">
+                      <span className="block text-[12px] text-neutral-500 dark:text-white/75">
                         Call Ozotec
                       </span>
-                      <span className="text-[14px] font-semibold text-[#1D2823] group-hover:underline">
+                      <span className="text-[14px] font-semibold text-neutral-950 dark:text-white group-hover:underline">
                         +91 99437 55556
                       </span>
                     </div>
@@ -202,7 +202,7 @@ export default function SupportPage() {
                     className="group flex items-center gap-3.5 pt-4 transition"
                   >
                     <svg
-                      className="h-4 w-4 shrink-0 text-[#4B634E]"
+                      className="h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -215,10 +215,10 @@ export default function SupportPage() {
                       />
                     </svg>
                     <div>
-                      <span className="block text-[12px] text-[#7B8776]">
+                      <span className="block text-[12px] text-neutral-500 dark:text-white/75">
                         Email support
                       </span>
-                      <span className="text-[14px] font-semibold text-[#1D2823] group-hover:underline">
+                      <span className="text-[14px] font-semibold text-neutral-950 dark:text-white group-hover:underline">
                         support@ozotecev.com
                       </span>
                     </div>
@@ -235,17 +235,17 @@ export default function SupportPage() {
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="mb-3 block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-3 block text-[12px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 START HERE
               </span>
-              <h2 className="text-[38px] font-medium tracking-[-0.025em] text-[#1D2823] sm:text-[46px]">
+              <h2 className="text-[38px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[46px]">
                 A little guidance goes a long way.
               </h2>
             </div>
 
             <Link
               href="/faqs"
-              className="text-[14px] font-semibold text-[#224130] transition hover:underline"
+              className="text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:underline"
             >
               Browse all FAQs
             </Link>
@@ -255,10 +255,10 @@ export default function SupportPage() {
           <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href="/faqs?q=charging"
-              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] bg-white p-8 text-left transition hover:border-[#C9D4C5] hover:shadow-sm sm:p-9"
+              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-8 text-left transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-7 text-[#4B634E]">
+                <div className="mb-7 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -274,25 +274,25 @@ export default function SupportPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
-                  Charging & range
+                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
+                  Charging &amp; range
                 </h3>
-                <p className="mb-8 text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="mb-8 text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Home charging, everyday range and getting the most from your
                   ride.
                 </p>
               </div>
-              <span className="text-[14px] font-semibold text-[#224130] group-hover:underline">
+              <span className="text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Find answers
               </span>
             </Link>
 
             <Link
               href="/faqs?q=battery"
-              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] bg-white p-8 text-left transition hover:border-[#C9D4C5] hover:shadow-sm sm:p-9"
+              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-8 text-left transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-7 text-[#4B634E]">
+                <div className="mb-7 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -307,25 +307,25 @@ export default function SupportPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                   Battery care
                 </h3>
-                <p className="mb-8 text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="mb-8 text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Practical guidance on storage, routine care and battery
                   health.
                 </p>
               </div>
-              <span className="text-[14px] font-semibold text-[#224130] group-hover:underline">
+              <span className="text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Find answers
               </span>
             </Link>
 
             <Link
               href="/faqs?q=service"
-              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] bg-white p-8 text-left transition hover:border-[#C9D4C5] hover:shadow-sm sm:p-9"
+              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-8 text-left transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-7 text-[#4B634E]">
+                <div className="mb-7 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -340,24 +340,24 @@ export default function SupportPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
-                  Service & troubleshooting
+                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
+                  Service &amp; troubleshooting
                 </h3>
-                <p className="mb-8 text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="mb-8 text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Understand a vehicle concern and find the right next step.
                 </p>
               </div>
-              <span className="text-[14px] font-semibold text-[#224130] group-hover:underline">
+              <span className="text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Find answers
               </span>
             </Link>
 
             <Link
               href="/faqs?q=warranty"
-              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] bg-white p-8 text-left transition hover:border-[#C9D4C5] hover:shadow-sm sm:p-9"
+              className="group flex min-h-[290px] flex-col justify-between rounded-[24px] border border-[#E4E9E2] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-8 text-left transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm sm:p-9"
             >
               <div>
-                <div className="mb-7 text-[#4B634E]">
+                <div className="mb-7 text-[#1F4532] dark:text-[#52B788]">
                   <svg
                     className="h-6 w-6"
                     fill="none"
@@ -372,14 +372,14 @@ export default function SupportPage() {
                     />
                   </svg>
                 </div>
-                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-[#1D2823]">
+                <h3 className="mb-3 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
                   Warranty guidance
                 </h3>
-                <p className="mb-8 text-[14.5px] leading-[1.64] text-[#5C6955]">
+                <p className="mb-8 text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
                   Know what to check in the coverage issued with your vehicle.
                 </p>
               </div>
-              <span className="text-[14px] font-semibold text-[#224130] group-hover:underline">
+              <span className="text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
                 Find answers
               </span>
             </Link>
@@ -390,12 +390,12 @@ export default function SupportPage() {
       {/* Common Questions Section (All Accordions Closed Initially) */}
       <section id="faqs-section" className="w-full pt-4 pb-12">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] border border-[#E2E8DF] bg-[#F6F8F4] p-8 sm:p-12">
+          <div className="rounded-[28px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F6F8F4] dark:bg-black p-8 sm:p-12">
             <div className="mb-8">
-              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+              <span className="mb-2.5 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 COMMON QUESTIONS
               </span>
-              <h2 className="text-[30px] font-medium tracking-[-0.025em] text-[#1D2823] sm:text-[36px]">
+              <h2 className="text-[30px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[36px]">
                 Quick answers before you reach out.
               </h2>
             </div>
@@ -406,15 +406,15 @@ export default function SupportPage() {
                 return (
                   <div
                     key={faq.id}
-                    className="rounded-[20px] border border-[#E2E8DF] bg-white px-6 py-5 transition-colors hover:border-[#CDD7C9]"
+                    className="rounded-[20px] border border-[#E2E8DF] dark:border-white/25 bg-white dark:bg-neutral-950 px-6 py-5 transition-colors hover:border-[#1F4532]/40 dark:hover:border-[#52B788]"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                       aria-expanded={isOpen}
-                      className="group flex w-full items-center justify-between gap-6 text-left"
+                      className="group flex w-full cursor-pointer items-center justify-between gap-6 text-left"
                     >
-                      <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#1D2823] transition-colors group-hover:text-[#234C32] sm:text-[17px]">
+                      <span className="text-[16px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white transition-colors group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] sm:text-[17px]">
                         {faq.question}
                       </span>
 
@@ -422,8 +422,8 @@ export default function SupportPage() {
                         aria-hidden="true"
                         className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
                           isOpen
-                            ? "scale-105 border-[#234C32] bg-[#234C32] text-white shadow-xs"
-                            : "border-[#D5DDD1] bg-transparent text-[#3B5B3E] group-hover:border-[#234C32] group-hover:bg-[#F1F3EC]"
+                            ? "scale-105 border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
+                            : "border-[#D5DDD1] dark:border-white/30 bg-transparent text-[#1F4532] dark:text-[#52B788] group-hover:border-[#1F4532] dark:group-hover:border-[#52B788] group-hover:bg-[#F1F3EC] dark:group-hover:bg-white/10"
                         }`}
                       >
                         <svg
@@ -460,7 +460,7 @@ export default function SupportPage() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="max-w-[820px] pr-12 text-[14px] leading-[1.65] text-[#5C6955]">
+                        <p className="max-w-[820px] pr-12 text-[14px] leading-[1.65] text-neutral-600 dark:text-white/90">
                           {faq.answer}
                         </p>
                       </div>
@@ -476,18 +476,18 @@ export default function SupportPage() {
       {/* Help With Your Vehicle Two-Tone Box */}
       <section className="w-full pt-6 pb-8">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid min-h-[520px] w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[#E2E8DF] lg:grid-cols-12">
-            {/* Left Soft Off-White Panel */}
-            <div className="flex flex-col justify-center bg-[#F6F8F4] p-10 sm:p-14 lg:col-span-5 lg:p-16">
-              <span className="mb-4 block text-[12px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
+          <div className="grid min-h-[520px] w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 lg:grid-cols-12">
+            {/* Left Panel */}
+            <div className="flex flex-col justify-center bg-[#F6F8F4] dark:bg-black p-10 sm:p-14 lg:col-span-5 lg:p-16">
+              <span className="mb-4 block text-[12px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
                 HELP WITH YOUR VEHICLE
               </span>
-              <h2 className="mb-5 text-[42px] font-medium leading-[1.08] tracking-[-0.03em] text-[#1D2823] sm:text-[50px]">
+              <h2 className="mb-5 text-[42px] font-medium leading-[1.08] tracking-[-0.03em] text-neutral-950 dark:text-white sm:text-[50px]">
                 Let&apos;s work out
                 <br />
                 your next step.
               </h2>
-              <p className="mb-8 max-w-[400px] text-[15.5px] leading-[1.65] text-[#5C6955]">
+              <p className="mb-8 max-w-[400px] text-[15.5px] leading-[1.65] text-neutral-600 dark:text-white">
                 Describe what you need help with. The right model details and a
                 clear description make it easier to understand your request.
               </p>
@@ -496,7 +496,7 @@ export default function SupportPage() {
                 <button
                   type="button"
                   onClick={scrollToSupportForm}
-                  className="mb-5 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#1F3B2B] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                  className="mb-5 inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#1F4532] dark:bg-[#52B788] px-7 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
                 >
                   <svg
                     className="h-4 w-4"
@@ -515,22 +515,22 @@ export default function SupportPage() {
                 </button>
               </div>
 
-              <p className="max-w-[360px] text-[12.5px] leading-[1.6] text-[#6E7B68]">
+              <p className="max-w-[360px] text-[12.5px] leading-[1.6] text-neutral-500 dark:text-white/80">
                 Fill out the form below and our support team will get back to
                 you.
               </p>
             </div>
 
-            {/* Right Sage-Tinted Checklist Panel */}
-            <div className="flex flex-col justify-center bg-[#E8EFE4] p-10 sm:p-14 lg:col-span-7 lg:p-16">
-              <h3 className="mb-8 text-[23px] font-semibold tracking-[-0.015em] text-[#1D2823] sm:text-[25px]">
+            {/* Right Checklist Panel */}
+            <div className="flex flex-col justify-center border-t border-[#E2E8DF] dark:border-t-2 lg:border-t-0 lg:border-l dark:border-white/25 bg-[#E8EFE4] dark:bg-neutral-950 p-10 sm:p-14 lg:col-span-7 lg:p-16">
+              <h3 className="mb-8 text-[23px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white sm:text-[25px]">
                 Useful details to have ready
               </h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-3.5">
                   <svg
-                    className="mt-1 h-4 w-4 shrink-0 text-[#3B5B3E]"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -543,10 +543,10 @@ export default function SupportPage() {
                     />
                   </svg>
                   <div>
-                    <h4 className="mb-1 text-[15.5px] font-semibold text-[#1D2823]">
+                    <h4 className="mb-1 text-[15.5px] font-semibold text-neutral-950 dark:text-white">
                       Your model and purchase details
                     </h4>
-                    <p className="text-[14px] leading-[1.62] text-[#5C6955]">
+                    <p className="text-[14px] leading-[1.62] text-neutral-600 dark:text-white/90">
                       Keep your invoice and warranty information handy when
                       speaking with support.
                     </p>
@@ -555,7 +555,7 @@ export default function SupportPage() {
 
                 <div className="flex items-start gap-3.5">
                   <svg
-                    className="mt-1 h-4 w-4 shrink-0 text-[#3B5B3E]"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -568,10 +568,10 @@ export default function SupportPage() {
                     />
                   </svg>
                   <div>
-                    <h4 className="mb-1 text-[15.5px] font-semibold text-[#1D2823]">
+                    <h4 className="mb-1 text-[15.5px] font-semibold text-neutral-950 dark:text-white">
                       What you&apos;re experiencing
                     </h4>
-                    <p className="text-[14px] leading-[1.62] text-[#5C6955]">
+                    <p className="text-[14px] leading-[1.62] text-neutral-600 dark:text-white/90">
                       Explain when it happens and any message displayed on the
                       vehicle.
                     </p>
@@ -580,7 +580,7 @@ export default function SupportPage() {
 
                 <div className="flex items-start gap-3.5">
                   <svg
-                    className="mt-1 h-4 w-4 shrink-0 text-[#3B5B3E]"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -593,10 +593,10 @@ export default function SupportPage() {
                     />
                   </svg>
                   <div>
-                    <h4 className="mb-1 text-[15.5px] font-semibold text-[#1D2823]">
+                    <h4 className="mb-1 text-[15.5px] font-semibold text-neutral-950 dark:text-white">
                       Your location
                     </h4>
-                    <p className="text-[14px] leading-[1.62] text-[#5C6955]">
+                    <p className="text-[14px] leading-[1.62] text-neutral-600 dark:text-white/90">
                       Share your city and PIN code so the team can advise on the
                       appropriate service option.
                     </p>
@@ -607,10 +607,10 @@ export default function SupportPage() {
               <div className="mt-9">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#224130] transition hover:underline"
+                  className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:underline"
                 >
                   <svg
-                    className="h-4 w-4 text-[#3B5B3E]"
+                    className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"

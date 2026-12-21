@@ -5,8 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Phone, Search, ChevronRight, X } from 'lucide-react';
-import type { VehicleCardItem } from '@/app/vehicles/VehiclesClient';
+import type { VehicleCardItem } from '@/app/vehicles/page.tsx';
 import TestRideModal from '@/components/test-ride/TestRideModal';
+import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { Button } from './ui/button';
 import {
   Sheet,
@@ -168,8 +169,8 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
         </div>
       </div>
 
-      {/* 2. MAIN WHITE NAVBAR */}
-      <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+      {/* 2. MAIN NAVBAR */}
+      <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:border-neutral-800 dark:bg-neutral-950 transition-colors">
         <nav className="relative flex h-16 w-full items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
           {/* LEFT: Ozotec EV Brand Logo */}
           <Link
@@ -183,12 +184,12 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               width={140}
               height={36}
               priority
-              className="h-8 w-auto object-contain sm:h-9"
+              className="h-8 w-auto object-contain sm:h-9 dark:brightness-0 dark:invert"
             />
           </Link>
 
-          {/* RIGHT: Desktop Links + Search + CTA + Sheet Trigger */}
-          <div className="flex min-w-0 items-center gap-2 sm:gap-4 lg:gap-5 xl:gap-7 text-sm font-medium text-neutral-700">
+          {/* RIGHT: Desktop Links + Search + Theme Toggle + CTA + Sheet Trigger */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4 lg:gap-5 xl:gap-7 text-sm font-medium text-neutral-700 dark:text-neutral-300">
             {/* Hover Zone 1: Vehicles Trigger */}
             <div
               onMouseEnter={openMegaMenu}
@@ -200,13 +201,13 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                 onClick={closeMegaMenuImmediately}
                 className={`group relative inline-flex h-20 shrink-0 items-center whitespace-nowrap transition-colors ${
                   vehiclesOpen || isActive('/vehicles')
-                    ? 'font-semibold text-[#1F4532]'
-                    : 'hover:text-neutral-950'
+                    ? 'font-semibold text-[#1F4532] dark:text-emerald-400'
+                    : 'hover:text-neutral-950 dark:hover:text-white'
                 }`}
               >
                 <span>Vehicles</span>
                 <span
-                  className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] transition-transform duration-200 ${
+                  className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] dark:bg-emerald-400 transition-transform duration-200 ${
                     isActive('/vehicles')
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100'
@@ -225,13 +226,13 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                   onMouseEnter={closeMegaMenuImmediately}
                   className={`group relative hidden h-20 shrink-0 items-center whitespace-nowrap transition-colors lg:inline-flex ${
                     active
-                      ? 'font-semibold text-[#1F4532]'
-                      : 'hover:text-neutral-950'
+                      ? 'font-semibold text-[#1F4532] dark:text-emerald-400'
+                      : 'hover:text-neutral-950 dark:hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] transition-transform duration-200 ${
+                    className={`absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-[#1F4532] dark:bg-emerald-400 transition-transform duration-200 ${
                       active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -247,6 +248,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                   variant="ghost"
                   size="icon"
                   aria-label="Search"
+                  className="text-neutral-700 hover:text-neutral-950 dark:text-white dark:hover:text-white dark:hover:bg-white/10"
                   onMouseEnter={closeMegaMenuImmediately}
                   onClick={() => {
                     closeMegaMenuImmediately();
@@ -258,7 +260,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               ) : (
                 <form
                   onSubmit={handleSearchSubmit}
-                  className="fixed left-4 right-4 top-[calc(36px+12px)] z-50 flex h-10 items-center rounded-full border border-neutral-300 bg-white px-3.5 shadow-lg focus-within:border-[#1F4532] sm:static sm:left-auto sm:right-auto sm:top-auto sm:w-56 sm:rounded-none sm:bg-neutral-50 sm:shadow-none sm:focus-within:bg-white lg:w-52 xl:w-64 transition-colors"
+                  className="fixed left-4 right-4 top-[calc(36px+12px)] z-50 flex h-10 items-center rounded-full border border-neutral-300 bg-white px-3.5 shadow-lg focus-within:border-[#1F4532] dark:border-neutral-700 dark:bg-neutral-900 dark:focus-within:border-emerald-400 sm:static sm:left-auto sm:right-auto sm:top-auto sm:w-56 sm:rounded-none sm:bg-neutral-50 sm:shadow-none sm:focus-within:bg-white dark:sm:bg-neutral-900 dark:sm:focus-within:bg-neutral-950 lg:w-52 xl:w-64 transition-colors"
                 >
                   <Search className="mr-2 h-4 w-4 shrink-0 text-neutral-400" />
                   <input
@@ -267,7 +269,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search models, pricing..."
-                    className="w-full min-w-0 bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none sm:text-xs"
+                    className="text-neutral-700 hover:text-neutral-950 dark:text-white dark:hover:text-white dark:hover:bg-white/10"
                   />
                   <button
                     type="button"
@@ -276,7 +278,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                       setSearchOpen(false);
                       setSearchQuery('');
                     }}
-                    className="ml-1 shrink-0 text-neutral-400 hover:text-neutral-700"
+                    className="ml-1 shrink-0 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -285,12 +287,12 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
 
               {/* Live Search Results Popover */}
               {searchOpen && (
-                <div className="fixed left-4 right-4 top-[calc(36px+56px)] z-50 border border-neutral-200 bg-white py-2 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80">
+                <div className="fixed left-4 right-4 top-[calc(36px+56px)] z-50 border border-neutral-200 bg-white py-2 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80">
                   <p className="px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                     {searchQuery.trim() ? 'Matching Results' : 'Quick Links'}
                   </p>
                   {filteredResults.length > 0 ? (
-                    <ul className="max-h-72 overflow-y-auto divide-y divide-neutral-100">
+                    <ul className="max-h-72 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800">
                       {filteredResults.map((item) => (
                         <li key={item.href}>
                           <Link
@@ -299,9 +301,9 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                               setSearchOpen(false);
                               setSearchQuery('');
                             }}
-                            className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs transition-colors hover:bg-neutral-100"
+                            className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
                           >
-                            <span className="truncate font-medium text-neutral-900">
+                            <span className="truncate font-medium text-neutral-900 dark:text-neutral-100">
                               {item.title}
                             </span>
                             <span className="shrink-0 text-[10px] uppercase tracking-wider text-neutral-400">
@@ -312,12 +314,17 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                       ))}
                     </ul>
                   ) : (
-                    <p className="px-3.5 py-4 text-xs text-neutral-500">
+                    <p className="px-3.5 py-4 text-xs text-neutral-500 dark:text-neutral-400">
                       No matches for &ldquo;{searchQuery}&rdquo;
                     </p>
                   )}
                 </div>
               )}
+            </div>
+
+            {/* Device-Aware Light / Dark Mode Toggle */}
+            <div className="shrink-0">
+              <ThemeToggle />
             </div>
 
             {/* Primary CTA Button (Opens Test Ride Popup) */}
@@ -351,15 +358,18 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                 <Menu className="h-6 w-6 stroke-[2]" />
               </SheetTrigger>
 
-              <SheetContent side="right" className="flex flex-col justify-between p-0 w-[min(100vw,360px)]">
+              <SheetContent
+                side="right"
+                className="flex flex-col justify-between p-0 w-[min(100vw,360px)] bg-white dark:bg-neutral-950"
+              >
                 <div className="overflow-y-auto">
-                  <SheetHeader className="flex h-16 items-start justify-center border-b border-neutral-200 px-6 sm:h-20">
-                    <SheetTitle className="text-xs font-bold uppercase tracking-widest text-neutral-500">
+                  <SheetHeader className="flex h-16 items-start justify-center border-b border-neutral-200 dark:border-neutral-800 px-6 sm:h-20">
+                    <SheetTitle className="text-xs font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                       Menu
                     </SheetTitle>
                   </SheetHeader>
 
-                  <nav className="divide-y divide-neutral-100 px-6 py-4 text-base font-medium text-neutral-900">
+                  <nav className="divide-y divide-neutral-100 dark:divide-neutral-800 px-6 py-4 text-base font-medium text-neutral-900 dark:text-neutral-100">
                     {[
                       { label: 'Vehicles', href: '/vehicles' },
                       { label: 'Pricing', href: '/pricing' },
@@ -380,8 +390,8 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                               href={item.href}
                               className={`flex items-center justify-between py-3.5 transition-colors ${
                                 active
-                                  ? 'border-l-2 border-[#1F4532] pl-3 font-semibold text-[#1F4532]'
-                                  : 'hover:text-[#1F4532]'
+                                  ? 'border-l-2 border-[#1F4532] pl-3 font-semibold text-[#1F4532] dark:border-emerald-400 dark:text-emerald-400'
+                                  : 'hover:text-[#1F4532] dark:hover:text-emerald-400'
                               }`}
                             />
                           }
@@ -393,22 +403,32 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                     })}
                   </nav>
 
-                  <div className="space-y-3 px-6 pb-6 pt-2 text-sm text-neutral-600">
+                  <div className="space-y-3 px-6 pb-6 pt-2 text-sm text-neutral-600 dark:text-neutral-400">
                     <SheetClose
                       nativeButton={false}
-                      render={<Link href="/findozo" className="block hover:text-[#1F4532]" />}
+                      render={
+                        <Link
+                          href="/findozo"
+                          className="block hover:text-[#1F4532] dark:hover:text-emerald-400"
+                        />
+                      }
                     >
                       Find Ozotec
                     </SheetClose>
                     <SheetClose
                       nativeButton={false}
-                      render={<Link href="/partner" className="block hover:text-[#1F4532]" />}
+                      render={
+                        <Link
+                          href="/partner"
+                          className="block hover:text-[#1F4532] dark:hover:text-emerald-400"
+                        />
+                      }
                     >
                       For business
                     </SheetClose>
                     <a
                       href="tel:+919943755556"
-                      className="flex items-center gap-2 pt-1 font-medium text-[#1F4532]"
+                      className="flex items-center gap-2 pt-1 font-medium text-[#1F4532] dark:text-emerald-400"
                     >
                       <Phone className="h-4 w-4 shrink-0" />
                       <span>+91 99437 55556</span>
@@ -416,7 +436,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
                   </div>
                 </div>
 
-                <div className="border-t border-neutral-200 bg-neutral-50 p-6">
+                <div className="border-t border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-900">
                   <SheetClose
                     render={
                       <button
@@ -445,7 +465,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0'
           }`}
         >
-          <div className="overflow-hidden border-b border-neutral-200 bg-white shadow-lg">
+          <div className="overflow-hidden border-b border-neutral-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-950">
             <Modelmenu vehicles={vehicles} onClose={closeMegaMenuImmediately} />
           </div>
         </div>

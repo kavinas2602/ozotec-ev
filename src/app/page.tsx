@@ -465,23 +465,16 @@ export default function HomePage() {
     return (
       <article
         key={vehicle.id}
-        className="group min-w-0 shrink-0 w-[80vw] max-w-[300px] snap-start md:w-auto md:max-w-none rounded-[22px] border border-[#E4EAE1] bg-white overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-md"
+        className="group min-w-0 shrink-0 w-[80vw] max-w-[300px] snap-start md:w-auto md:max-w-none rounded-[22px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-md"
       >
         {/* Full upper section image stage */}
-        <div className="relative h-52 sm:h-60 md:h-64 w-full bg-[#F3F5F1] overflow-hidden">
-          {/* Replace the div below with your actual image:
-              <img
-                src={`/images/vehicles/${vehicle.slug}.png`}
-                alt={vehicle.name}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-          */}
-          <div className="w-full h-full border-b border-dashed border-[#1F4532]/25 bg-[#F3F5F1] flex flex-col items-center justify-center text-center px-4 transition-transform duration-300 group-hover:scale-[1.03]">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F4532]/75">
+        <div className="relative h-52 sm:h-60 md:h-64 w-full bg-[#F3F5F1] dark:bg-neutral-950 overflow-hidden">
+          <div className="w-full h-full border-b border-[#1F4532]/25 dark:border-b-2 dark:border-[#52B788]/50 bg-[#F3F5F1] dark:bg-neutral-950 flex flex-col items-center justify-center text-center px-4 transition-transform duration-300 group-hover:scale-[1.03]">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#52B788]">
               {vehicle.name} Image
             </span>
             {currentSwatch && (
-              <span className="mt-1 text-[11px] text-neutral-500">
+              <span className="mt-1 text-[11px] text-neutral-500 dark:text-white">
                 {currentSwatch.name}
               </span>
             )}
@@ -491,7 +484,7 @@ export default function HomePage() {
         {/* Card body */}
         <div className="p-4 sm:p-5 flex-1 flex flex-col">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-lg sm:text-xl font-medium tracking-tight text-neutral-950 truncate">
+            <h3 className="text-lg sm:text-xl font-medium tracking-tight text-neutral-950 dark:text-white truncate">
               {vehicle.name}
             </h3>
 
@@ -512,13 +505,13 @@ export default function HomePage() {
                     title={swatch.name}
                     className={`w-4.5 h-4.5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                       isSwatchActive
-                        ? 'ring-1 ring-neutral-400 ring-offset-1'
+                        ? 'ring-1 ring-neutral-400 dark:ring-white ring-offset-1 dark:ring-offset-black'
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
                     <span
                       style={{ backgroundColor: swatch.hex }}
-                      className="w-3.5 h-3.5 rounded-full border border-black/15"
+                      className="w-3.5 h-3.5 rounded-full border border-black/15 dark:border-white/30"
                     />
                   </button>
                 );
@@ -526,36 +519,36 @@ export default function HomePage() {
             </div>
           </div>
 
-          <p className="mt-1 text-xs sm:text-[13px] text-neutral-500">
+          <p className="mt-1 text-xs sm:text-[13px] text-neutral-500 dark:text-white">
             {vehicle.tagline}
           </p>
 
           <div className="mt-3.5 mb-4 grid grid-cols-2 gap-3">
             <div>
-              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500">
-                <Zap className="w-3 h-3 text-neutral-400 shrink-0" />
+              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500 dark:text-white">
+                <Zap className="w-3 h-3 text-neutral-500 dark:text-white shrink-0" />
                 <span>IDC range*</span>
               </p>
-              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950">
+              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white">
                 {vehicle.idcRange}
               </p>
             </div>
 
             <div>
-              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500">
-                <Gauge className="w-3 h-3 text-neutral-400 shrink-0" />
+              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500 dark:text-white">
+                <Gauge className="w-3 h-3 text-neutral-500 dark:text-white shrink-0" />
                 <span>Top speed*</span>
               </p>
-              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950">
+              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white">
                 {vehicle.topSpeed}
               </p>
             </div>
           </div>
 
-          <div className="mt-auto pt-3.5 border-t border-[#E4EAE1]">
+          <div className="mt-auto pt-3.5 border-t border-[#E4EAE1] dark:border-white/25">
             <Link
               href={`/pricing?model=${vehicle.slug}`}
-              className="inline-block text-xs font-medium text-neutral-700 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
+              className="inline-block text-xs font-medium text-neutral-700 dark:text-white underline underline-offset-4 decoration-neutral-400 dark:decoration-white/60 hover:text-[#52B788] dark:hover:text-[#52B788] hover:decoration-[#52B788] dark:hover:decoration-[#52B788] transition-colors"
             >
               View pricing &amp; configurations
             </Link>
@@ -569,12 +562,12 @@ export default function HomePage() {
                 Explore {vehicle.name}
               </Button>
 
-              <label className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-neutral-950 cursor-pointer select-none shrink-0">
+              <label className="inline-flex items-center gap-1.5 text-xs text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788] cursor-pointer select-none shrink-0">
                 <input
                   type="checkbox"
                   checked={isCompared}
                   onChange={() => toggleCompare(vehicle.slug)}
-                  className="w-3.5 h-3.5 rounded border-neutral-300 accent-[#1F4532] cursor-pointer"
+                  className="w-3.5 h-3.5 rounded border-neutral-300 dark:border-white/40 accent-[#1F4532] cursor-pointer"
                 />
                 <span>Compare</span>
               </label>
@@ -586,14 +579,14 @@ export default function HomePage() {
   };
 
   return (
-    <div className="w-full bg-white text-neutral-950 overflow-x-clip">
+    <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-white overflow-x-clip transition-colors duration-200">
       {/* =====================================================================
           SECTION 1: HERO STAGE
          ===================================================================== */}
       <section className="relative w-full">
         <div className="w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-12 sm:pb-20">
           <div className="relative z-30 flex items-end justify-between gap-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-tight text-neutral-950 leading-[1.06]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.06]">
               <span className="inline-flex items-center gap-3 sm:gap-4">
                 <SplitText
                   text="Your everyday"
@@ -609,7 +602,7 @@ export default function HomePage() {
                 <span className="hidden sm:inline-flex items-center gap-1.5 align-middle">
                   <span
                     aria-hidden="true"
-                    className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#DCE6D8] inline-flex items-center justify-center text-[#1F4532]"
+                    className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#DCE6D8] dark:bg-[#192A21] inline-flex items-center justify-center text-[#52B788]"
                   >
                     <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
                   </span>
@@ -639,10 +632,10 @@ export default function HomePage() {
 
           {/* MOBILE VIEW (< lg) */}
           <div className="lg:hidden mt-6">
-            <div className="bg-[#ECF1EA] rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center">
+            <div className="bg-[#DCE9D8] dark:bg-[#131D18] dark:border dark:border-white/10 rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center">
               <div
                 key={`mob-${active.id}`}
-                className={`w-full max-w-sm h-72 sm:h-80 rounded-2xl border-2 border-dashed border-[#1F4532]/30 bg-white/55 transition-[transform,opacity] duration-700 ease-out ${
+                className={`w-full max-w-sm h-72 sm:h-80 rounded-2xl border-2 border-dashed border-[#1F4532]/30 dark:border-[#52B788]/35 bg-white/55 dark:bg-white/5 transition-[transform,opacity] duration-700 ease-out ${
                   visible
                     ? 'opacity-100 translate-y-0 scale-100'
                     : 'opacity-0 translate-y-4 scale-95'
@@ -661,7 +654,7 @@ export default function HomePage() {
                   variant="secondary"
                   type="button"
                   onClick={() => setTestRideOpen(true)}
-                  className="w-full h-11 justify-center bg-white/80 cursor-pointer"
+                  className="w-full h-11 justify-center bg-white/80 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 cursor-pointer"
                 >
                   Book Test Ride
                 </Button>
@@ -680,13 +673,13 @@ export default function HomePage() {
                           : 'opacity-0 translate-y-2 pointer-events-none select-none'
                       }`}
                     >
-                      <h2 className="text-2xl font-medium text-neutral-950">
+                      <h2 className="text-2xl font-medium text-neutral-950 dark:text-white">
                         {model.name}
                       </h2>
-                      <p className="text-xs font-medium text-[#1F4532]/80 mt-0.5">
+                      <p className="text-xs font-medium text-[#52B788] mt-0.5">
                         {model.subtitle}
                       </p>
-                      <p className="mt-2.5 text-sm text-neutral-700 leading-relaxed">
+                      <p className="mt-2.5 text-sm text-neutral-700 dark:text-white leading-relaxed">
                         {model.description}
                       </p>
                     </div>
@@ -704,7 +697,7 @@ export default function HomePage() {
                   className={`px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     idx === activeIndex
                       ? 'bg-[#1F4532] text-white'
-                      : 'bg-[#EEF3EC] text-neutral-700 hover:bg-[#DCE6D8]'
+                      : 'bg-[#E5EFE2] text-neutral-700 hover:bg-[#D5E6D0] dark:bg-[#131D18] dark:text-white dark:hover:bg-[#1D2D25]'
                   }`}
                 >
                   {model.name}
@@ -714,17 +707,17 @@ export default function HomePage() {
           </div>
 
           {/* DESKTOP VIEW (lg+) */}
-          <div className="hidden lg:block relative mt-14">
-            <div className="relative w-full min-h-[640px] xl:min-h-[680px] bg-[#ECF1EA] rounded-[36px] rounded-tr-none">
+          <div className="hidden lg:block relative mt-14 [--stage-bg:#DCE9D8] dark:[--stage-bg:#131D18] [--cutout-bg:#ffffff] dark:[--cutout-bg:#0a0a0a]">
+            <div className="relative w-full min-h-[640px] xl:min-h-[680px] bg-[var(--stage-bg)] rounded-[36px] rounded-tr-none">
               <div
                 aria-hidden="true"
-                className="absolute -top-12 right-0 w-72 xl:w-80 h-12 bg-[#ECF1EA] rounded-tl-[32px] rounded-tr-[36px]"
+                className="absolute -top-12 right-0 w-72 xl:w-80 h-12 bg-[var(--stage-bg)] rounded-tl-[32px] rounded-tr-[36px]"
               />
               <span
                 aria-hidden="true"
                 style={{
                   background:
-                    'radial-gradient(circle 32px at 0 0, transparent 31.5px, #ECF1EA 32px)',
+                    'radial-gradient(circle 32px at 0 0, transparent 31.5px, var(--stage-bg) 32px)',
                 }}
                 className="pointer-events-none absolute -top-8 right-72 xl:right-80 w-8 h-8"
               />
@@ -743,13 +736,13 @@ export default function HomePage() {
                   variant="secondary"
                   type="button"
                   onClick={() => setTestRideOpen(true)}
-                  className="w-full h-11 justify-center bg-white/90 hover:bg-[#1F4532] cursor-pointer"
+                  className="w-full h-11 justify-center bg-white/90 hover:bg-[#1F4532] hover:text-white dark:bg-neutral-900 dark:text-white dark:hover:bg-[#1F4532] dark:hover:text-white cursor-pointer"
                 >
                   Book Test Ride
                 </Button>
               </div>
 
-              <div className="absolute bottom-0 left-0 z-30 w-[330px] xl:w-[365px] h-[240px] xl:h-[260px] bg-white rounded-tr-[36px] pt-8 pr-8 flex flex-col justify-start">
+              <div className="absolute bottom-0 left-0 z-30 w-[330px] xl:w-[365px] h-[240px] xl:h-[260px] bg-[var(--cutout-bg)] rounded-tr-[36px] pt-8 pr-8 flex flex-col justify-start">
                 <div className="grid grid-cols-1">
                   {MODELS.map((model, idx) => {
                     const isCurrent = idx === activeIndex;
@@ -768,16 +761,16 @@ export default function HomePage() {
                               : 'opacity-0 -translate-y-2'
                           }`}
                         >
-                          <h2 className="text-3xl font-medium tracking-tight text-neutral-950">
+                          <h2 className="text-3xl font-medium tracking-tight text-neutral-950 dark:text-white">
                             {model.name}
                           </h2>
-                          <p className="text-xs font-medium text-neutral-400 mt-1">
+                          <p className="text-xs font-medium text-neutral-500 dark:text-white mt-1">
                             {model.subtitle}
                           </p>
                         </div>
 
                         <p
-                          className={`mt-4 text-sm text-neutral-600 leading-relaxed transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`mt-4 text-sm text-neutral-600 dark:text-white leading-relaxed transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isCurrent
                               ? 'opacity-100 translate-y-0 delay-150'
                               : 'opacity-0 translate-y-2'
@@ -795,7 +788,7 @@ export default function HomePage() {
                 aria-hidden="true"
                 style={{
                   background:
-                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, #ffffff 36px)',
+                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, var(--cutout-bg) 36px)',
                 }}
                 className="pointer-events-none absolute left-0 bottom-[240px] xl:bottom-[260px] z-30 w-9 h-9"
               />
@@ -803,15 +796,15 @@ export default function HomePage() {
                 aria-hidden="true"
                 style={{
                   background:
-                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, #ffffff 36px)',
+                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, var(--cutout-bg) 36px)',
                 }}
                 className="pointer-events-none absolute bottom-0 left-[330px] xl:left-[365px] z-30 w-9 h-9"
               />
 
               <div className="absolute bottom-8 right-8 z-30 w-[240px]">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-mono tracking-[0.18em] text-[#1F4532]/70">
-                    <strong className="text-neutral-950 font-semibold">
+                  <span className="text-[11px] font-mono tracking-[0.18em] text-[#52B788]">
+                    <strong className="text-neutral-950 dark:text-white font-semibold">
                       0{activeIndex + 1}
                     </strong>{' '}
                     / 0{total}
@@ -822,7 +815,7 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setActiveIndex(prevIndex)}
                       aria-label={`Previous: ${MODELS[prevIndex].name}`}
-                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] dark:border-white/20 dark:bg-neutral-900/80 dark:text-[#52B788] dark:hover:bg-[#1F4532] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronUp className="w-4 h-4 -rotate-90" />
                     </button>
@@ -830,28 +823,28 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setActiveIndex(nextIndex)}
                       aria-label={`Next: ${MODELS[nextIndex].name}`}
-                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] dark:border-white/20 dark:bg-neutral-900/80 dark:text-[#52B788] dark:hover:bg-[#1F4532] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronDown className="w-4 h-4 -rotate-90" />
                     </button>
                   </div>
                 </div>
 
-                <div className="w-full h-[2px] rounded-full bg-[#1F4532]/15 overflow-hidden">
+                <div className="w-full h-[2px] rounded-full bg-[#1F4532]/15 dark:bg-white/20 overflow-hidden">
                   <span
                     key={`bar-${active.id}`}
-                    className={`block h-full w-full bg-[#1F4532] origin-left transition-transform duration-[6000ms] ease-linear ${
+                    className={`block h-full w-full bg-[#1F4532] dark:bg-[#52B788] origin-left transition-transform duration-[6000ms] ease-linear ${
                       visible ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between text-[11px] text-neutral-500">
+                <div className="mt-2.5 flex items-center justify-between text-[11px] text-neutral-500 dark:text-white">
                   <span>Next up</span>
                   <button
                     type="button"
                     onClick={() => setActiveIndex(nextIndex)}
-                    className="font-medium text-neutral-900 hover:text-[#1F4532] transition-colors cursor-pointer"
+                    className="font-medium text-neutral-900 dark:text-white hover:text-[#52B788] dark:hover:text-[#52B788] transition-colors cursor-pointer"
                   >
                     {MODELS[nextIndex].name} →
                   </button>
@@ -861,13 +854,13 @@ export default function HomePage() {
 
             <div
               key={`png-${active.id}`}
-              className={`absolute left-[365px] xl:left-[400px] right-[275px] xl:right-[285px] -top-28 bottom-8 z-20 pointer-events-none flex items-center justify-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`absolute left-[365px] xl:left-[400px] right-[275px] xl:right-[285px] -top-14 bottom-8 z-20 pointer-events-none flex items-center justify-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 visible
                   ? 'opacity-100 translate-y-0 scale-100'
                   : 'opacity-0 translate-y-8 scale-95'
               }`}
             >
-              <div className="w-full h-full rounded-3xl border-2 border-dashed border-[#1F4532]/30 bg-white/55" />
+              <div className="w-full h-full rounded-3xl border-2 border-dashed border-[#1F4532]/30 dark:border-[#52B788]/35 bg-white/55 dark:bg-white/5" />
             </div>
           </div>
         </div>
@@ -880,7 +873,7 @@ export default function HomePage() {
         <div className="w-full max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
                 Meet your everyday companion
               </p>
               <SplitText
@@ -892,14 +885,14 @@ export default function HomePage() {
                 duration={0.75}
                 rootMargin="0px"
                 textAlign="left"
-                className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.08]"
+                className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
               />
             </div>
 
             <div
               role="tablist"
               aria-label="Filter vehicles by category"
-              className="shrink-0 self-start md:self-auto inline-flex items-center gap-1 rounded-full bg-[#F4F6F2] border border-[#E3E9E0] p-1"
+              className="shrink-0 self-start md:self-auto inline-flex items-center gap-1 rounded-full bg-[#F4F6F2] dark:bg-[#131D18] border border-[#E3E9E0] dark:border-white/20 p-1"
             >
               {(
                 [
@@ -919,7 +912,7 @@ export default function HomePage() {
                     className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[#1F4532] text-white shadow-xs'
-                        : 'text-neutral-600 hover:text-neutral-950'
+                        : 'text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788]'
                     }`}
                   >
                     {tab.label}
@@ -929,12 +922,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Mobile (< md): Staggered pop-up animations + clean snap padding */}
+          {/* Mobile (< md) */}
           <div className="mt-7 space-y-8 md:hidden">
             {selectedCategory === 'all' ? (
               <>
                 <div className="space-y-3">
-                  <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                  <h3 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
                     Scooters
                   </h3>
                   <AnimatedContent
@@ -953,7 +946,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-base font-semibold tracking-tight text-neutral-950">
+                  <h3 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
                     Utilities
                   </h3>
                   <AnimatedContent
@@ -989,7 +982,7 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Desktop (md+): Staggered pop-up reveal on cards */}
+          {/* Desktop (md+) */}
           <AnimatedContent
             distance={28}
             scale={0.96}
@@ -1005,7 +998,7 @@ export default function HomePage() {
           </AnimatedContent>
 
           <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <p className="text-neutral-500">
+            <p className="text-neutral-500 dark:text-white">
               *Brochure figures. Specifications depend on the battery and variant.
               Actual range varies.
             </p>
@@ -1014,7 +1007,7 @@ export default function HomePage() {
               {compareList.length >= 2 && (
                 <Link
                   href={`/compare?models=${compareList.join(',')}`}
-                  className="font-semibold text-[#1F4532] underline underline-offset-4"
+                  className="font-semibold text-[#52B788] underline underline-offset-4"
                 >
                   Compare selected ({compareList.length})
                 </Link>
@@ -1022,7 +1015,7 @@ export default function HomePage() {
 
               <Link
                 href="/vehicles"
-                className="font-medium text-neutral-950 underline underline-offset-4 decoration-neutral-400 hover:text-[#1F4532] hover:decoration-[#1F4532] transition-colors"
+                className="font-medium text-neutral-950 dark:text-white underline underline-offset-4 decoration-neutral-400 dark:decoration-white/60 hover:text-[#52B788] dark:hover:text-[#52B788] hover:decoration-[#52B788] dark:hover:decoration-[#52B788] transition-colors"
               >
                 View all 5 vehicles
               </Link>
@@ -1037,7 +1030,7 @@ export default function HomePage() {
       <section
         ref={storySectionRef}
         aria-labelledby="electric-story-heading"
-        className="w-full bg-[#0D1310] text-white relative"
+        className="w-full bg-[#0D1310] text-white relative dark:border-y dark:border-white/10"
       >
         <div
           aria-hidden="true"
@@ -1055,14 +1048,14 @@ export default function HomePage() {
 
         {/* MOBILE / TABLET (< lg) */}
         <div className="lg:hidden relative z-10 px-4 sm:px-6 py-16">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#6E947D]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
             Everyday is full of possibility
           </p>
           <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-tight text-white leading-[1.08]">
             Less fuel.
             <span className="block">More life.</span>
           </h2>
-          <p className="mt-4 text-sm text-[#9FAEA5] leading-relaxed max-w-md">
+          <p className="mt-4 text-sm text-white leading-relaxed max-w-md">
             There&apos;s more to switching electric than a different way to
             ride. It&apos;s a little more room for what matters.
           </p>
@@ -1108,14 +1101,14 @@ export default function HomePage() {
                       {pillar.titleAccent}
                     </span>
                   </h3>
-                  <p className="mt-2.5 text-sm text-[#9FAEA5] leading-relaxed">
+                  <p className="mt-2.5 text-sm text-white leading-relaxed">
                     {pillar.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {pillar.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full bg-[#0D1310] border border-[#24362C] text-[10px] font-mono tracking-wider text-[#8DA094]"
+                        className="px-3 py-1 rounded-full bg-[#0D1310] border border-[#24362C] text-[10px] font-mono tracking-wider text-white"
                       >
                         {tag}
                       </span>
@@ -1127,7 +1120,7 @@ export default function HomePage() {
           </AnimatedContent>
         </div>
 
-        {/* DESKTOP (lg+): ~1 mouse scroll per step (~320px across 3 pillars) */}
+        {/* DESKTOP (lg+) */}
         <div
           ref={storyContainerRef}
           className="hidden lg:block relative lg:h-[calc(100vh+1800px)] w-full"
@@ -1181,8 +1174,8 @@ export default function HomePage() {
                               isCurrent
                                 ? 'font-semibold text-[#52B788]'
                                 : isPassed
-                                  ? 'text-[#8DA094]'
-                                  : 'text-[#5C6E63] group-hover:text-white'
+                                  ? 'text-white'
+                                  : 'text-white/70 group-hover:text-white'
                             }`}
                           >
                             {pillar.number}
@@ -1208,7 +1201,7 @@ export default function HomePage() {
 
               {/* Left Pinned Copy */}
               <div className="col-span-5 pr-8 border-r border-[#1F2E26]">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#6E947D]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
                   Everyday is full of possibility
                 </p>
                 <div id="electric-story-heading">
@@ -1224,7 +1217,7 @@ export default function HomePage() {
                     className="mt-3 text-4xl xl:text-5xl font-medium tracking-tight text-white leading-[1.08]"
                   />
                 </div>
-                <p className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-sm">
+                <p className="mt-5 text-[15px] text-white leading-relaxed max-w-sm">
                   There&apos;s more to switching electric than a different way
                   to ride. It&apos;s a little more room for what matters.
                 </p>
@@ -1268,7 +1261,7 @@ export default function HomePage() {
                         <span className="text-6xl font-light tracking-tight text-white leading-none">
                           {pillar.number}
                         </span>
-                        <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#6E947D]">
+                        <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#52B788]">
                           / 03 • {pillar.eyebrow}
                         </span>
                         <span className="ml-auto w-11 h-11 rounded-2xl bg-[#141F19] border border-[#24362C] text-[#52B788] inline-flex items-center justify-center">
@@ -1288,7 +1281,7 @@ export default function HomePage() {
 
                       <p
                         data-pillar-item
-                        className="mt-5 text-[15px] text-[#9FAEA5] leading-relaxed max-w-lg"
+                        className="mt-5 text-[15px] text-white leading-relaxed max-w-lg"
                       >
                         {pillar.description}
                       </p>
@@ -1300,7 +1293,7 @@ export default function HomePage() {
                         {pillar.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-3.5 py-1.5 rounded-full bg-[#131C17] border border-[#24362C] text-[10px] font-mono uppercase tracking-[0.1em] text-[#8DA094]"
+                            className="px-3.5 py-1.5 rounded-full bg-[#131C17] border border-[#24362C] text-[10px] font-mono uppercase tracking-[0.1em] text-white"
                           >
                             {tag}
                           </span>
@@ -1341,7 +1334,7 @@ export default function HomePage() {
                       className={`mt-2.5 text-[11px] font-mono tracking-[0.12em] uppercase transition-colors duration-300 ${
                         isCurrent
                           ? 'font-semibold text-white'
-                          : 'text-[#5C6E63] group-hover:text-[#9FAEA5]'
+                          : 'text-white/70 group-hover:text-white'
                       }`}
                     >
                       {pillar.number} {pillar.shortLabel}
@@ -1355,15 +1348,15 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 4: SMALL SWITCHES. REAL POSSIBILITIES. (Aligned + Site Theme)
+          SECTION 4: SMALL SWITCHES. REAL POSSIBILITIES.
          ===================================================================== */}
       <section
         aria-labelledby="savings-calculator-heading"
-        className="w-full bg-white pt-16 sm:pt-24 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
+        className="w-full bg-white dark:bg-neutral-950 pt-16 sm:pt-24 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
       >
         <div className="w-full max-w-[1440px] mx-auto">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
               Good for your everyday budget
             </p>
             <div id="savings-calculator-heading">
@@ -1376,10 +1369,10 @@ export default function HomePage() {
                 duration={0.75}
                 rootMargin="0px"
                 textAlign="left"
-                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 leading-[1.08]"
+                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
               />
             </div>
-            <p className="mt-2.5 text-sm sm:text-[15px] text-neutral-600">
+            <p className="mt-2.5 text-sm sm:text-[15px] text-neutral-600 dark:text-white">
               Your commute has a cost. See how the energy numbers compare.
             </p>
           </div>
@@ -1393,18 +1386,18 @@ export default function HomePage() {
             threshold={0.12}
             trigger="scroll"
             once={true}
-            className="mt-7 sm:mt-8 w-full rounded-[22px] border border-[#E2E8DF] overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm"
+            className="mt-7 sm:mt-8 w-full rounded-[22px] border border-[#E2E8DF] dark:border-white/20 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm"
           >
-            {/* LEFT PANEL (Soft Sage) */}
-            <div className="lg:col-span-6 bg-[#F6F8F5] p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
+            {/* LEFT PANEL (Soft Sage in Light, Forest Charcoal in Dark) */}
+            <div className="lg:col-span-6 bg-[#F6F8F5] dark:bg-[#131C17] p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#1F4532]/80">
+                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
                   Make the switch
                 </p>
-                <h3 className="mt-1.5 text-xl sm:text-2xl font-medium tracking-tight text-neutral-950">
+                <h3 className="mt-1.5 text-xl sm:text-2xl font-medium tracking-tight text-neutral-950 dark:text-white">
                   Your commute. Your savings.
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-[13px] text-neutral-600 leading-relaxed max-w-sm">
+                <p className="mt-1.5 text-xs sm:text-[13px] text-neutral-600 dark:text-white leading-relaxed max-w-sm">
                   See what your everyday riding could cost on electricity.
                 </p>
 
@@ -1412,15 +1405,17 @@ export default function HomePage() {
                   <div className="flex items-baseline justify-between gap-4">
                     <label
                       htmlFor="daily-km-slider"
-                      className="text-xs sm:text-[13px] font-medium text-neutral-800"
+                      className="text-xs sm:text-[13px] font-medium text-neutral-800 dark:text-white"
                     >
                       How far do you ride each day?
                     </label>
                     <div className="text-right shrink-0">
-                      <span className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-950">
+                      <span className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-950 dark:text-white">
                         {dailyKm}
                       </span>
-                      <span className="ml-1 text-xs text-neutral-500">km</span>
+                      <span className="ml-1 text-xs text-neutral-500 dark:text-white">
+                        km
+                      </span>
                     </div>
                   </div>
 
@@ -1435,34 +1430,34 @@ export default function HomePage() {
                     style={{
                       background: `linear-gradient(to right, #193A2B 0%, #193A2B ${sliderFillPct}%, #DCE4D8 ${sliderFillPct}%, #DCE4D8 100%)`,
                     }}
-                    className="mt-3 w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#193A2B]"
+                    className="mt-3 w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#193A2B] dark:accent-[#52B788]"
                   />
 
-                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500">
+                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500 dark:text-white">
                     <span>10 km</span>
                     <span>80 km</span>
                     <span>150 km</span>
                   </div>
 
-                  <p className="mt-3.5 text-xs text-neutral-600">
+                  <p className="mt-3.5 text-xs text-neutral-600 dark:text-white">
                     {monthlyKm.toLocaleString('en-IN')} km a month, riding{' '}
                     {safeDays} days.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[#E2E8DF]">
+                <div className="mt-4 pt-4 border-t border-[#E2E8DF] dark:border-white/20">
                   <button
                     type="button"
                     onClick={() => setShowAssumptions((prev) => !prev)}
                     aria-expanded={showAssumptions}
-                    className="w-full flex items-center justify-between text-xs sm:text-[13px] font-medium text-neutral-900 hover:text-[#1F4532] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between text-xs sm:text-[13px] font-medium text-neutral-900 dark:text-white hover:text-[#52B788] dark:hover:text-[#52B788] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-600" />
+                      <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-600 dark:text-white" />
                       <span>Adjust your assumptions</span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-neutral-500 transition-transform duration-200 ${
+                      className={`w-4 h-4 text-neutral-500 dark:text-white transition-transform duration-200 ${
                         showAssumptions ? 'rotate-180' : ''
                       }`}
                     />
@@ -1472,10 +1467,10 @@ export default function HomePage() {
                     <div className="mt-4 space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-medium text-neutral-700">
+                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
                             Riding days per month
                           </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
                             <input
                               type="number"
                               min={1}
@@ -1484,22 +1479,22 @@ export default function HomePage() {
                               onChange={(e) =>
                                 setRidingDays(Number(e.target.value))
                               }
-                              className="w-full text-xs font-medium text-neutral-950 bg-transparent focus:outline-none"
+                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
                             />
-                            <span className="text-[11px] text-neutral-400 shrink-0">
+                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
                               days
                             </span>
                           </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
                             1–31 days
                           </span>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-medium text-neutral-700">
+                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
                             Petrol price
                           </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
                             <input
                               type="number"
                               min={1}
@@ -1508,22 +1503,22 @@ export default function HomePage() {
                               onChange={(e) =>
                                 setPetrolPrice(Number(e.target.value))
                               }
-                              className="w-full text-xs font-medium text-neutral-950 bg-transparent focus:outline-none"
+                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
                             />
-                            <span className="text-[11px] text-neutral-400 shrink-0">
+                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
                               ₹/L
                             </span>
                           </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
                             1–250 ₹/L
                           </span>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-medium text-neutral-700">
+                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
                             Petrol vehicle mileage
                           </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
                             <input
                               type="number"
                               min={5}
@@ -1532,22 +1527,22 @@ export default function HomePage() {
                               onChange={(e) =>
                                 setPetrolMileage(Number(e.target.value))
                               }
-                              className="w-full text-xs font-medium text-neutral-950 bg-transparent focus:outline-none"
+                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
                             />
-                            <span className="text-[11px] text-neutral-400 shrink-0">
+                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
                               km/L
                             </span>
                           </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
                             5–120 km/L
                           </span>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-medium text-neutral-700">
+                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
                             Electricity tariff
                           </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
+                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
                             <input
                               type="number"
                               min={0}
@@ -1557,23 +1552,23 @@ export default function HomePage() {
                               onChange={(e) =>
                                 setElectricityTariff(Number(e.target.value))
                               }
-                              className="w-full text-xs font-medium text-neutral-950 bg-transparent focus:outline-none"
+                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
                             />
-                            <span className="text-[11px] text-neutral-400 shrink-0">
+                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
                               ₹/kWh
                             </span>
                           </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-400">
+                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
                             0–50 ₹/kWh
                           </span>
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-neutral-700">
+                        <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
                           EV energy from the wall
                         </label>
-                        <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] bg-white px-2.5 py-1.5">
+                        <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
                           <input
                             type="number"
                             min={1}
@@ -1583,13 +1578,13 @@ export default function HomePage() {
                             onChange={(e) =>
                               setEvConsumption(Number(e.target.value))
                             }
-                            className="w-full text-xs font-medium text-neutral-950 bg-transparent focus:outline-none"
+                            className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
                           />
-                          <span className="text-[11px] text-neutral-400 shrink-0">
+                          <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
                             kWh/100 km
                           </span>
                         </div>
-                        <span className="mt-0.5 block text-[10px] text-neutral-500">
+                        <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
                           Include charging losses. Use the figure for your
                           vehicle and riding conditions.
                         </span>
@@ -1598,7 +1593,7 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={resetAssumptions}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600 underline underline-offset-4 hover:text-[#1F4532] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600 dark:text-white underline underline-offset-4 hover:text-[#52B788] dark:hover:text-[#52B788] cursor-pointer"
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>Reset assumptions</span>
@@ -1608,8 +1603,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E2E8DF] flex items-start gap-2 text-[10px] sm:text-[11px] text-neutral-500 leading-relaxed">
-                <Info className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
+              <div className="mt-4 pt-3 border-t border-[#E2E8DF] dark:border-white/20 flex items-start gap-2 text-[10px] sm:text-[11px] text-neutral-500 dark:text-white leading-relaxed">
+                <Info className="w-3.5 h-3.5 text-neutral-500 dark:text-white shrink-0 mt-0.5" />
                 <p>
                   Illustrative energy costs, not a vehicle range claim. All
                   assumptions are editable. Maintenance, purchase price,
@@ -1619,18 +1614,18 @@ export default function HomePage() {
             </div>
 
             {/* RIGHT PANEL (Forest Green) */}
-            <div className="lg:col-span-6 bg-[#173628] text-white p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#173628] dark:bg-[#152D22] dark:border-l dark:border-white/20 text-white p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full border border-[#A6D37C]/40 bg-[#1F4532] text-[#A6D37C] inline-flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-full border border-[#52B788]/50 bg-[#1F4532] text-[#52B788] inline-flex items-center justify-center">
                     <Zap className="w-3 h-3" />
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#B7C7BE]">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-white">
                     Everyday electric
                   </span>
                 </div>
 
-                <p className="mt-4 text-xs sm:text-[13px] text-[#B7C7BE]">
+                <p className="mt-4 text-xs sm:text-[13px] text-white">
                   Estimated energy savings per year
                 </p>
 
@@ -1638,10 +1633,10 @@ export default function HomePage() {
                   <span className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-none">
                     ₹{yearlySavings.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-xs text-[#B7C7BE]">/ year</span>
+                  <span className="text-xs text-white">/ year</span>
                 </div>
 
-                <p className="mt-2 text-xs sm:text-[13px] text-[#A6D37C]">
+                <p className="mt-2 text-xs sm:text-[13px] text-[#52B788]">
                   ₹{Math.round(monthlySavings).toLocaleString('en-IN')} more in
                   your pocket each month.
                 </p>
@@ -1649,13 +1644,13 @@ export default function HomePage() {
                 <div className="mt-6 space-y-4">
                   <div>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-2 text-white/90">
-                        <Fuel className="w-3.5 h-3.5 text-[#B7C7BE]" />
+                      <span className="inline-flex items-center gap-2 text-white">
+                        <Fuel className="w-3.5 h-3.5 text-white" />
                         <span>Petrol vehicle</span>
                       </span>
                       <span className="font-semibold text-white">
                         ₹{Math.round(monthlyPetrolCost).toLocaleString('en-IN')}{' '}
-                        <span className="font-normal text-[#B7C7BE]">/mo</span>
+                        <span className="font-normal text-white">/mo</span>
                       </span>
                     </div>
                     <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
@@ -1668,20 +1663,20 @@ export default function HomePage() {
 
                   <div>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-2 text-white/90">
-                        <Zap className="w-3.5 h-3.5 text-[#A6D37C]" />
+                      <span className="inline-flex items-center gap-2 text-white">
+                        <Zap className="w-3.5 h-3.5 text-[#52B788]" />
                         <span>Electric vehicle</span>
                       </span>
                       <span className="font-semibold text-white">
                         ₹
                         {Math.round(monthlyElectricCost).toLocaleString('en-IN')}{' '}
-                        <span className="font-normal text-[#B7C7BE]">/mo</span>
+                        <span className="font-normal text-white">/mo</span>
                       </span>
                     </div>
                     <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                       <div
                         style={{ width: `${electricBarPct}%` }}
-                        className="h-full rounded-full bg-[#A6D37C] transition-all duration-300"
+                        className="h-full rounded-full bg-[#52B788] transition-all duration-300"
                       />
                     </div>
                   </div>
@@ -1691,31 +1686,31 @@ export default function HomePage() {
               <div className="mt-6 pt-4 border-t border-white/15">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[11px] text-[#B7C7BE]">
+                    <p className="text-[11px] text-white">
                       Petrol energy cost
                     </p>
                     <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
                       ₹{petrolCostPerKm.toFixed(2)}
-                      <span className="ml-1 text-xs font-normal text-[#B7C7BE]">
+                      <span className="ml-1 text-xs font-normal text-white">
                         /km
                       </span>
                     </p>
                   </div>
 
                   <div className="pl-4 border-l border-white/15">
-                    <p className="text-[11px] text-[#B7C7BE]">
+                    <p className="text-[11px] text-white">
                       Electric energy cost
                     </p>
                     <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
                       ₹{electricCostPerKm.toFixed(2)}
-                      <span className="ml-1 text-xs font-normal text-[#B7C7BE]">
+                      <span className="ml-1 text-xs font-normal text-white">
                         /km
                       </span>
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 text-[10px] sm:text-[11px] text-[#9FB3A8] leading-relaxed">
+                <p className="mt-4 text-[10px] sm:text-[11px] text-white leading-relaxed">
                   Based on your inputs. Actual costs depend on your tariff,
                   vehicle, load and riding conditions.
                 </p>
