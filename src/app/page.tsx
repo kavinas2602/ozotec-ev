@@ -1727,7 +1727,7 @@ export default function HomePage() {
         max={3}
         onRemove={toggleCompare}
         onClear={() => setCompareList([])}
-      />
+      />w
 
       <TestRideModal
         isOpen={testRideOpen}
