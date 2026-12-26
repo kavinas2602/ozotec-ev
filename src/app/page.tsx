@@ -6,14 +6,12 @@ import Link from 'next/link';
 import TestRideModal from '@/components/test-ride/TestRideModal';
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
+import HomeHero from './_components/HomeHero';
 import CompareDock from './_components/CompareDock';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import SplitText from '@/components/reactbits/SplitText';
 import {
   Zap,
-  ArrowUpRight,
-  Sparkles,
-  ChevronUp,
   ChevronDown,
   Gauge,
   Wallet,
@@ -216,7 +214,6 @@ const DEFAULT_ASSUMPTIONS = {
 
 export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visible, setVisible] = useState(false);
   const [testRideOpen, setTestRideOpen] = useState(false);
 
   const [selectedCategory, setSelectedCategory] =
@@ -252,8 +249,6 @@ export default function HomePage() {
 
   const total = MODELS.length;
   const active = MODELS[activeIndex];
-  const prevIndex = (activeIndex - 1 + total) % total;
-  const nextIndex = (activeIndex + 1) % total;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -261,14 +256,6 @@ export default function HomePage() {
     }, 6000);
     return () => clearInterval(timer);
   }, [activeIndex, total]);
-
-  useEffect(() => {
-    setVisible(false);
-    const frame = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setVisible(true));
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [activeIndex]);
 
   useEffect(() => {
     const section = storySectionRef.current;
@@ -580,291 +567,13 @@ export default function HomePage() {
 
   return (
     <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-white overflow-x-clip transition-colors duration-200">
-      {/* =====================================================================
-          SECTION 1: HERO STAGE
-         ===================================================================== */}
-      <section className="relative w-full">
-        <div className="w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-12 sm:pb-20">
-          <div className="relative z-30 flex items-end justify-between gap-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.06]">
-              <span className="inline-flex items-center gap-3 sm:gap-4">
-                <SplitText
-                  text="Your everyday"
-                  tag="span"
-                  effect="rise"
-                  splitType="words"
-                  delay={60}
-                  duration={0.75}
-                  trigger="load"
-                  textAlign="left"
-                  className="inline-block"
-                />
-                <span className="hidden sm:inline-flex items-center gap-1.5 align-middle">
-                  <span
-                    aria-hidden="true"
-                    className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#DCE6D8] dark:bg-[#192A21] inline-flex items-center justify-center text-[#52B788]"
-                  >
-                    <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#1F4532] inline-flex items-center justify-center text-[#D6E2D3]"
-                  >
-                    <Zap className="w-4 h-4 lg:w-5 lg:h-5 fill-current" />
-                  </span>
-                </span>
-              </span>
-              <span className="block mt-1">
-                <SplitText
-                  text="electric Moped"
-                  tag="span"
-                  effect="rise"
-                  splitType="words"
-                  delay={90}
-                  duration={0.8}
-                  trigger="load"
-                  textAlign="left"
-                  className="inline-block"
-                />
-              </span>
-            </h1>
-          </div>
-
-          {/* MOBILE VIEW (< lg) */}
-          <div className="lg:hidden mt-6">
-            <div className="bg-[#DCE9D8] dark:bg-[#131D18] dark:border dark:border-white/10 rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center">
-              <div
-                key={`mob-${active.id}`}
-                className={`w-full max-w-sm h-72 sm:h-80 rounded-2xl border-2 border-dashed border-[#1F4532]/30 dark:border-[#52B788]/35 bg-white/55 dark:bg-white/5 transition-[transform,opacity] duration-700 ease-out ${
-                  visible
-                    ? 'opacity-100 translate-y-0 scale-100'
-                    : 'opacity-0 translate-y-4 scale-95'
-                }`}
-              />
-
-              <div className="mt-5 w-full max-w-sm grid grid-cols-2 gap-3">
-                <Button
-                  variant="default"
-                  className="w-full h-11 justify-center"
-                  render={<Link href={`/vehicles/${active.slug}`} />}
-                >
-                  Explore
-                </Button>
-                <Button
-                  variant="secondary"
-                  type="button"
-                  onClick={() => setTestRideOpen(true)}
-                  className="w-full h-11 justify-center bg-white/80 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 cursor-pointer"
-                >
-                  Book Test Ride
-                </Button>
-              </div>
-
-              <div className="mt-5 max-w-md grid grid-cols-1">
-                {MODELS.map((model, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  return (
-                    <div
-                      key={model.id}
-                      aria-hidden={!isCurrent}
-                      className={`col-start-1 row-start-1 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isCurrent
-                          ? 'opacity-100 translate-y-0 delay-75'
-                          : 'opacity-0 translate-y-2 pointer-events-none select-none'
-                      }`}
-                    >
-                      <h2 className="text-2xl font-medium text-neutral-950 dark:text-white">
-                        {model.name}
-                      </h2>
-                      <p className="text-xs font-medium text-[#52B788] mt-0.5">
-                        {model.subtitle}
-                      </p>
-                      <p className="mt-2.5 text-sm text-neutral-700 dark:text-white leading-relaxed">
-                        {model.description}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-center justify-center gap-2 overflow-x-auto pb-1">
-              {MODELS.map((model, idx) => (
-                <button
-                  key={model.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    idx === activeIndex
-                      ? 'bg-[#1F4532] text-white'
-                      : 'bg-[#E5EFE2] text-neutral-700 hover:bg-[#D5E6D0] dark:bg-[#131D18] dark:text-white dark:hover:bg-[#1D2D25]'
-                  }`}
-                >
-                  {model.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* DESKTOP VIEW (lg+) */}
-          <div className="hidden lg:block relative mt-14 [--stage-bg:#DCE9D8] dark:[--stage-bg:#131D18] [--cutout-bg:#ffffff] dark:[--cutout-bg:#0a0a0a]">
-            <div className="relative w-full min-h-[640px] xl:min-h-[680px] bg-[var(--stage-bg)] rounded-[36px] rounded-tr-none">
-              <div
-                aria-hidden="true"
-                className="absolute -top-12 right-0 w-72 xl:w-80 h-12 bg-[var(--stage-bg)] rounded-tl-[32px] rounded-tr-[36px]"
-              />
-              <span
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(circle 32px at 0 0, transparent 31.5px, var(--stage-bg) 32px)',
-                }}
-                className="pointer-events-none absolute -top-8 right-72 xl:right-80 w-8 h-8"
-              />
-
-              <div className="absolute left-7 xl:left-8 bottom-[268px] xl:bottom-[288px] z-30 w-[302px] xl:w-[333px] grid grid-cols-2 gap-3">
-                <Button
-                  variant="default"
-                  className="w-full h-11 justify-center group"
-                  render={<Link href={`/vehicles/${active.slug}`} />}
-                >
-                  <span>Explore</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Button>
-
-                <Button
-                  variant="secondary"
-                  type="button"
-                  onClick={() => setTestRideOpen(true)}
-                  className="w-full h-11 justify-center bg-white/90 hover:bg-[#1F4532] hover:text-white dark:bg-neutral-900 dark:text-white dark:hover:bg-[#1F4532] dark:hover:text-white cursor-pointer"
-                >
-                  Book Test Ride
-                </Button>
-              </div>
-
-              <div className="absolute bottom-0 left-0 z-30 w-[330px] xl:w-[365px] h-[240px] xl:h-[260px] bg-[var(--cutout-bg)] rounded-tr-[36px] pt-8 pr-8 flex flex-col justify-start">
-                <div className="grid grid-cols-1">
-                  {MODELS.map((model, idx) => {
-                    const isCurrent = idx === activeIndex;
-                    return (
-                      <div
-                        key={model.id}
-                        aria-hidden={!isCurrent}
-                        className={`col-start-1 row-start-1 ${
-                          isCurrent ? '' : 'pointer-events-none select-none'
-                        }`}
-                      >
-                        <div
-                          className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 delay-75'
-                              : 'opacity-0 -translate-y-2'
-                          }`}
-                        >
-                          <h2 className="text-3xl font-medium tracking-tight text-neutral-950 dark:text-white">
-                            {model.name}
-                          </h2>
-                          <p className="text-xs font-medium text-neutral-500 dark:text-white mt-1">
-                            {model.subtitle}
-                          </p>
-                        </div>
-
-                        <p
-                          className={`mt-4 text-sm text-neutral-600 dark:text-white leading-relaxed transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isCurrent
-                              ? 'opacity-100 translate-y-0 delay-150'
-                              : 'opacity-0 translate-y-2'
-                          }`}
-                        >
-                          {model.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <span
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, var(--cutout-bg) 36px)',
-                }}
-                className="pointer-events-none absolute left-0 bottom-[240px] xl:bottom-[260px] z-30 w-9 h-9"
-              />
-              <span
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(circle 36px at 36px 0, transparent 35.5px, var(--cutout-bg) 36px)',
-                }}
-                className="pointer-events-none absolute bottom-0 left-[330px] xl:left-[365px] z-30 w-9 h-9"
-              />
-
-              <div className="absolute bottom-8 right-8 z-30 w-[240px]">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-mono tracking-[0.18em] text-[#52B788]">
-                    <strong className="text-neutral-950 dark:text-white font-semibold">
-                      0{activeIndex + 1}
-                    </strong>{' '}
-                    / 0{total}
-                  </span>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex(prevIndex)}
-                      aria-label={`Previous: ${MODELS[prevIndex].name}`}
-                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] dark:border-white/20 dark:bg-neutral-900/80 dark:text-[#52B788] dark:hover:bg-[#1F4532] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronUp className="w-4 h-4 -rotate-90" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex(nextIndex)}
-                      aria-label={`Next: ${MODELS[nextIndex].name}`}
-                      className="w-8 h-8 rounded-full border border-[#1F4532]/20 bg-white/70 hover:bg-[#1F4532] hover:text-white hover:border-[#1F4532] text-[#1F4532] dark:border-white/20 dark:bg-neutral-900/80 dark:text-[#52B788] dark:hover:bg-[#1F4532] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <ChevronDown className="w-4 h-4 -rotate-90" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="w-full h-[2px] rounded-full bg-[#1F4532]/15 dark:bg-white/20 overflow-hidden">
-                  <span
-                    key={`bar-${active.id}`}
-                    className={`block h-full w-full bg-[#1F4532] dark:bg-[#52B788] origin-left transition-transform duration-[6000ms] ease-linear ${
-                      visible ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                  />
-                </div>
-
-                <div className="mt-2.5 flex items-center justify-between text-[11px] text-neutral-500 dark:text-white">
-                  <span>Next up</span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(nextIndex)}
-                    className="font-medium text-neutral-900 dark:text-white hover:text-[#52B788] dark:hover:text-[#52B788] transition-colors cursor-pointer"
-                  >
-                    {MODELS[nextIndex].name} →
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div
-              key={`png-${active.id}`}
-              className={`absolute left-[365px] xl:left-[400px] right-[275px] xl:right-[285px] -top-14 bottom-8 z-20 pointer-events-none flex items-center justify-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                visible
-                  ? 'opacity-100 translate-y-0 scale-100'
-                  : 'opacity-0 translate-y-8 scale-95'
-              }`}
-            >
-              <div className="w-full h-full rounded-3xl border-2 border-dashed border-[#1F4532]/30 dark:border-[#52B788]/35 bg-white/55 dark:bg-white/5" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero
+        models={MODELS}
+        specs={SHOWCASE_VEHICLES}
+        activeIndex={activeIndex}
+        onSelect={setActiveIndex}
+        onBook={() => setTestRideOpen(true)}
+      />
 
       {/* =====================================================================
           SECTION 2: MEET YOUR EVERYDAY COMPANION
@@ -1727,7 +1436,7 @@ export default function HomePage() {
         max={3}
         onRemove={toggleCompare}
         onClear={() => setCompareList([])}
-      />w
+      />
 
       <TestRideModal
         isOpen={testRideOpen}

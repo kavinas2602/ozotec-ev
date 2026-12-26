@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "src/app/vehicles/fleo-max/components"  ],
   "exclude": ["node_modules"]
 }
