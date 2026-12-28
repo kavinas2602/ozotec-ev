@@ -10,19 +10,6 @@ const smoothstep = (edge0: number, edge1: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-type ConfigKey =
-  | 'startWidth'
-  | 'startHeight'
-  | 'startRadius'
-  | 'endRadius'
-  | 'mediaZoom'
-  | 'scrollDistance'
-  | 'holdDistance'
-  | 'smoothing'
-  | 'overlayScrim'
-  | 'useWindowScroll'
-  | 'enabled';
-
 export interface ScrollExpandProps {
   src?: string;
   mediaType?: 'image' | 'video';
@@ -39,6 +26,8 @@ export interface ScrollExpandProps {
   holdDistance?: number;
   smoothing?: number;
   overlayScrim?: number;
+  overlayAlign?: 'center' | 'left';
+  mediaClassName?: string;
   useWindowScroll?: boolean;
   enabled?: boolean;
   children?: ReactNode;
@@ -54,22 +43,24 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   alt = '',
   title = '',
   scrollHint = '',
-  startWidth = 42,
-  startHeight = 58,
-  startRadius = 24,
-  endRadius = 0,
-  mediaZoom = 1.35,
-  scrollDistance = 1.2,
-  holdDistance = 0.35,
+  startWidth = 62,
+  startHeight = 68,
+  startRadius = 28,
+  endRadius = 24,
+  mediaZoom = 1.15,
+  scrollDistance = 0.9,
+  holdDistance = 0.25,
   smoothing = 0.1,
-  overlayScrim = 0.45,
-  useWindowScroll = false,
+  overlayScrim = 0.78,
+  overlayAlign = 'left',
+  mediaClassName = 'object-center',
+  useWindowScroll = true,
   enabled = true,
   children,
   className = '',
   style,
   ...rest
-}: ScrollExpandProps) => {
+}) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -80,9 +71,20 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
 
-  const propsRef = useRef<Required<Pick<ScrollExpandProps, ConfigKey>>>(
-    {} as Required<Pick<ScrollExpandProps, ConfigKey>>
-  );
+  const propsRef = useRef({
+    startWidth,
+    startHeight,
+    startRadius,
+    endRadius,
+    mediaZoom,
+    scrollDistance,
+    holdDistance,
+    smoothing,
+    overlayScrim,
+    overlayAlign,
+    useWindowScroll,
+    enabled,
+  });
   propsRef.current = {
     startWidth,
     startHeight,
@@ -93,8 +95,9 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     holdDistance,
     smoothing,
     overlayScrim,
+    overlayAlign,
     useWindowScroll,
-    enabled
+    enabled,
   };
 
   const applyProgress = useCallback((p: number) => {
@@ -104,22 +107,21 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     const c = propsRef.current;
 
     const e = smoothstep(0, 1, p);
-
     const w = c.startWidth + (100 - c.startWidth) * e;
     const h = c.startHeight + (100 - c.startHeight) * e;
     const ix = Math.max(0, (100 - w) / 2);
     const iy = Math.max(0, (100 - h) / 2);
     const r = c.startRadius + (c.endRadius - c.startRadius) * e;
-    frame.style.clipPath = `inset(${iy}% ${ix}% ${iy}% ${ix}% round ${r}px)`;
 
+    frame.style.clipPath = `inset(${iy}% ${ix}% ${iy}% ${ix}% round ${r}px)`;
     media.style.transform = `scale(${c.mediaZoom + (1 - c.mediaZoom) * e})`;
 
     if (scrimRef.current) scrimRef.current.style.opacity = `${c.overlayScrim * e}`;
 
     if (titleRef.current) {
-      const out = smoothstep(0.4, 0.88, p);
+      const out = smoothstep(0.35, 0.8, p);
       titleRef.current.style.opacity = `${1 - out}`;
-      titleRef.current.style.transform = `translate3d(0, ${-28 * out}px, 0) scale(${1 + 0.06 * out})`;
+      titleRef.current.style.transform = `translate3d(0, ${-20 * out}px, 0) scale(${1 + 0.05 * out})`;
     }
 
     if (hintRef.current) {
@@ -129,9 +131,13 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     }
 
     if (overlayRef.current) {
-      const inn = smoothstep(0.68, 1, p);
+      const inn = smoothstep(0.55, 0.98, p);
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
       overlayRef.current.style.opacity = `${inn}`;
-      overlayRef.current.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
+      overlayRef.current.style.transform =
+        c.overlayAlign === 'left' && !isMobile
+          ? `translate3d(${-44 * (1 - inn)}px, 0, 0)`
+          : `translate3d(0, ${14 * (1 - inn)}px, 0)`;
     }
   }, []);
 
@@ -142,33 +148,25 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     if (!root || !track || !stage) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     let raf = 0;
     let current = 0;
     let target = 0;
-    let stageH = 0;
+    let spanH = 0;
     let running = false;
 
     const measure = () => {
       const c = propsRef.current;
-      stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
-      if (stageH <= 0) return;
-      stage.style.height = `${stageH}px`;
-      track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
-
-      const w = root.clientWidth || stageH;
-      stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
+      const viewH = window.innerHeight;
+      const cardH = Math.min((root.clientWidth || 1200) * (9 / 16), viewH * 0.82);
+      spanH = viewH * Math.max(0.25, c.scrollDistance);
+      track.style.height = `${cardH + spanH + viewH * Math.max(0, c.holdDistance)}px`;
     };
 
     const readProgress = () => {
       const c = propsRef.current;
       if (!c.enabled) return 1;
-      const span = stageH * Math.max(0.01, c.scrollDistance);
-      if (c.useWindowScroll) {
-        const top = track.getBoundingClientRect().top;
-        return clamp(-top / span, 0, 1);
-      }
-      return clamp(root.scrollTop / span, 0, 1);
+      const top = track.getBoundingClientRect().top;
+      return clamp((-top + window.innerHeight * 0.15) / Math.max(1, spanH), 0, 1);
     };
 
     const tick = () => {
@@ -211,25 +209,26 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     current = target;
     applyProgress(current);
 
-    const scroller = useWindowScroll ? window : root;
-    scroller.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     const ro = new ResizeObserver(onResize);
     ro.observe(root);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      scroller.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       ro.disconnect();
     };
-  }, [applyProgress, useWindowScroll]);
+  }, [applyProgress]);
+
+  const isLeft = overlayAlign === 'left';
 
   const media =
     mediaType === 'video' ? (
       <video
         ref={mediaRef}
-        className="absolute inset-0 w-full h-full object-cover origin-center select-none [will-change:transform]"
+        className={`absolute inset-0 h-full w-full select-none object-cover [will-change:transform] ${mediaClassName}`}
         src={src}
         poster={poster}
         autoPlay
@@ -240,7 +239,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     ) : (
       <img
         ref={mediaRef}
-        className="absolute inset-0 w-full h-full object-cover origin-center select-none [will-change:transform]"
+        className={`absolute inset-0 h-full w-full select-none object-cover [will-change:transform] ${mediaClassName}`}
         src={src}
         alt={alt}
         draggable={false}
@@ -248,46 +247,64 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
     );
 
   return (
-    <div
-      ref={rootRef}
-      className={`relative w-full h-full ${useWindowScroll ? '' : 'overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'} ${className}`.trim()}
-      style={style}
-      {...rest}
-    >
+    <div ref={rootRef} className={`relative w-full ${className}`.trim()} style={style} {...rest}>
       <div ref={trackRef} className="relative w-full">
-        <div ref={stageRef} className="sticky top-0 w-full overflow-hidden [--se-title-size:4rem]">
-          <div
-            ref={frameRef}
-            className="absolute inset-0 [clip-path:inset(21%_29%_21%_29%_round_24px)] [will-change:clip-path]"
-          >
-            {media}
+        {/* Sticky centered 16:9 card */}
+        <div
+          ref={stageRef}
+          className="sticky top-[10vh] mx-auto w-full max-w-[1200px] px-4 sm:px-6"
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden">
             <div
-              ref={scrimRef}
-              className="absolute inset-0 opacity-0 pointer-events-none bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.35))]"
-            />
-            {children ? (
+              ref={frameRef}
+              className="absolute inset-0 [clip-path:inset(16%_19%_16%_19%_round_28px)] [will-change:clip-path]"
+            >
+              {media}
               <div
-                ref={overlayRef}
-                className="absolute inset-0 flex flex-col items-center justify-center text-center p-[6%] opacity-0 [will-change:opacity,transform]"
+                ref={scrimRef}
+                className={`pointer-events-none absolute inset-0 opacity-0 ${
+                  isLeft
+                    ? 'bg-[linear-gradient(to_right,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.34)_44%,transparent_72%)]'
+                    : 'bg-[linear-gradient(to_top,rgba(0,0,0,0.72),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.3))]'
+                }`}
+              />
+              {children ? (
+                <div
+                  ref={overlayRef}
+                  className={`absolute inset-y-0 left-0 hidden flex-col justify-center opacity-0 [will-change:opacity,transform] md:flex ${
+                    isLeft
+                      ? 'w-[46%] max-w-[500px] items-start pl-12 pr-4 text-left lg:pl-16'
+                      : 'inset-x-0 items-center p-[6%] text-center'
+                  }`}
+                >
+                  {children}
+                </div>
+              ) : null}
+            </div>
+
+            {title ? (
+              <div
+                ref={titleRef}
+                className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-2xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)] [will-change:opacity,transform] sm:text-4xl md:text-5xl"
               >
-                {children}
+                {title}
+              </div>
+            ) : null}
+
+            {scrollHint ? (
+              <div
+                ref={hintRef}
+                className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs tracking-[0.04em] text-white/70 [will-change:opacity,transform] sm:bottom-5 sm:text-sm"
+              >
+                {scrollHint}
               </div>
             ) : null}
           </div>
-          {title ? (
-            <div
-              ref={titleRef}
-              className="absolute inset-0 flex items-center justify-center m-0 px-[6%] text-center font-bold leading-none tracking-[-0.03em] text-white [font-size:var(--se-title-size)] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] pointer-events-none [will-change:opacity,transform]"
-            >
-              {title}
-            </div>
-          ) : null}
-          {scrollHint ? (
-            <div
-              ref={hintRef}
-              className="absolute inset-x-0 bottom-5 text-center text-[0.8125rem] tracking-[0.02em] text-white/55 pointer-events-none [will-change:opacity,transform]"
-            >
-              {scrollHint}
+
+          {/* Mobile caption — sits cleanly below the full 16:9 image */}
+          {children ? (
+            <div className="mt-4 rounded-2xl bg-white p-5 text-left shadow-sm md:hidden">
+              {children}
             </div>
           ) : null}
         </div>

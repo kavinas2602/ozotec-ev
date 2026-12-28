@@ -77,7 +77,7 @@ function FeaturePair({
       initialOpacity={0}
       animateOpacity
       scale={0.92}
-      threshold={0.2}
+      threshold={0.1}
       delay={delay}
       once={false}
     >
@@ -138,8 +138,19 @@ function FeaturePair({
 
 export default function FlioMaxFeatures() {
   useEffect(() => {
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 500);
-    return () => clearTimeout(timer);
+    const refresh = () => ScrollTrigger.refresh();
+    const t1 = setTimeout(refresh, 150);
+    const t2 = setTimeout(refresh, 600);
+    const ro = new ResizeObserver(refresh);
+    ro.observe(document.body);
+    window.addEventListener('load', refresh);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      ro.disconnect();
+      window.removeEventListener('load', refresh);
+    };
   }, []);
 
   return (
@@ -299,7 +310,7 @@ export default function FlioMaxFeatures() {
         </section>
 
         {/* ---------------------------------------------------------------- */}
-        {/* CLOSING: Choose Your Ride — All 3 Colors                         */}
+        {/* CLOSING: Compare & Test Ride                                     */}
         {/* ---------------------------------------------------------------- */}
         <section aria-label="Choose your color" className="pt-8 text-center">
           <SplitText
@@ -327,14 +338,14 @@ export default function FlioMaxFeatures() {
             ].map((variant, i) => (
               <AnimatedContent
                 key={variant.name}
-                distance={60}
+                distance={75}
                 direction="vertical"
-                duration={0.75}
+                duration={0.8}
                 ease="back.out(1.2)"
                 initialOpacity={0}
                 animateOpacity
                 scale={0.92}
-                threshold={0.2}
+                threshold={0.1}
                 delay={i * 0.08}
                 once={false}
               >

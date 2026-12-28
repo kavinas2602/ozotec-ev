@@ -5,18 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  ArrowUpRight,
-  BatteryCharging,
-  Check,
-  Clock,
-  Gauge,
-  Luggage,
-  SlidersHorizontal,
-  Zap,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/shell/ui/button';
 import TestRideModal from '@/components/test-ride/TestRideModal';
+import FlioNeoFeatures from './components/Features';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,14 +20,6 @@ interface Shade {
   stageBg: string;
   glow: string;
   isDark?: boolean;
-}
-
-interface FeatureItem {
-  id: string;
-  eyebrow: string;
-  title: string;
-  points: string[];
-  icon: 'storage' | 'battery' | 'controls';
 }
 
 interface VariantSpec {
@@ -83,30 +67,6 @@ const SHADES: Shade[] = [
   },
 ];
 
-const FEATURES: FeatureItem[] = [
-  {
-    id: 'storage',
-    eyebrow: 'Storage',
-    title: 'Room for your daily essentials.',
-    points: ['22 L under-seat storage*', 'Flat floorboard', 'Front utility hook'],
-    icon: 'storage',
-  },
-  {
-    id: 'battery',
-    eyebrow: 'Charging',
-    title: 'Charge anywhere at home.',
-    points: ['Removable lithium-ion option', '5A wall socket ready', 'Minimal upkeep'],
-    icon: 'battery',
-  },
-  {
-    id: 'controls',
-    eyebrow: 'Controls',
-    title: 'Light, quiet, easy to park.',
-    points: ['Eco, Standard & Sport modes', 'Reverse assist', 'Digital cluster'],
-    icon: 'controls',
-  },
-];
-
 const VARIANTS: VariantSpec[] = [
   {
     id: '1kwh',
@@ -142,12 +102,6 @@ const CONSTANT_SPECS = [
   { label: 'Charging', value: 'Standard home socket' },
 ];
 
-function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
-  if (icon === 'storage') return <Luggage className="w-5 h-5" />;
-  if (icon === 'battery') return <BatteryCharging className="w-5 h-5" />;
-  return <SlidersHorizontal className="w-5 h-5" />;
-}
-
 export default function FlioNeoPage() {
   const [activeShadeId, setActiveShadeId] = useState(SHADES[0].id);
   const [activeVariantId, setActiveVariantId] = useState(VARIANTS[1].id);
@@ -166,69 +120,79 @@ export default function FlioNeoPage() {
     const root = pageRef.current;
     if (!root) return;
 
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (reduceMotion) return;
-
     const ctx = gsap.context(() => {
       const slideSection = slideSectionRef.current;
       if (slideSection) {
+        // slide-1 glides from left -> center; slide-2 glides from right -> center
+        [
+          { n: 1, from: -65 },
+          { n: 2, from: 65 },
+        ].forEach(({ n, from }) => {
+          const wrap = slideSection.querySelector(`[data-glide-${n}-wrap]`);
+          const target = slideSection.querySelector(`[data-glide-${n}]`);
+          if (!wrap || !target) return;
+
+          gsap.fromTo(
+            target,
+            { xPercent: from, opacity: 0 },
+            {
+              xPercent: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: wrap,
+                start: 'top 92%',
+                end: 'center center',
+                scrub: 1,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+
+        // Center copy: gentle rise + fade
         gsap.fromTo(
-          slideSection.querySelector('[data-slide-scooter]'),
-          { x: 160, opacity: 0, scale: 0.95 },
+          slideSection.querySelectorAll('[data-glide-copy]'),
+          { y: 24, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            scale: 1,
-            ease: 'power3.out',
+            stagger: 0.12,
+            duration: 0.7,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: slideSection,
-              start: 'top 80%',
-              end: 'center 52%',
-              scrub: 1,
+              trigger: slideSection.querySelector('[data-glide-copy-wrap]'),
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
             },
           }
         );
 
+        // Editorial paragraph
         gsap.fromTo(
-          slideSection.querySelectorAll('[data-slide-copy]'),
-          { y: 32, opacity: 0 },
+          slideSection.querySelector('[data-glide-note]'),
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.1,
-            duration: 0.65,
-            ease: 'power3.out',
+            duration: 0.7,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: slideSection,
-              start: 'top 72%',
+              trigger: slideSection.querySelector('[data-glide-note]'),
+              start: 'top 90%',
               toggleActions: 'play none none reverse',
             },
           }
         );
       }
-
-      root.querySelectorAll('[data-feature-card]').forEach((card) => {
-        gsap.fromTo(
-          card,
-          { y: 32, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 82%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      });
     }, root);
 
-    return () => ctx.revert();
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+
+    return () => {
+      clearTimeout(timer);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -236,120 +200,242 @@ export default function FlioNeoPage() {
       ref={pageRef}
       className="w-full overflow-x-clip bg-[#FAFAF8] text-[#10232C] dark:bg-neutral-950 dark:text-white transition-colors duration-200"
     >
-      {/* 1. HERO CARD */}
-      <section className="relative w-full overflow-hidden bg-[#DCEAF2]">
+      {/* 1. HERO SECTION */}
+      <section className="relative flex min-h-[calc(100svh-80px)] w-full flex-col justify-between overflow-hidden bg-[#1F73A6] sm:min-h-[680px] lg:h-[calc(100dvh-80px)] lg:min-h-[660px] lg:max-h-[920px]">
+        {/* Layer 1: Full-bleed beach background */}
         <Image
-          src="/images/vehicles/flio-neo/hero.png"
-          alt="Ozotec Flio Neo in Powder Blue"
-          width={1920}
-          height={1080}
+          src="/images/vehicles/flio-neo/hero-bg.png"
+          alt="Coastal beach backdrop"
+          fill
           priority
           sizes="100vw"
-          className="w-full h-auto block"
+          className="pointer-events-none select-none object-cover object-[center_72%]"
         />
 
+        {/* Subtle sky gradient for crisp text contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-40 bg-gradient-to-t from-[#DCEAF2] via-[#DCEAF2]/60 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#176291]/40 via-[#1F73A6]/10 to-transparent"
         />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 w-full px-6 sm:px-10 lg:px-16 pb-6 sm:pb-10 flex items-end justify-end gap-3">
-          <Button
-            type="button"
-            onClick={() => setTestRideOpen(true)}
-            className="h-11 px-6 rounded-full bg-[#10232C] text-white hover:bg-[#1B3A48] cursor-pointer"
-          >
-            Book Test Ride
-            <ArrowUpRight className="w-4 h-4 ml-1" />
-          </Button>
-          <Button
-            variant="secondary"
-            className="h-11 px-6 rounded-full bg-white/75 text-[#10232C] border border-[#10232C]/15 backdrop-blur-md hover:bg-white"
-            render={<Link href="#specs" />}
-          >
-            Specs
-          </Button>
+        {/* Layer 2: Upper sky headline — clear of the scooter and surfboards */}
+        <div className="relative z-10 flex flex-col items-center px-4 pt-8 text-center sm:pt-12 lg:pt-10">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#10232C]/15 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.26em] text-white backdrop-blur-md sm:text-[11px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7AC5E8]" />
+            Coastal Edition · Electric
+          </span>
+
+          <h1 className="mt-3 whitespace-nowrap font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#FDF9EE] drop-shadow-[0_10px_30px_rgba(16,35,44,0.22)] text-[clamp(3.25rem,13vw,9.5rem)] select-none">
+            Flio Neo
+          </h1>
+
+          <p className="mt-2.5 max-w-md text-xs font-medium tracking-[0.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(16,35,44,0.3)] sm:text-sm lg:text-[15px]">
+            Clean coastal tones. Effortless everyday range.
+          </p>
         </div>
-      </section>
 
-      {/* 2. SLIDE-IN SCOOTER + TEXT */}
-      <section
-        ref={slideSectionRef}
-        className="relative w-full min-h-[65vh] bg-[#F6F2EB] dark:bg-[#0D161C] flex items-center py-16 px-6 sm:px-10 lg:px-16 overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[-8%] top-1/2 -translate-y-1/2 w-[500px] h-[340px] lg:w-[720px] lg:h-[440px] rounded-full bg-[#DCEAF2]/80 dark:bg-[#7AC5E8]/10 blur-sm"
-        />
-
-        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-          <div className="lg:col-span-5">
-            <h2
-              data-slide-copy
-              className="text-4xl sm:text-5xl font-medium tracking-tight leading-[1.08]"
-            >
-              Built for breezy everyday rides.
-            </h2>
-            <p
-              data-slide-copy
-              className="mt-4 text-sm sm:text-base text-neutral-600 dark:text-white/75 max-w-sm"
-            >
-              Compact, silent, and effortless from your very first ride.
-            </p>
-          </div>
-
-          <div
-            data-slide-scooter
-            className="lg:col-span-7 relative h-[280px] sm:h-[380px] lg:h-[460px] w-full"
-          >
+        {/* Layer 3: Grounded scooter anchored on the sand */}
+        <div className="relative z-20 mx-auto -mt-4 flex w-[min(86vw,380px)] justify-center pb-[118px] sm:-mt-8 sm:w-[min(56vw,470px)] sm:pb-[88px] lg:-mt-12 lg:w-[min(39vw,500px)] lg:pb-[74px]">
+          <div className="relative w-full">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1 left-[12%] right-[12%] -z-10 h-5 rounded-[100%] bg-[#10232C]/40 blur-md sm:-bottom-2 sm:h-7"
+            />
             <Image
-              src="/images/vehicles/flio-neo/shades/powder-blue.png"
-              alt="Flio Neo in Powder Blue"
-              fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-contain object-bottom mix-blend-multiply dark:mix-blend-normal"
+              src="/images/vehicles/flio-neo/hero-scooter.png"
+              alt="Ozotec Flio Neo in Powder Blue"
+              width={1200}
+              height={900}
+              priority
+              sizes="(max-width: 639px) 86vw, (max-width: 1023px) 56vw, 500px"
+              className="pointer-events-none h-auto w-full select-none drop-shadow-[0_22px_36px_rgba(16,35,44,0.18)]"
             />
           </div>
         </div>
+
+        {/* Tighter bottom fade into Section 2 (#5BA9D0) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#5BA9D0] via-[#5BA9D0]/70 to-transparent sm:h-32"
+        />
+
+        {/* Layer 4: Balanced bottom action bar */}
+        <div className="absolute inset-x-0 bottom-0 z-30 flex w-full flex-col items-center justify-between gap-3 px-5 pb-5 sm:flex-row sm:px-10 sm:pb-6 lg:px-16">
+          {/* Quick specs pill (hidden on narrow mobile to keep it airy) */}
+          <div className="hidden items-center gap-5 rounded-full border border-white/25 bg-[#10232C]/20 px-5 py-2.5 text-white backdrop-blur-md sm:flex">
+            <div className="leading-none">
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
+                Range
+              </p>
+              <p className="mt-1 text-sm font-semibold">Up to 120 km*</p>
+            </div>
+            <div className="h-6 w-px bg-white/25" />
+            <div className="leading-none">
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
+                Storage
+              </p>
+              <p className="mt-1 text-sm font-semibold">22 L*</p>
+            </div>
+            <div className="h-6 w-px bg-white/25" />
+            <div className="leading-none">
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
+                Modes
+              </p>
+              <p className="mt-1 text-sm font-semibold">4 Ride Modes</p>
+            </div>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:justify-end">
+            <Button
+              type="button"
+              onClick={() => setTestRideOpen(true)}
+              className="h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full bg-[#10232C] px-6 text-sm text-white shadow-lg shadow-black/20 hover:bg-[#1B3A48] sm:flex-none"
+            >
+              Book Test Ride
+              <ArrowUpRight className="ml-1 h-4 w-4" />
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-11 flex-1 whitespace-nowrap rounded-full border border-white/30 bg-white/95 px-6 text-sm text-[#10232C] shadow-lg shadow-black/10 backdrop-blur-md hover:bg-white sm:flex-none"
+              render={<Link href="#specs" />}
+            >
+              Specs
+            </Button>
+          </div>
+        </div>
       </section>
 
-      {/* 3. SHADES SECTION (Centered scooter, dots only on mobile) */}
+      {/* 2. SCROLL-GLIDE SHOWCASE */}
+      <section
+        ref={slideSectionRef}
+        className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#5BA9D0_0%,#8DCBE8_20%,#C8E7F6_42%,#EEF7FC_66%,#FFFFFF_86%,#FFFFFF_100%)] text-[#10232C]"
+      >
+        {/* Beat 1: HUGE blue scooter tucked into the LEFT edge */}
+        <div
+          data-glide-1-wrap
+          className="flex w-full justify-start pt-6 sm:pt-10"
+        >
+          <div
+            data-glide-1
+            className="w-[120vw] sm:w-[96vw] lg:w-[82vw] max-w-none -ml-[18vw] sm:-ml-[16vw] lg:-ml-[14vw] will-change-transform"
+          >
+            <Image
+              src="/images/vehicles/flio-neo/slide-1.png"
+              alt="Flio Neo in Powder Blue"
+              width={1602}
+              height={1313}
+              sizes="(max-width: 639px) 120vw, (max-width: 1023px) 96vw, 82vw"
+              className="h-auto w-full object-contain drop-shadow-[0_24px_40px_rgba(16,35,44,0.16)]"
+            />
+          </div>
+        </div>
+
+        {/* Center Headline */}
+        <div
+          data-glide-copy-wrap
+          className="relative z-20 w-full px-6 text-center py-10 sm:py-16"
+        >
+          <p
+            data-glide-copy
+            className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.28em] text-[#1F5E80]/80 mb-3"
+          >
+            Coastal Edition
+          </p>
+          <h2
+            data-glide-copy
+            className="text-3xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-[-0.03em]"
+          >
+            <span className="font-black uppercase">Tone on Tone</span>
+            <span className="block sm:inline font-serif italic font-normal text-[#1B5370] sm:ml-3">
+              Pure Breeze
+            </span>
+          </h2>
+          <p
+            data-glide-copy
+            className="mt-4 text-sm sm:text-base font-medium tracking-[0.01em] text-[#10232C]/65 max-w-md mx-auto"
+          >
+            Dive into a lighter, quieter everyday commute.
+          </p>
+        </div>
+
+        {/* Beat 2: HUGE white scooter tucked into the RIGHT edge */}
+        <div
+          data-glide-2-wrap
+          className="relative w-full pb-16 sm:pb-24"
+        >
+          <div className="flex w-full justify-end">
+            <div
+              data-glide-2
+              className="w-[120vw] sm:w-[96vw] lg:w-[82vw] max-w-none -mr-[18vw] sm:-mr-[16vw] lg:-mr-[14vw] will-change-transform"
+            >
+              <Image
+                src="/images/vehicles/flio-neo/slide-2.png"
+                alt="Flio Neo in White"
+                width={1356}
+                height={1233}
+                sizes="(max-width: 639px) 120vw, (max-width: 1023px) 96vw, 82vw"
+                className="h-auto w-full object-contain drop-shadow-[0_28px_48px_rgba(16,35,44,0.14)]"
+              />
+            </div>
+          </div>
+
+          {/* Editorial pull-quote */}
+          <div
+            data-glide-note
+            className="relative z-10 mt-10 sm:mt-16 mx-auto max-w-2xl px-6 text-center"
+          >
+            <div className="mx-auto mb-5 h-px w-12 bg-[#10232C]/25" />
+            <p className="text-lg sm:text-2xl lg:text-[26px] leading-[1.45] tracking-[-0.02em] font-light text-[#10232C]/80">
+              The Flio Neo pairs{' '}
+              <span className="font-semibold text-[#10232C]">
+                clean coastal tones
+              </span>{' '}
+              with{' '}
+              <span className="font-serif italic text-[#1B5370]">
+                crisp chrome accents
+              </span>
+              , giving you an effortless look that feels calm yet flowing when
+              bathed in light.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SHADES SECTION */}
       <section
         id="shades"
         style={{ backgroundColor: activeShade.stageBg }}
-        className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center justify-center overflow-hidden transition-colors duration-700 ease-in-out"
+        className="relative w-full min-h-[480px] sm:min-h-[600px] lg:min-h-[660px] flex items-center justify-center overflow-hidden transition-colors duration-700 ease-in-out px-4"
       >
-        {/* Ambient glow behind the scooter */}
         <div
           aria-hidden="true"
           style={{ background: activeShade.glow }}
           className="pointer-events-none absolute inset-0 transition-opacity duration-700"
         />
 
-        {/* Subtle watermark — Top Right */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none select-none absolute top-4 right-4 sm:top-6 sm:right-8 lg:top-8 lg:right-14 font-bold tracking-tighter text-[120px] sm:text-[180px] lg:text-[260px] leading-none transition-colors duration-700 ${
+          className={`pointer-events-none select-none absolute top-4 right-4 sm:top-6 sm:right-8 lg:top-8 lg:right-14 font-bold tracking-tighter text-[96px] sm:text-[180px] lg:text-[260px] leading-none transition-colors duration-700 ${
             isDarkShade ? 'text-white/[0.04]' : 'text-[#10232C]/[0.04]'
           }`}
         >
           NEO
         </div>
 
-        {/* Color Selector (Dots only on mobile, full list on desktop) */}
-        <div className="absolute top-6 inset-x-6 lg:inset-x-auto lg:top-1/2 lg:-translate-y-1/2 lg:left-16 z-20">
+        <div className="absolute top-6 inset-x-4 lg:inset-x-auto lg:top-1/2 lg:-translate-y-1/2 lg:left-16 z-20">
           <p
             className={`text-[11px] font-mono uppercase tracking-[0.2em] mb-3 lg:mb-5 text-center lg:text-left transition-colors duration-500 ${
               isDarkShade ? 'text-white/60' : 'text-[#10232C]/60'
             }`}
           >
-            Colors
+            Colors · {activeShade.label}
           </p>
 
           <div
             role="radiogroup"
             aria-label="Select Flio Neo body color"
-            className="flex flex-row lg:flex-col justify-center lg:justify-start items-center lg:items-start gap-5 lg:gap-4 px-2 py-2"
+            className="flex flex-row lg:flex-col justify-center lg:justify-start items-center lg:items-start gap-4 sm:gap-5 lg:gap-4 px-2 py-2"
           >
             {SHADES.map((shade) => {
               const isActive = shade.id === activeShadeId;
@@ -399,8 +485,7 @@ export default function FlioNeoPage() {
           </div>
         </div>
 
-        {/* Centered Scooter Stage */}
-        <div className="relative w-full max-w-[960px] h-[400px] sm:h-[520px] lg:h-[620px] mx-auto mt-20 lg:mt-0">
+        <div className="relative w-full max-w-[960px] h-[300px] sm:h-[500px] lg:h-[620px] mx-auto mt-20 lg:mt-0">
           {SHADES.map((shade, idx) => {
             const isActive = shade.id === activeShadeId;
             return (
@@ -425,64 +510,29 @@ export default function FlioNeoPage() {
         </div>
       </section>
 
-      {/* 4. FEATURES (Text cards, no external image files required) */}
-      <section className="w-full py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-white dark:bg-neutral-950">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {FEATURES.map((feature) => (
-            <div
-              key={feature.id}
-              data-feature-card
-              className="rounded-3xl bg-[#F6F9FB] dark:bg-neutral-900 border border-[#10232C]/8 dark:border-white/10 p-7 sm:p-8 flex flex-col"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-[#DCEAF2] dark:bg-[#7AC5E8]/15 text-[#2B6E8C] dark:text-[#7AC5E8] inline-flex items-center justify-center mb-6">
-                <FeatureIcon icon={feature.icon} />
-              </div>
+      {/* 4. FEATURES CHAPTERS — AnimatedContent + SplitText */}
+      <FlioNeoFeatures />
 
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#2B6E8C] dark:text-[#7AC5E8]">
-                {feature.eyebrow}
-              </p>
-              <h3 className="mt-2 text-2xl sm:text-[26px] font-medium tracking-tight leading-[1.16]">
-                {feature.title}
-              </h3>
-
-              <ul className="mt-6 space-y-2.5">
-                {feature.points.map((pt) => (
-                  <li
-                    key={pt}
-                    className="flex items-center gap-2.5 text-sm font-medium text-[#10232C] dark:text-white/90"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-[#DCEAF2] dark:bg-[#7AC5E8]/20 text-[#2B6E8C] dark:text-[#7AC5E8] inline-flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3" />
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. SPECS WITH VARIANTS */}
+      {/* 5. VARIANTS & SPECIFICATIONS */}
       <section
         id="specs"
-        className="w-full py-16 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#10232C] text-white"
+        className="w-full py-14 sm:py-24 px-4 sm:px-10 lg:px-16 bg-white dark:bg-neutral-950 text-[#10232C] dark:text-white border-t border-[#10232C]/8 dark:border-white/10"
       >
-        <div className="w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-8 border-b border-[#10232C]/12 dark:border-white/15">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7AC5E8]">
-                Specs
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#2B6E8C] dark:text-[#7AC5E8]">
+                Variants &amp; Specs
               </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight">
-                Flio Neo · {activeVariant.label}
+              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-tight">
+                Flio Neo
               </h2>
             </div>
 
             <div
               role="tablist"
               aria-label="Select battery variant"
-              className="inline-flex items-center gap-1 rounded-full bg-white/10 p-1 self-start md:self-auto"
+              className="inline-flex items-center gap-1 rounded-full bg-[#EEF5F9] dark:bg-white/10 p-1 self-start sm:self-auto"
             >
               {VARIANTS.map((variant) => {
                 const isSelected = variant.id === activeVariantId;
@@ -493,10 +543,10 @@ export default function FlioNeoPage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveVariantId(variant.id)}
-                    className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
                       isSelected
-                        ? 'bg-[#7AC5E8] text-[#10232C]'
-                        : 'text-white/80 hover:text-white'
+                        ? 'bg-[#10232C] text-white dark:bg-[#7AC5E8] dark:text-[#10232C] shadow-sm'
+                        : 'text-[#10232C]/65 hover:text-[#10232C] dark:text-white/70 dark:hover:text-white'
                     }`}
                   >
                     {variant.label}
@@ -506,68 +556,66 @@ export default function FlioNeoPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 rounded-2xl overflow-hidden border border-white/15">
-            <div className="bg-[#132A35] p-6 sm:p-8">
-              <p className="inline-flex items-center gap-2 text-xs text-white/65">
-                <Zap className="w-3.5 h-3.5 text-[#7AC5E8]" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-7 gap-x-5 py-8 sm:py-10 border-b border-[#10232C]/12 dark:border-white/15">
+            <div>
+              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
                 Range
               </p>
-              <p className="mt-2 text-2xl sm:text-3xl font-semibold">
+              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
                 {activeVariant.range}
               </p>
             </div>
-            <div className="bg-[#132A35] p-6 sm:p-8">
-              <p className="inline-flex items-center gap-2 text-xs text-white/65">
-                <BatteryCharging className="w-3.5 h-3.5 text-[#7AC5E8]" />
-                Battery
-              </p>
-              <p className="mt-2 text-xl sm:text-2xl font-semibold">
-                {activeVariant.battery}
-              </p>
-            </div>
-            <div className="bg-[#132A35] p-6 sm:p-8">
-              <p className="inline-flex items-center gap-2 text-xs text-white/65">
-                <Gauge className="w-3.5 h-3.5 text-[#7AC5E8]" />
+            <div>
+              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
                 Top Speed
               </p>
-              <p className="mt-2 text-2xl sm:text-3xl font-semibold">
+              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
                 {activeVariant.topSpeed}
               </p>
             </div>
-            <div className="bg-[#132A35] p-6 sm:p-8">
-              <p className="inline-flex items-center gap-2 text-xs text-white/65">
-                <Clock className="w-3.5 h-3.5 text-[#7AC5E8]" />
+            <div>
+              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
                 Charge Time
               </p>
-              <p className="mt-2 text-2xl sm:text-3xl font-semibold">
+              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
                 {activeVariant.chargeTime}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
+                Battery
+              </p>
+              <p className="mt-1.5 text-lg sm:text-2xl font-semibold tracking-tight">
+                {activeVariant.battery}
               </p>
             </div>
           </div>
 
-          <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
             {CONSTANT_SPECS.map((spec) => (
               <div
                 key={spec.label}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+                className="py-4 flex items-center justify-between gap-4 border-b border-[#10232C]/10 dark:border-white/10"
               >
-                <span className="text-sm text-white/65">{spec.label}</span>
-                <span className="text-sm sm:text-base font-medium text-white">
+                <span className="text-sm text-[#10232C]/60 dark:text-white/60">
+                  {spec.label}
+                </span>
+                <span className="text-sm font-medium text-right">
                   {spec.value}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs text-white/55">
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-[#10232C]/50 dark:text-white/50">
               *Indicative figures. Confirm final specs and pricing with your
               nearest Ozotec dealer.
             </p>
             <Button
               type="button"
               onClick={() => setTestRideOpen(true)}
-              className="h-11 px-6 rounded-full bg-[#7AC5E8] text-[#10232C] hover:bg-[#9AD4EF] shrink-0 cursor-pointer"
+              className="h-11 px-6 rounded-full bg-[#10232C] text-white hover:bg-[#1B3A48] dark:bg-[#7AC5E8] dark:text-[#10232C] dark:hover:bg-[#9AD4EF] shrink-0 cursor-pointer self-start sm:self-auto"
             >
               Book Test Ride
             </Button>
