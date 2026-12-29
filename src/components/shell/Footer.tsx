@@ -4,6 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Separator } from "./ui/separator";
 
+const OFFICIAL_MODELS = [
+  "Flio Neo",
+  "Flio Pro",
+  "Flio Max",
+  "Bheem Plus Shakthi",
+] as const;
+
 export default function Footer() {
   const [isTestRideOpen, setIsTestRideOpen] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -30,51 +37,51 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-[#1F4532] text-white/80">
-        <div className="max-w-7xl mx-auto px-6 pt-16 pb-14">
+      <footer className="border-t border-black/10 bg-white text-neutral-600">
+        <div className="mx-auto max-w-7xl px-6 pt-16 pb-14">
           {/* Main Footer Layout */}
-          <div className="flex flex-col lg:flex-row justify-between gap-12">
+          <div className="flex flex-col justify-between gap-12 lg:flex-row">
             {/* Brand Column */}
-            <div className="lg:w-5/12 space-y-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="flex flex-col items-center space-y-5 text-center lg:w-5/12 lg:items-start lg:text-left">
               <Link href="/" className="inline-flex items-center">
-                <div className="h-9 px-4 border border-dashed border-white/35 bg-white/5 flex items-center justify-center text-xs font-medium tracking-[0.18em] uppercase text-white/80">
+                <div className="flex h-9 items-center justify-center border border-dashed border-black/25 bg-[#F3F4F6] px-4 text-xs font-medium uppercase tracking-[0.18em] text-black">
                   Ozotec EV Logo
                 </div>
               </Link>
 
-              <h2 className="text-2xl sm:text-[28px] font-normal leading-snug text-white">
+              <h2 className="text-2xl font-normal leading-snug text-black sm:text-[28px]">
                 Innovation to
                 <br />
                 Serve Society
               </h2>
 
-              <p className="text-sm text-white/70">
+              <p className="text-sm text-neutral-500">
                 Electric two-wheelers. Made in India.
               </p>
             </div>
 
             {/* Link Columns: 2 on top, 3rd centered on 2nd row on mobile */}
-            <div className="lg:w-7/12 flex flex-wrap justify-center lg:justify-between gap-x-6 gap-y-10 text-center lg:text-left">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-10 text-center lg:w-7/12 lg:justify-between lg:text-left">
               <div className="w-[45%] lg:w-auto">
-                <h3 className="text-sm font-semibold text-white mb-4">Explore</h3>
+                <h3 className="mb-4 text-sm font-semibold text-black">Explore</h3>
                 <ul className="space-y-3.5 text-sm">
                   <li>
-                    <Link href="/vehicles" className="hover:text-white transition-colors">
+                    <Link href="/vehicles" className="transition-colors hover:text-black">
                       Our vehicles
                     </Link>
                   </li>
                   <li>
-                    <Link href="/pricing" className="hover:text-white transition-colors">
-                      Pricing & configurations
+                    <Link href="/pricing" className="transition-colors hover:text-black">
+                      Pricing &amp; configurations
                     </Link>
                   </li>
                   <li>
-                    <Link href="/compare" className="hover:text-white transition-colors">
+                    <Link href="/compare" className="transition-colors hover:text-black">
                       Compare models
                     </Link>
                   </li>
                   <li>
-                    <Link href="/savings" className="hover:text-white transition-colors">
+                    <Link href="/savings" className="transition-colors hover:text-black">
                       Savings calculator
                     </Link>
                   </li>
@@ -82,7 +89,7 @@ export default function Footer() {
                     <button
                       type="button"
                       onClick={openTestRideModal}
-                      className="hover:text-white transition-colors cursor-pointer"
+                      className="cursor-pointer transition-colors hover:text-black"
                     >
                       Book a test ride
                     </button>
@@ -91,35 +98,35 @@ export default function Footer() {
               </div>
 
               <div className="w-[45%] lg:w-auto">
-                <h3 className="text-sm font-semibold text-white mb-4">Own electric</h3>
+                <h3 className="mb-4 text-sm font-semibold text-black">Own electric</h3>
                 <ul className="space-y-3.5 text-sm">
                   <li>
-                    <Link href="/ownership#charging" className="hover:text-white transition-colors">
-                      Charging & range
+                    <Link href="/ownership#charging" className="transition-colors hover:text-black">
+                      Charging &amp; range
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ownership#warranty" className="hover:text-white transition-colors">
-                      Battery & warranty
+                    <Link href="/ownership#warranty" className="transition-colors hover:text-black">
+                      Battery &amp; warranty
                     </Link>
                   </li>
                   <li>
-                    <Link href="/findozo" className="hover:text-white transition-colors">
+                    <Link href="/findozo" className="transition-colors hover:text-black">
                       Find Ozotec
                     </Link>
                   </li>
                   <li>
-                    <Link href="/support" className="hover:text-white transition-colors">
+                    <Link href="/support" className="transition-colors hover:text-black">
                       Support centre
                     </Link>
                   </li>
                   <li>
-                    <Link href="/faqs" className="hover:text-white transition-colors">
+                    <Link href="/faqs" className="transition-colors hover:text-black">
                       FAQs
                     </Link>
                   </li>
                   <li>
-                    <Link href="/feedback" className="hover:text-white transition-colors">
+                    <Link href="/feedback" className="transition-colors hover:text-black">
                       Feedback
                     </Link>
                   </li>
@@ -127,30 +134,30 @@ export default function Footer() {
               </div>
 
               <div className="w-[45%] lg:w-auto">
-                <h3 className="text-sm font-semibold text-white mb-4">Grow with us</h3>
+                <h3 className="mb-4 text-sm font-semibold text-black">Grow with us</h3>
                 <ul className="space-y-3.5 text-sm">
                   <li>
-                    <Link href="/about" className="hover:text-white transition-colors">
+                    <Link href="/about" className="transition-colors hover:text-black">
                       About Ozotec
                     </Link>
                   </li>
                   <li>
-                    <Link href="/partner#partnerships" className="hover:text-white transition-colors">
+                    <Link href="/partner#partnerships" className="transition-colors hover:text-black">
                       Dealerships
                     </Link>
                   </li>
                   <li>
-                    <Link href="/partner#fleets" className="hover:text-white transition-colors">
+                    <Link href="/partner#fleets" className="transition-colors hover:text-black">
                       Fleet solutions
                     </Link>
                   </li>
                   <li>
-                    <a href="mailto:support@ozotecev.com" className="hover:text-white transition-colors">
+                    <a href="mailto:support@ozotecev.com" className="transition-colors hover:text-black">
                       support@ozotecev.com
                     </a>
                   </li>
                   <li>
-                    <a href="tel:+919943755556" className="hover:text-white transition-colors">
+                    <a href="tel:+919943755556" className="transition-colors hover:text-black">
                       +91 99437 55556
                     </a>
                   </li>
@@ -160,16 +167,16 @@ export default function Footer() {
           </div>
 
           {/* Bottom Divider & Legal Bar */}
-          <Separator className="mt-14 mb-8 bg-white/15" />
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-white/70 text-center lg:text-left">
+          <Separator className="mt-14 mb-8 bg-black/10" />
+          <div className="flex flex-col items-center justify-between gap-5 text-center text-xs text-neutral-500 lg:flex-row lg:text-left">
             <p>© 2026 Ozotec Automobile Private Limited.</p>
 
             <div className="flex flex-wrap items-center justify-center gap-6">
-              <Link href="/privacy" className="hover:text-white transition-colors">
+              <Link href="/privacy" className="transition-colors hover:text-black">
                 Privacy notice
               </Link>
-              <Link href="/support" className="hover:text-white transition-colors">
-                Contact & support
+              <Link href="/support" className="transition-colors hover:text-black">
+                Contact &amp; support
               </Link>
             </div>
           </div>
@@ -179,14 +186,14 @@ export default function Footer() {
       {/* Centered Book a Test Ride Modal */}
       {isTestRideOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D2823]/45 p-4 backdrop-blur-[3px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="footer-test-ride-title"
           onClick={closeTestRideModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top-Right Close Button */}
@@ -194,7 +201,7 @@ export default function Footer() {
               type="button"
               onClick={closeTestRideModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#F4F6F1] text-[#1D2823] transition hover:bg-[#E7ECE2]"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F3F4F6] text-black transition hover:bg-black hover:text-white"
             >
               <svg
                 className="h-5 w-5"
@@ -213,23 +220,23 @@ export default function Footer() {
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
               {/* Eyebrow & Heading */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#5C6955]">
-                EXPLORE THE EXPERIENCE
+              <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+                Explore the experience
               </span>
               <h2
                 id="footer-test-ride-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#1D2823] sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-black sm:text-[28px]"
               >
                 Book a test ride
               </h2>
-              <p className="mb-5 text-[14px] text-[#5C6955]">
+              <p className="mb-5 text-[14px] text-neutral-600">
                 Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
               {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] bg-[#F3F7EC] px-4 py-3.5 text-[13.5px] leading-[1.5] text-[#4B5849]">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-black/10 bg-[#F3F4F6] px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6955]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -259,15 +266,15 @@ export default function Footer() {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F3B2B] text-white"
-                            : "border border-[#D5DDD1] bg-[#F4F6F1] text-[#5C6955]"
+                            ? "bg-black text-white"
+                            : "border border-black/15 bg-[#F3F4F6] text-neutral-500"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive ? "text-[#1F3B2B]" : "text-[#6D796B]"
+                          isActive ? "text-black" : "text-neutral-500"
                         }`}
                       >
                         {s.label}
@@ -280,7 +287,7 @@ export default function Footer() {
               {/* Confirmation Screen */}
               {submitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] text-[#1F3B2B]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#F3F4F6] text-black">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -291,16 +298,16 @@ export default function Footer() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-[#1D2823]">
+                  <h3 className="mb-2 text-[22px] font-semibold text-black">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-[#5C6955]">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600">
                     No personal details were saved or sent because this form is in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeTestRideModal}
-                    className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#162C20]"
+                    className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800"
                   >
                     Done
                   </button>
@@ -323,7 +330,7 @@ export default function Footer() {
                       <div>
                         <label
                           htmlFor="footer-tr-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -332,16 +339,17 @@ export default function Footer() {
                             id="footer-tr-vehicle"
                             value={form.vehicle}
                             onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] bg-white px-4 py-3.5 pr-10 text-[15px] text-[#1D2823] outline-none ring-1 ring-[#4B634E]/20 transition focus:border-[#1F3B2B]"
+                            className="w-full appearance-none rounded-2xl border border-black/15 bg-white px-4 py-3.5 pr-10 text-[15px] text-black outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                           >
                             <option value="Help me choose">Help me choose</option>
-                            <option value="Flio">Flio</option>
-                            <option value="Flio Pro">Flio Pro</option>
-                            <option value="Bheem">Bheem</option>
-                            <option value="Bheem Lite">Bheem Lite</option>
+                            {OFFICIAL_MODELS.map((model) => (
+                              <option key={model} value={model}>
+                                {model}
+                              </option>
+                            ))}
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-[#5C6955]"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -355,7 +363,7 @@ export default function Footer() {
                       <div>
                         <label
                           htmlFor="footer-tr-pin"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Your PIN code *
                         </label>
@@ -371,9 +379,9 @@ export default function Footer() {
                             setForm({ ...form, pinCode: e.target.value.replace(/\D/g, "") })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3.5 text-[15px] text-black placeholder-neutral-400 outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-500">
                           Helps us connect you with the right team.
                         </p>
                       </div>
@@ -381,19 +389,19 @@ export default function Footer() {
                       <div>
                         <label
                           htmlFor="footer-tr-date"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Preferred date{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-400">optional</span>
                         </label>
                         <input
                           id="footer-tr-date"
                           type="date"
                           value={form.preferredDate}
                           onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3.5 text-[15px] text-black outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                         />
-                        <p className="mt-2 text-[12.5px] text-[#5C6955]">
+                        <p className="mt-2 text-[12.5px] text-neutral-500">
                           Your preferred date is a request, subject to availability.
                         </p>
                       </div>
@@ -406,7 +414,7 @@ export default function Footer() {
                       <div>
                         <label
                           htmlFor="footer-tr-name"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Full name *
                         </label>
@@ -417,14 +425,14 @@ export default function Footer() {
                           value={form.fullName}
                           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3.5 text-[15px] text-black placeholder-neutral-400 outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="footer-tr-phone"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Phone number *
                         </label>
@@ -435,17 +443,17 @@ export default function Footer() {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3.5 text-[15px] text-black placeholder-neutral-400 outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="footer-tr-email"
-                          className="mb-2 block text-[14px] font-medium text-[#1D2823]"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Email address{" "}
-                          <span className="font-normal text-[#6D796B]">optional</span>
+                          <span className="font-normal text-neutral-400">optional</span>
                         </label>
                         <input
                           id="footer-tr-email"
@@ -453,7 +461,7 @@ export default function Footer() {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] bg-white px-4 py-3.5 text-[15px] text-[#1D2823] placeholder-[#8A9585] outline-none transition focus:border-[#1F3B2B]"
+                          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3.5 text-[15px] text-black placeholder-neutral-400 outline-none transition focus:border-black focus:ring-1 focus:ring-black"
                         />
                       </div>
                     </div>
@@ -461,28 +469,28 @@ export default function Footer() {
 
                   {/* Step 3: Review */}
                   {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] bg-[#F8FAF7] p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Vehicle</span>
-                        <span className="font-medium text-[#1D2823]">{form.vehicle}</span>
+                    <div className="space-y-4 rounded-2xl border border-black/10 bg-[#F3F4F6] p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-500">Vehicle</span>
+                        <span className="font-medium text-black">{form.vehicle}</span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">PIN code</span>
-                        <span className="font-medium text-[#1D2823]">{form.pinCode || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-500">PIN code</span>
+                        <span className="font-medium text-black">{form.pinCode || "—"}</span>
                       </div>
                       {form.preferredDate && (
-                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                          <span className="text-[#5C6955]">Preferred date</span>
-                          <span className="font-medium text-[#1D2823]">{form.preferredDate}</span>
+                        <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                          <span className="text-neutral-500">Preferred date</span>
+                          <span className="font-medium text-black">{form.preferredDate}</span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] pb-3">
-                        <span className="text-[#5C6955]">Name</span>
-                        <span className="font-medium text-[#1D2823]">{form.fullName || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-500">Name</span>
+                        <span className="font-medium text-black">{form.fullName || "—"}</span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-[#5C6955]">Phone</span>
-                        <span className="font-medium text-[#1D2823]">{form.phone || "—"}</span>
+                        <span className="text-neutral-500">Phone</span>
+                        <span className="font-medium text-black">{form.phone || "—"}</span>
                       </div>
                     </div>
                   )}
@@ -494,19 +502,19 @@ export default function Footer() {
                         <button
                           type="button"
                           onClick={() => setStep((prev) => (prev - 1) as 1 | 2 | 3)}
-                          className="rounded-full border border-[#DCE2D8] bg-white px-6 py-3.5 text-[14px] font-semibold text-[#1D2823] transition hover:border-[#234C32] hover:bg-[#F7F9F5]"
+                          className="cursor-pointer rounded-full border border-black/15 bg-white px-6 py-3.5 text-[14px] font-semibold text-black transition hover:border-black hover:bg-[#F3F4F6]"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full rounded-full bg-[#1F3B2B] px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-[#162C20]"
+                        className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-neutral-800"
                       >
                         {step === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-[#5C6955]">
+                    <p className="mt-4 text-center text-[12px] text-neutral-500">
                       Preview only · No personal details are saved
                     </p>
                   </div>

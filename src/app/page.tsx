@@ -6,7 +6,6 @@ import Link from 'next/link';
 import TestRideModal from '@/components/test-ride/TestRideModal';
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
-import HomeHero from './_components/HomeHero';
 import CompareDock from './_components/CompareDock';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import SplitText from '@/components/reactbits/SplitText';
@@ -21,148 +20,97 @@ import {
   Info,
   Fuel,
   RotateCcw,
+  ArrowUpRight,
 } from 'lucide-react';
-import { Button } from '@/components/shell/ui/button';
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-const MODELS = [
-  {
-    id: 'bheem',
-    name: 'Bheem',
-    subtitle: 'All-Terrain Moped',
-    slug: 'bheem',
-    description:
-      'From the morning commute to the next big opportunity. Find an Ozotec that moves with your life.',
-    pngLabel: 'Bheem • Transparent PNG Cutout',
-  },
-  {
-    id: 'flio-pro',
-    name: 'Flio Pro',
-    subtitle: 'Performance Scooter',
-    slug: 'flio-pro',
-    description:
-      'Built for brisk urban commutes with upgraded torque, dual disc brakes, and connected ride modes.',
-    pngLabel: 'Flio Pro • Transparent PNG Cutout',
-  },
+interface OfficialVehicle {
+  id: string;
+  name: string;
+  subtitle: string;
+  slug: string;
+  category: 'scooter' | 'moped';
+  badge: string;
+  tagline: string;
+  description: string;
+  idcRange: string;
+  topSpeed: string;
+  heroBg: string;
+  swatches: { name: string; hex: string }[];
+}
+
+const OFFICIAL_VEHICLES: OfficialVehicle[] = [
   {
     id: 'flio-neo',
     name: 'Flio Neo',
     subtitle: 'Everyday Scooter',
     slug: 'flio-neo',
+    category: 'scooter',
+    badge: 'SCOOTER',
+    tagline: 'A fresh take on the familiar.',
     description:
       'Lightweight, approachable electric scooter blending classic proportions with silent city agility.',
-    pngLabel: 'Flio Neo • Transparent PNG Cutout',
-  },
-  {
-    id: 'flio-max',
-    name: 'Flio Max',
-    subtitle: 'Long-Range Scooter',
-    slug: 'flio-max',
-    description:
-      'Extended battery capacity and plush ergonomics engineered for longer daily routes without range anxiety.',
-    pngLabel: 'Flio Max • Transparent PNG Cutout',
-  },
-  {
-    id: 'bheem-2',
-    name: 'Bheem 2',
-    subtitle: 'Utility Moped',
-    slug: 'bheem-2',
-    description:
-      'Purpose-built multi-utility electric moped with modular cargo deck and rugged tubular frame.',
-    pngLabel: 'Bheem 2 • Transparent PNG Cutout',
-  },
-];
-
-type VehicleCategory = 'all' | 'everyday' | 'utility';
-
-interface ShowcaseVehicle {
-  id: string;
-  name: string;
-  slug: string;
-  category: 'everyday' | 'utility';
-  badge: string;
-  watermark: string;
-  tagline: string;
-  idcRange: string;
-  topSpeed: string;
-  swatches: { name: string; hex: string }[];
-}
-
-const SHOWCASE_VEHICLES: ShowcaseVehicle[] = [
-  {
-    id: 'flio-max',
-    name: 'Flio Max',
-    slug: 'flio-max',
-    category: 'everyday',
-    badge: 'EVERYDAY ELECTRIC',
-    watermark: 'FLIO',
-    tagline: 'More room for everyday life.',
-    idcRange: '50–300 km',
-    topSpeed: 'Up to 55 km/h',
-    swatches: [
-      { name: 'Pearl White', hex: '#E6E7E4' },
-      { name: 'Forest Green', hex: '#1F4532' },
-    ],
-  },
-  {
-    id: 'flio-pro',
-    name: 'Flio Pro',
-    slug: 'flio-pro',
-    category: 'everyday',
-    badge: 'EVERYDAY ELECTRIC',
-    watermark: 'FLIO',
-    tagline: 'Your everyday, electrified.',
-    idcRange: '50–300 km',
-    topSpeed: '25 / 55 km/h',
-    swatches: [
-      { name: 'Arctic White', hex: '#E8E9E6' },
-      { name: 'Slate Grey', hex: '#6E7175' },
-    ],
-  },
-  {
-    id: 'flio-neo',
-    name: 'Flio Neo',
-    slug: 'flio-neo',
-    category: 'everyday',
-    badge: 'EVERYDAY ELECTRIC',
-    watermark: 'FLIO',
-    tagline: 'A fresh take on the familiar.',
     idcRange: 'Confirm with dealer',
     topSpeed: 'Confirm with dealer',
+    heroBg: '#DCE3EA',
     swatches: [
       { name: 'Graphite Grey', hex: '#696A6E' },
       { name: 'Mist Silver', hex: '#D4D7D3' },
     ],
   },
   {
-    id: 'bheem',
-    name: 'Bheem',
-    slug: 'bheem',
-    category: 'utility',
-    badge: 'UTILITY ELECTRIC',
-    watermark: 'BHEEM',
-    tagline: 'Built to carry your daily hustle.',
-    idcRange: '100–510 km',
-    topSpeed: 'Up to 65 km/h',
+    id: 'flio-pro',
+    name: 'Flio Pro',
+    subtitle: 'Performance Scooter',
+    slug: 'flio-pro',
+    category: 'scooter',
+    badge: 'SCOOTER',
+    tagline: 'Your everyday, electrified.',
+    description:
+      'Built for brisk urban commutes with upgraded torque, dual disc brakes, and connected ride modes.',
+    idcRange: '50–300 km',
+    topSpeed: '25 / 55 km/h',
+    heroBg: '#DCDCDC',
     swatches: [
-      { name: 'Sage Olive', hex: '#5A6B5C' },
-      { name: 'Industrial Yellow', hex: '#D9A72E' },
+      { name: 'Arctic White', hex: '#E8E9E6' },
+      { name: 'Slate Grey', hex: '#6E7175' },
     ],
   },
   {
-    id: 'bheem-2',
-    name: 'Bheem 2',
-    slug: 'bheem-2',
-    category: 'utility',
-    badge: 'UTILITY ELECTRIC',
-    watermark: 'BHEEM',
-    tagline: 'Heavy-duty utility, zero emissions.',
-    idcRange: 'Confirm with dealer',
-    topSpeed: 'Confirm with dealer',
+    id: 'flio-max',
+    name: 'Flio Max',
+    subtitle: 'Long-Range Scooter',
+    slug: 'flio-max',
+    category: 'scooter',
+    badge: 'SCOOTER',
+    tagline: 'More room for everyday life.',
+    description:
+      'Extended battery capacity and plush ergonomics engineered for longer daily routes without range anxiety.',
+    idcRange: '50–300 km',
+    topSpeed: 'Up to 55 km/h',
+    heroBg: '#E3E5E8',
     swatches: [
-      { name: 'Matte Charcoal', hex: '#3B3E3C' },
+      { name: 'Pearl White', hex: '#E6E7E4' },
+      { name: 'Glossy Charcoal', hex: '#262626' },
+    ],
+  },
+  {
+    id: 'bheem-plus-shakthi',
+    name: 'Bheem Plus Shakthi',
+    subtitle: 'Heavy-Duty Utility Moped',
+    slug: 'bheem-plus-shakthi',
+    category: 'moped',
+    badge: 'MOPED',
+    tagline: 'Heavy-duty utility, zero emissions.',
+    description:
+      'Purpose-built multi-utility electric moped with modular cargo capacity and a rugged tubular frame.',
+    idcRange: '100–510 km',
+    topSpeed: 'Up to 65 km/h',
+    heroBg: '#E1E1DC',
+    swatches: [
+      { name: 'Matte Charcoal', hex: '#27272A' },
       { name: 'Cloud White', hex: '#E6E7E4' },
     ],
   },
@@ -215,12 +163,7 @@ const DEFAULT_ASSUMPTIONS = {
 export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [testRideOpen, setTestRideOpen] = useState(false);
-
-  const [selectedCategory, setSelectedCategory] =
-    useState<VehicleCategory>('all');
-  const [activeSwatches, setActiveSwatches] = useState<Record<string, number>>(
-    {}
-  );
+  const [activeSwatches, setActiveSwatches] = useState<Record<string, number>>({});
   const [compareList, setCompareList] = useState<string[]>([]);
 
   const storySectionRef = useRef<HTMLElement>(null);
@@ -234,21 +177,16 @@ export default function HomePage() {
   const [dailyKm, setDailyKm] = useState(15);
   const [showAssumptions, setShowAssumptions] = useState(false);
   const [ridingDays, setRidingDays] = useState(DEFAULT_ASSUMPTIONS.ridingDays);
-  const [petrolPrice, setPetrolPrice] = useState(
-    DEFAULT_ASSUMPTIONS.petrolPrice
-  );
-  const [petrolMileage, setPetrolMileage] = useState(
-    DEFAULT_ASSUMPTIONS.petrolMileage
-  );
-  const [electricityTariff, setElectricityTariff] = useState(
-    DEFAULT_ASSUMPTIONS.electricityTariff
-  );
-  const [evConsumption, setEvConsumption] = useState(
-    DEFAULT_ASSUMPTIONS.evConsumption
-  );
+  const [petrolPrice, setPetrolPrice] = useState(DEFAULT_ASSUMPTIONS.petrolPrice);
+  const [petrolMileage, setPetrolMileage] = useState(DEFAULT_ASSUMPTIONS.petrolMileage);
+  const [electricityTariff, setElectricityTariff] = useState(DEFAULT_ASSUMPTIONS.electricityTariff);
+  const [evConsumption, setEvConsumption] = useState(DEFAULT_ASSUMPTIONS.evConsumption);
 
-  const total = MODELS.length;
-  const active = MODELS[activeIndex];
+  const total = OFFICIAL_VEHICLES.length;
+  const active = OFFICIAL_VEHICLES[activeIndex];
+
+  const scooters = OFFICIAL_VEHICLES.filter((v) => v.category === 'scooter');
+  const moped = OFFICIAL_VEHICLES.find((v) => v.category === 'moped')!;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -260,38 +198,29 @@ export default function HomePage() {
   useEffect(() => {
     const section = storySectionRef.current;
     if (!section) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setStoryInView(true);
-        }
+        if (entry.isIntersecting) setStoryInView(true);
       },
       { threshold: 0.1 }
     );
-
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     let ticking = false;
-
     const updateProgressFromScroll = () => {
       const container = storyContainerRef.current;
       if (!container) return;
-
       const rect = container.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
         setStoryInView(true);
       }
-
       const scrollableDistance = rect.height - window.innerHeight;
       if (scrollableDistance <= 0) return;
-
       const scrolled = -rect.top;
-      const clamped = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-      setStoryProgress(clamped);
+      setStoryProgress(Math.max(0, Math.min(1, scrolled / scrollableDistance)));
     };
 
     const handleScroll = () => {
@@ -307,7 +236,6 @@ export default function HomePage() {
     updateProgressFromScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
@@ -322,7 +250,6 @@ export default function HomePage() {
   useIsomorphicLayoutEffect(() => {
     const container = storyRightRef.current;
     if (!container || !storyInView) return;
-
     const items = container.querySelectorAll(
       `[data-pillar-index="${activePillar}"] [data-pillar-item]`
     );
@@ -331,12 +258,7 @@ export default function HomePage() {
     const reduce =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     if (reduce) {
-      gsap.set(items, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        clearProps: 'filter,transform',
-      });
+      gsap.set(items, { opacity: 1, y: 0, scale: 1 });
       prevPillarRef.current = activePillar;
       return;
     }
@@ -350,21 +272,14 @@ export default function HomePage() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         items,
-        {
-          opacity: 0,
-          y: 44 * dir,
-          scale: 0.92,
-          filter: 'blur(4px)',
-        },
+        { opacity: 0, y: 36 * dir },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
-          duration: 0.55,
-          stagger: 0.06,
-          ease: 'back.out(1.25)',
-          clearProps: 'filter,transform',
+          duration: 0.5,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform',
         }
       );
     }, container);
@@ -375,12 +290,9 @@ export default function HomePage() {
   const scrollToPillar = (index: number) => {
     const container = storyContainerRef.current;
     if (!container) return;
-
-    const containerTop =
-      container.getBoundingClientRect().top + window.scrollY;
+    const containerTop = container.getBoundingClientRect().top + window.scrollY;
     const scrollableDistance = container.offsetHeight - window.innerHeight;
     if (scrollableDistance <= 0) return;
-
     const targetRatio = (index + 0.5) / ELECTRIC_PILLARS.length;
     window.scrollTo({
       top: containerTop + scrollableDistance * targetRatio,
@@ -407,27 +319,12 @@ export default function HomePage() {
   const yearlySavings = Math.round(monthlySavings * 12);
 
   const maxMonthlyCost = Math.max(monthlyPetrolCost, monthlyElectricCost, 1);
-  const petrolBarPct = Math.min(
-    100,
-    Math.round((monthlyPetrolCost / maxMonthlyCost) * 100)
-  );
+  const petrolBarPct = Math.min(100, Math.round((monthlyPetrolCost / maxMonthlyCost) * 100));
   const electricBarPct = Math.max(
     4,
     Math.min(100, Math.round((monthlyElectricCost / maxMonthlyCost) * 100))
   );
   const sliderFillPct = ((dailyKm - 10) / (150 - 10)) * 100;
-
-  const scooterVehicles = SHOWCASE_VEHICLES.filter(
-    (v) => v.category === 'everyday'
-  );
-  const utilityVehicles = SHOWCASE_VEHICLES.filter(
-    (v) => v.category === 'utility'
-  );
-
-  const filteredVehicles =
-    selectedCategory === 'all'
-      ? SHOWCASE_VEHICLES
-      : SHOWCASE_VEHICLES.filter((v) => v.category === selectedCategory);
 
   const toggleCompare = (slug: string) => {
     setCompareList((prev) => {
@@ -437,14 +334,14 @@ export default function HomePage() {
     });
   };
 
-  const compareDockItems = SHOWCASE_VEHICLES.filter((v) =>
+  const compareDockItems = OFFICIAL_VEHICLES.filter((v) =>
     compareList.includes(v.slug)
   ).map((v) => ({
     slug: v.slug,
     name: v.name,
   }));
 
-  const renderShowcaseCard = (vehicle: ShowcaseVehicle) => {
+  const renderVehicleCard = (vehicle: OfficialVehicle) => {
     const selectedSwatchIdx = activeSwatches[vehicle.id] ?? 0;
     const currentSwatch = vehicle.swatches[selectedSwatchIdx];
     const isCompared = compareList.includes(vehicle.slug);
@@ -452,53 +349,221 @@ export default function HomePage() {
     return (
       <article
         key={vehicle.id}
-        className="group min-w-0 shrink-0 w-[80vw] max-w-[300px] snap-start md:w-auto md:max-w-none rounded-[22px] border border-[#E4EAE1] dark:border-2 dark:border-white/30 bg-white dark:bg-black overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-md"
+        className="group flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-black/10 bg-[#F3F4F6] p-5 transition-colors hover:border-black/25 sm:p-6 md:w-auto md:max-w-none"
       >
-        {/* Full upper section image stage */}
-        <div className="relative h-52 sm:h-60 md:h-64 w-full bg-[#F3F5F1] dark:bg-neutral-950 overflow-hidden">
-          <div className="w-full h-full border-b border-[#1F4532]/25 dark:border-b-2 dark:border-[#52B788]/50 bg-[#F3F5F1] dark:bg-neutral-950 flex flex-col items-center justify-center text-center px-4 transition-transform duration-300 group-hover:scale-[1.03]">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#52B788]">
-              {vehicle.name} Image
-            </span>
-            {currentSwatch && (
-              <span className="mt-1 text-[11px] text-neutral-500 dark:text-white">
-                {currentSwatch.name}
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Card body */}
-        <div className="p-4 sm:p-5 flex-1 flex flex-col">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-lg sm:text-xl font-medium tracking-tight text-neutral-950 dark:text-white truncate">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+              {vehicle.badge}
+            </p>
+            <h3 className="mt-1 truncate text-2xl font-medium tracking-[-0.02em] text-black">
               {vehicle.name}
             </h3>
+            <p className="mt-0.5 text-sm text-neutral-600">{vehicle.tagline}</p>
+          </div>
+          <Link
+            href={`/vehicles/${vehicle.slug}`}
+            aria-label={`Explore ${vehicle.name}`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-            <div className="flex items-center gap-1 shrink-0">
-              {vehicle.swatches.map((swatch, sIdx) => {
-                const isSwatchActive = selectedSwatchIdx === sIdx;
+        {/* Pure white image stage */}
+        <div className="relative mt-5 flex h-52 w-full flex-col items-center justify-center rounded-2xl bg-white p-4 text-center sm:h-56">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-black">
+            {vehicle.name} Image
+          </span>
+          {currentSwatch && (
+            <span className="mt-1 text-[11px] text-neutral-500">
+              {currentSwatch.name}
+            </span>
+          )}
+        </div>
+
+        {/* Swatches */}
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5">
+            {vehicle.swatches.map((swatch, sIdx) => {
+              const isSwatchActive = selectedSwatchIdx === sIdx;
+              return (
+                <button
+                  key={swatch.name}
+                  type="button"
+                  onClick={() =>
+                    setActiveSwatches((prev) => ({
+                      ...prev,
+                      [vehicle.id]: sIdx,
+                    }))
+                  }
+                  aria-label={`${vehicle.name} in ${swatch.name}`}
+                  title={swatch.name}
+                  className={`flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-all ${
+                    isSwatchActive
+                      ? 'ring-1 ring-black ring-offset-2 ring-offset-[#F3F4F6]'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <span
+                    style={{ backgroundColor: swatch.hex }}
+                    className="h-3.5 w-3.5 rounded-full border border-black/15"
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 text-xs text-neutral-600 hover:text-black">
+            <input
+              type="checkbox"
+              checked={isCompared}
+              onChange={() => toggleCompare(vehicle.slug)}
+              className="h-3.5 w-3.5 cursor-pointer rounded border-black/25 accent-black"
+            />
+            <span>Compare</span>
+          </label>
+        </div>
+
+        {/* Horizontal spec strip */}
+        <div className="mt-4 flex items-center justify-between border-t border-black/10 pt-4 text-xs font-medium text-neutral-700">
+          <span className="inline-flex items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-black" />
+            <span>Range: {vehicle.idcRange}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Gauge className="h-3.5 w-3.5 text-black" />
+            <span>{vehicle.topSpeed}</span>
+          </span>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <Link
+            href={`/vehicles/${vehicle.slug}`}
+            className="inline-flex h-10 items-center justify-center rounded-full bg-black px-5 text-xs font-semibold text-white transition hover:bg-neutral-800"
+          >
+            Explore {vehicle.name}
+          </Link>
+          <Link
+            href={`/pricing?model=${vehicle.slug}`}
+            className="text-xs font-medium text-neutral-700 underline underline-offset-4 hover:text-black"
+          >
+            Pricing
+          </Link>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <div className="w-full overflow-x-clip bg-white text-black">
+      {/* =====================================================================
+          SECTION 1: SKOT-STYLE CUTOUT HERO BANNER
+         ===================================================================== */}
+      <section className="w-full bg-white px-4 pt-6 pb-10 sm:px-6 sm:pt-8 lg:px-8">
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Headline */}
+          <div>
+            <h1 className="text-[42px] font-medium leading-[1.03] tracking-[-0.035em] text-black sm:text-[62px] lg:text-[74px]">
+              <span className="flex flex-wrap items-center gap-3">
+                <span>Silent fast</span>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black text-white sm:h-12 sm:w-12">
+                  <Zap className="h-5 w-5 fill-white sm:h-6 sm:w-6" />
+                </span>
+              </span>
+              <span className="block">electric Rides</span>
+            </h1>
+          </div>
+
+          {/* Dynamic Colored Stage with True Carved White Corner Cutout */}
+          <div
+            style={{ backgroundColor: active.heroBg }}
+            className="relative mt-6 min-h-[420px] rounded-[32px] transition-colors duration-700 ease-out sm:mt-8 sm:min-h-[480px] lg:min-h-[540px]"
+          >
+            {/* Subtle watermark behind vehicle */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center text-[18vw] font-semibold uppercase leading-none tracking-[-0.05em] text-black/[0.04] lg:text-[180px]"
+            >
+              {active.category === 'moped' ? 'BHEEM' : 'FLIO'}
+            </span>
+
+            {/* Center Vehicle PNG Cutout Stage */}
+            <div className="relative z-10 flex h-[280px] w-full items-center justify-center px-6 pt-6 sm:h-[440px] lg:h-[500px]">
+              <div className="flex h-full w-full max-w-3xl flex-col items-center justify-center text-center">
+                {/* Replace this placeholder with your <Image src={active.image} ... /> */}
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black/70">
+                  {active.name}
+                </span>
+                <span className="mt-1 text-xs text-black/50">
+                  Transparent PNG Cutout Stage
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom-Left Seamless Carved White Cutout (with inverted concave corners) */}
+            <div className="relative z-20 rounded-tr-[32px] bg-white pt-6 pr-6 pb-2 sm:absolute sm:bottom-0 sm:left-0 sm:w-[300px] sm:pt-7 sm:pr-7 sm:pb-4">
+              {/* Top concave fillet curve */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 32"
+                className="pointer-events-none absolute -top-8 left-0 hidden h-8 w-8 text-white sm:block"
+              >
+                <path d="M0,0 L0,32 L32,32 A32,32 0 0,1 0,0 Z" fill="currentColor" />
+              </svg>
+
+              {/* Right concave fillet curve */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 32"
+                className="pointer-events-none absolute right-[-32px] bottom-0 hidden h-8 w-8 text-white sm:block"
+              >
+                <path d="M0,0 L0,32 L32,32 A32,32 0 0,1 0,0 Z" fill="currentColor" />
+              </svg>
+
+              <p className="text-3xl font-medium tracking-[-0.03em] text-black sm:text-[34px]">
+                {active.name}
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-neutral-500">
+                {active.subtitle}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-neutral-600">
+                {active.description}
+              </p>
+              <div className="mt-4 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setTestRideOpen(true)}
+                  className="inline-flex h-9 cursor-pointer items-center justify-center rounded-full bg-black px-4 text-xs font-semibold text-white transition hover:bg-neutral-800"
+                >
+                  Book Test Ride
+                </button>
+                <Link
+                  href={`/vehicles/${active.slug}`}
+                  className="text-xs font-medium text-black underline underline-offset-4 hover:opacity-70"
+                >
+                  Explore
+                </Link>
+              </div>
+            </div>
+
+            {/* Sliding Line Progress Indicator */}
+            <div className="relative z-20 flex items-center gap-2 px-6 pt-4 pb-6 sm:absolute sm:right-8 sm:bottom-6 sm:left-[324px] sm:p-0">
+              {OFFICIAL_VEHICLES.map((model, idx) => {
+                const isCurrent = idx === activeIndex;
                 return (
                   <button
-                    key={swatch.name}
+                    key={model.id}
                     type="button"
-                    onClick={() =>
-                      setActiveSwatches((prev) => ({
-                        ...prev,
-                        [vehicle.id]: sIdx,
-                      }))
-                    }
-                    aria-label={`${vehicle.name} in ${swatch.name}`}
-                    title={swatch.name}
-                    className={`w-4.5 h-4.5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                      isSwatchActive
-                        ? 'ring-1 ring-neutral-400 dark:ring-white ring-offset-1 dark:ring-offset-black'
-                        : 'opacity-70 hover:opacity-100'
-                    }`}
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show ${model.name}`}
+                    className="group relative h-6 flex-1 cursor-pointer overflow-hidden"
                   >
+                    <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-black/15 transition-colors group-hover:bg-black/30" />
                     <span
-                      style={{ backgroundColor: swatch.hex }}
-                      className="w-3.5 h-3.5 rounded-full border border-black/15 dark:border-white/30"
+                      className={`absolute top-1/2 left-0 h-[2px] -translate-y-1/2 rounded-full bg-black transition-all duration-500 ease-out ${
+                        isCurrent ? 'w-full' : 'w-0'
+                      }`}
                     />
                   </button>
                 );
@@ -506,318 +571,221 @@ export default function HomePage() {
             </div>
           </div>
 
-          <p className="mt-1 text-xs sm:text-[13px] text-neutral-500 dark:text-white">
-            {vehicle.tagline}
-          </p>
-
-          <div className="mt-3.5 mb-4 grid grid-cols-2 gap-3">
-            <div>
-              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500 dark:text-white">
-                <Zap className="w-3 h-3 text-neutral-500 dark:text-white shrink-0" />
-                <span>IDC range*</span>
-              </p>
-              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white">
-                {vehicle.idcRange}
-              </p>
-            </div>
-
-            <div>
-              <p className="inline-flex items-center gap-1 text-[11px] text-neutral-500 dark:text-white">
-                <Gauge className="w-3 h-3 text-neutral-500 dark:text-white shrink-0" />
-                <span>Top speed*</span>
-              </p>
-              <p className="mt-0.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white">
-                {vehicle.topSpeed}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-auto pt-3.5 border-t border-[#E4EAE1] dark:border-white/25">
-            <Link
-              href={`/pricing?model=${vehicle.slug}`}
-              className="inline-block text-xs font-medium text-neutral-700 dark:text-white underline underline-offset-4 decoration-neutral-400 dark:decoration-white/60 hover:text-[#52B788] dark:hover:text-[#52B788] hover:decoration-[#52B788] dark:hover:decoration-[#52B788] transition-colors"
-            >
-              View pricing &amp; configurations
-            </Link>
-
-            <div className="mt-3.5 flex items-center justify-between gap-2.5">
-              <Button
-                variant="default"
-                className="h-9 px-4 rounded-full text-xs font-medium justify-center whitespace-nowrap"
-                render={<Link href={`/vehicles/${vehicle.slug}`} />}
-              >
-                Explore {vehicle.name}
-              </Button>
-
-              <label className="inline-flex items-center gap-1.5 text-xs text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788] cursor-pointer select-none shrink-0">
-                <input
-                  type="checkbox"
-                  checked={isCompared}
-                  onChange={() => toggleCompare(vehicle.slug)}
-                  className="w-3.5 h-3.5 rounded border-neutral-300 dark:border-white/40 accent-[#1F4532] cursor-pointer"
-                />
-                <span>Compare</span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </article>
-    );
-  };
-
-  return (
-    <div className="w-full bg-white text-neutral-950 dark:bg-neutral-950 dark:text-white overflow-x-clip transition-colors duration-200">
-      <HomeHero
-        models={MODELS}
-        specs={SHOWCASE_VEHICLES}
-        activeIndex={activeIndex}
-        onSelect={setActiveIndex}
-        onBook={() => setTestRideOpen(true)}
-      />
-
-      {/* =====================================================================
-          SECTION 2: MEET YOUR EVERYDAY COMPANION
-         ===================================================================== */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 sm:pb-24">
-        <div className="w-full max-w-[1440px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
-                Meet your everyday companion
-              </p>
-              <SplitText
-                text="A ride for your kind of life."
-                tag="h2"
-                effect="rise"
-                splitType="words"
-                delay={55}
-                duration={0.75}
-                rootMargin="0px"
-                textAlign="left"
-                className="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
-              />
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filter vehicles by category"
-              className="shrink-0 self-start md:self-auto inline-flex items-center gap-1 rounded-full bg-[#F4F6F2] dark:bg-[#131D18] border border-[#E3E9E0] dark:border-white/20 p-1"
-            >
-              {(
-                [
-                  { key: 'all', label: 'All vehicles' },
-                  { key: 'everyday', label: 'Everyday' },
-                  { key: 'utility', label: 'Utility' },
-                ] as const
-              ).map((tab) => {
-                const isSelected = selectedCategory === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setSelectedCategory(tab.key)}
-                    className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1F4532] text-white shadow-xs'
-                        : 'text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile (< md) */}
-          <div className="mt-7 space-y-8 md:hidden">
-            {selectedCategory === 'all' ? (
-              <>
-                <div className="space-y-3">
-                  <h3 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
-                    Scooters
-                  </h3>
-                  <AnimatedContent
-                    distance={32}
-                    scale={0.94}
-                    duration={0.55}
-                    ease="back.out(1.2)"
-                    initialOpacity={0}
-                    stagger={0.08}
-                    threshold={0.05}
-                    once={true}
-                    className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  >
-                    {scooterVehicles.map(renderShowcaseCard)}
-                  </AnimatedContent>
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-white">
-                    Utilities
-                  </h3>
-                  <AnimatedContent
-                    distance={32}
-                    scale={0.94}
-                    duration={0.55}
-                    ease="back.out(1.2)"
-                    initialOpacity={0}
-                    stagger={0.08}
-                    threshold={0.05}
-                    once={true}
-                    className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  >
-                    {utilityVehicles.map(renderShowcaseCard)}
-                  </AnimatedContent>
-                </div>
-              </>
-            ) : (
-              <AnimatedContent
-                key={selectedCategory}
-                distance={32}
-                scale={0.94}
-                duration={0.55}
-                ease="back.out(1.2)"
-                initialOpacity={0}
-                stagger={0.08}
-                threshold={0.05}
-                once={true}
-                className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {filteredVehicles.map(renderShowcaseCard)}
-              </AnimatedContent>
-            )}
-          </div>
-
-          {/* Desktop (md+) */}
-          <AnimatedContent
-            distance={28}
-            scale={0.96}
-            duration={0.55}
-            ease="power3.out"
-            initialOpacity={0}
-            stagger={0.08}
-            threshold={0.08}
-            once={true}
-            className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
-          >
-            {filteredVehicles.map(renderShowcaseCard)}
-          </AnimatedContent>
-
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <p className="text-neutral-500 dark:text-white">
-              *Brochure figures. Specifications depend on the battery and variant.
-              Actual range varies.
-            </p>
-
-            <div className="flex items-center gap-5 self-start sm:self-auto">
-              {compareList.length >= 2 && (
-                <Link
-                  href={`/compare?models=${compareList.join(',')}`}
-                  className="font-semibold text-[#52B788] underline underline-offset-4"
-                >
-                  Compare selected ({compareList.length})
-                </Link>
-              )}
-
-              <Link
-                href="/vehicles"
-                className="font-medium text-neutral-950 dark:text-white underline underline-offset-4 decoration-neutral-400 dark:decoration-white/60 hover:text-[#52B788] dark:hover:text-[#52B788] hover:decoration-[#52B788] dark:hover:decoration-[#52B788] transition-colors"
-              >
-                View all 5 vehicles
-              </Link>
-            </div>
-          </div>
+          
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 3: LESS FUEL. MORE LIFE. (Full-Width Dark Sticky Stage)
+          SECTION 2: SCOOTERS ONLY (Flio Neo, Flio Pro, Flio Max)
          ===================================================================== */}
-      <section
-        ref={storySectionRef}
-        aria-labelledby="electric-story-heading"
-        className="w-full bg-[#0D1310] text-white relative dark:border-y dark:border-white/10"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div
-            className="absolute -right-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl transition-transform duration-700 ease-out"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(82,183,136,0.35) 0%, rgba(13,19,16,0) 70%)',
-              transform: `translateY(${(activePillar - 1) * 45}px)`,
-            }}
-          />
-        </div>
-
-        {/* MOBILE / TABLET (< lg) */}
-        <div className="lg:hidden relative z-10 px-4 sm:px-6 py-16">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
-            Everyday is full of possibility
-          </p>
-          <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-tight text-white leading-[1.08]">
-            Less fuel.
-            <span className="block">More life.</span>
-          </h2>
-          <p className="mt-4 text-sm text-white leading-relaxed max-w-md">
-            There&apos;s more to switching electric than a different way to
-            ride. It&apos;s a little more room for what matters.
-          </p>
-          <div className="mt-6">
-            <Button
-              variant="secondary"
-              className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310]"
-              render={<Link href="/why-electric" />}
-            >
-              Get to know electric
-            </Button>
+      <section className="w-full bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                Everyday Electric
+              </p>
+              <SplitText
+                text="Electric Scooters."
+                tag="h2"
+                effect="rise"
+                splitType="words"
+                delay={50}
+                duration={0.7}
+                rootMargin="0px"
+                textAlign="left"
+                className="mt-2 text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-black sm:text-4xl lg:text-[44px]"
+              />
+            </div>
+            <p className="max-w-sm text-sm text-neutral-600">
+              Three distinct scooters crafted for daily city commutes—Flio Neo,
+              Flio Pro, and Flio Max.
+            </p>
           </div>
 
           <AnimatedContent
             distance={28}
-            scale={0.96}
+            scale={0.97}
             duration={0.55}
             ease="power3.out"
             initialOpacity={0}
-            stagger={0.08}
+            stagger={0.07}
             threshold={0.08}
             once={true}
-            className="mt-10 space-y-5"
+            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
           >
+            {scooters.map(renderVehicleCard)}
+          </AnimatedContent>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: MOPED ONLY (Bheem Plus Shakthi)
+         ===================================================================== */}
+      <section className="w-full bg-[#F3F4F6] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                Heavy-Duty Utility
+              </p>
+              <h2 className="mt-2 text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-black sm:text-4xl lg:text-[44px]">
+                Electric Moped.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm text-neutral-600">
+              Built to carry your daily hustle with rugged tubular framing and
+              zero tailpipe emissions.
+            </p>
+          </div>
+
+          <article className="grid grid-cols-1 gap-6 overflow-hidden rounded-[28px] border border-black/10 bg-white p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+            {/* Image stage */}
+            <div className="flex h-64 flex-col items-center justify-center rounded-2xl bg-[#F3F4F6] p-6 text-center sm:h-80 lg:col-span-7 lg:h-[360px]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black">
+                {moped.name} Image
+              </span>
+              <span className="mt-1 text-xs text-neutral-500">
+                {moped.swatches[activeSwatches[moped.id] ?? 0]?.name}
+              </span>
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col lg:col-span-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                {moped.badge}
+              </p>
+              <h3 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-black sm:text-4xl">
+                {moped.name}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                {moped.description}
+              </p>
+
+              {/* Swatches */}
+              <div className="mt-5 flex items-center gap-2">
+                {moped.swatches.map((swatch, sIdx) => {
+                  const isSwatchActive = (activeSwatches[moped.id] ?? 0) === sIdx;
+                  return (
+                    <button
+                      key={swatch.name}
+                      type="button"
+                      onClick={() =>
+                        setActiveSwatches((prev) => ({
+                          ...prev,
+                          [moped.id]: sIdx,
+                        }))
+                      }
+                      aria-label={`${moped.name} in ${swatch.name}`}
+                      className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-full ${
+                        isSwatchActive
+                          ? 'ring-1 ring-black ring-offset-2'
+                          : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <span
+                        style={{ backgroundColor: swatch.hex }}
+                        className="h-4 w-4 rounded-full border border-black/15"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-4 border-y border-black/10 py-4 text-xs">
+                <div>
+                  <p className="text-neutral-500">IDC range*</p>
+                  <p className="mt-1 text-base font-semibold text-black">
+                    {moped.idcRange}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-neutral-500">Top speed*</p>
+                  <p className="mt-1 text-base font-semibold text-black">
+                    {moped.topSpeed}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/vehicles/${moped.slug}`}
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-black px-6 text-xs font-semibold text-white transition hover:bg-neutral-800"
+                >
+                  Explore {moped.name}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => toggleCompare(moped.slug)}
+                  className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white px-5 text-xs font-medium text-black transition hover:bg-[#F3F4F6]"
+                >
+                  {compareList.includes(moped.slug)
+                    ? 'Added to compare'
+                    : 'Compare'}
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <p className="mt-5 text-xs text-neutral-500">
+            *Brochure figures. Specifications depend on battery and variant.
+            Actual range varies.
+          </p>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 4: LESS FUEL. MORE LIFE. (Monochrome Black Sticky Stage)
+         ===================================================================== */}
+      <section
+        ref={storySectionRef}
+        aria-labelledby="electric-story-heading"
+        className="relative w-full bg-black text-white"
+      >
+        {/* MOBILE / TABLET (< lg) */}
+        <div className="relative z-10 px-4 py-16 sm:px-6 lg:hidden">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">
+            Everyday is full of possibility
+          </p>
+          <h2 className="mt-2.5 text-3xl font-medium leading-[1.08] tracking-tight text-white sm:text-4xl">
+            Less fuel.
+            <span className="block text-neutral-400">More life.</span>
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-300">
+            There&apos;s more to switching electric than a different way to
+            ride. It&apos;s a little more room for what matters.
+          </p>
+
+          <div className="mt-10 space-y-5">
             {ELECTRIC_PILLARS.map((pillar) => {
               const Icon = pillar.Icon;
               return (
                 <div
                   key={pillar.number}
-                  className="rounded-3xl bg-[#131C17] border border-[#22322A] p-6"
+                  className="rounded-3xl border border-white/15 bg-neutral-950 p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl font-light tracking-tight text-[#52B788]">
+                    <span className="text-3xl font-light tracking-tight text-white">
                       {pillar.number}
                     </span>
-                    <span className="w-10 h-10 rounded-xl bg-[#19261F] border border-[#26382F] text-[#52B788] inline-flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white">
+                      <Icon className="h-5 w-5" />
                     </span>
                   </div>
                   <h3 className="mt-5 text-2xl font-medium tracking-tight text-white">
                     {pillar.titleTop}{' '}
-                    <span className="text-[#52B788] italic font-normal">
+                    <span className="font-normal italic text-neutral-400">
                       {pillar.titleAccent}
                     </span>
                   </h3>
-                  <p className="mt-2.5 text-sm text-white leading-relaxed">
+                  <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">
                     {pillar.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {pillar.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full bg-[#0D1310] border border-[#24362C] text-[10px] font-mono tracking-wider text-white"
+                        className="rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] tracking-wider text-neutral-300"
                       >
                         {tag}
                       </span>
@@ -826,132 +794,74 @@ export default function HomePage() {
                 </div>
               );
             })}
-          </AnimatedContent>
+          </div>
         </div>
 
         {/* DESKTOP (lg+) */}
         <div
           ref={storyContainerRef}
-          className="hidden lg:block relative lg:h-[calc(100vh+1800px)] w-full"
+          className="relative hidden w-full lg:block lg:h-[calc(100vh+1400px)]"
         >
-          <div className="sticky top-0 h-screen w-full px-8 xl:px-14 flex flex-col justify-between py-12">
+          <div className="sticky top-0 flex h-screen w-full flex-col justify-between px-8 py-12 xl:px-14">
             <div aria-hidden="true" className="h-4" />
 
-            <div className="relative z-10 w-full grid grid-cols-12 items-center gap-8">
-              {/* Stepper Rail */}
+            <div className="relative z-10 grid w-full grid-cols-12 items-center gap-8">
               <div className="col-span-1 flex flex-col items-start">
-                <div
-                  role="tablist"
-                  aria-label="Electric riding benefits"
-                  className="flex flex-col items-center gap-2.5"
-                >
+                <div className="flex flex-col items-center gap-2.5">
                   {ELECTRIC_PILLARS.map((pillar, idx) => {
                     const isCurrent = idx === activePillar;
                     const isPassed = idx < activePillar;
-                    const connectorFill = Math.max(
-                      0,
-                      Math.min(
-                        100,
-                        (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
-                      )
-                    );
-
                     return (
-                      <div
+                      <button
                         key={pillar.number}
-                        className="flex flex-col items-center"
+                        type="button"
+                        onClick={() => scrollToPillar(idx)}
+                        className="group flex cursor-pointer items-center gap-2.5 py-1"
                       >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={isCurrent}
-                          aria-label={`Step ${pillar.number}: ${pillar.titleTop} ${pillar.titleAccent}`}
-                          onClick={() => scrollToPillar(idx)}
-                          className="group flex items-center gap-2.5 py-1 cursor-pointer"
+                        <span
+                          className={`h-2.5 w-2.5 rounded-full transition-all ${
+                            isCurrent
+                              ? 'scale-110 bg-white ring-4 ring-white/20'
+                              : isPassed
+                                ? 'bg-white/60'
+                                : 'bg-white/20 group-hover:bg-white/50'
+                          }`}
+                        />
+                        <span
+                          className={`font-mono text-xs tracking-wider ${
+                            isCurrent ? 'font-semibold text-white' : 'text-white/50'
+                          }`}
                         >
-                          <span
-                            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                              isCurrent
-                                ? 'bg-[#52B788] ring-4 ring-[#52B788]/20 scale-115'
-                                : isPassed
-                                  ? 'bg-[#52B788]/80'
-                                  : 'bg-[#25362D] group-hover:bg-[#52B788]/60'
-                            }`}
-                          />
-                          <span
-                            className={`text-xs font-mono tracking-wider transition-colors duration-300 ${
-                              isCurrent
-                                ? 'font-semibold text-[#52B788]'
-                                : isPassed
-                                  ? 'text-white'
-                                  : 'text-white/70 group-hover:text-white'
-                            }`}
-                          >
-                            {pillar.number}
-                          </span>
-                        </button>
-
-                        {idx < ELECTRIC_PILLARS.length - 1 && (
-                          <div
-                            aria-hidden="true"
-                            className="w-px h-10 my-1 bg-[#1F2E26] overflow-hidden rounded-full"
-                          >
-                            <div
-                              style={{ height: `${connectorFill}%` }}
-                              className="w-full bg-[#52B788] transition-[height] duration-150 ease-out"
-                            />
-                          </div>
-                        )}
-                      </div>
+                          {pillar.number}
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Left Pinned Copy */}
-              <div className="col-span-5 pr-8 border-r border-[#1F2E26]">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
+              <div className="col-span-5 border-r border-white/15 pr-8">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">
                   Everyday is full of possibility
                 </p>
-                <div id="electric-story-heading">
-                  <SplitText
-                    text="Less fuel. More life."
-                    tag="h2"
-                    effect="rise"
-                    splitType="words"
-                    delay={65}
-                    duration={0.8}
-                    rootMargin="0px"
-                    textAlign="left"
-                    className="mt-3 text-4xl xl:text-5xl font-medium tracking-tight text-white leading-[1.08]"
-                  />
-                </div>
-                <p className="mt-5 text-[15px] text-white leading-relaxed max-w-sm">
+                <h2
+                  id="electric-story-heading"
+                  className="mt-3 text-4xl font-medium leading-[1.08] tracking-tight text-white xl:text-5xl"
+                >
+                  Less fuel.
+                  <span className="block text-neutral-400">More life.</span>
+                </h2>
+                <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-neutral-300">
                   There&apos;s more to switching electric than a different way
                   to ride. It&apos;s a little more room for what matters.
                 </p>
-                <div className="mt-8">
-                  <Button
-                    variant="secondary"
-                    className="h-11 px-6 rounded-full bg-transparent border border-white/25 text-white hover:bg-white hover:text-[#0D1310] hover:border-white transition-colors duration-300"
-                    render={<Link href="/why-electric" />}
-                  >
-                    <span>Get to know electric</span>
-                    <span className="ml-2 w-1.5 h-1.5 rounded-full bg-[#52B788]" />
-                  </Button>
-                </div>
               </div>
 
-              {/* Right Editorial Showcase */}
-              <div
-                ref={storyRightRef}
-                className="col-span-6 pl-4 xl:pl-10 grid grid-cols-1"
-              >
+              <div ref={storyRightRef} className="col-span-6 grid grid-cols-1 pl-4 xl:pl-10">
                 {ELECTRIC_PILLARS.map((pillar, idx) => {
                   const isCurrent = idx === activePillar;
                   const showCurrent = isCurrent && storyInView;
                   const Icon = pillar.Icon;
-
                   return (
                     <div
                       key={pillar.number}
@@ -960,49 +870,43 @@ export default function HomePage() {
                       className={`col-start-1 row-start-1 ${
                         showCurrent
                           ? 'opacity-100'
-                          : 'opacity-0 pointer-events-none select-none'
+                          : 'pointer-events-none select-none opacity-0'
                       }`}
                     >
-                      <div
-                        data-pillar-item
-                        className="flex items-baseline gap-4"
-                      >
-                        <span className="text-6xl font-light tracking-tight text-white leading-none">
+                      <div data-pillar-item className="flex items-baseline gap-4">
+                        <span className="text-6xl font-light leading-none tracking-tight text-white">
                           {pillar.number}
                         </span>
-                        <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#52B788]">
+                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-neutral-400">
                           / 03 • {pillar.eyebrow}
                         </span>
-                        <span className="ml-auto w-11 h-11 rounded-2xl bg-[#141F19] border border-[#24362C] text-[#52B788] inline-flex items-center justify-center">
-                          <Icon className="w-5 h-5" />
+                        <span className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white">
+                          <Icon className="h-5 w-5" />
                         </span>
                       </div>
 
                       <h3
                         data-pillar-item
-                        className="mt-6 text-4xl xl:text-[44px] font-medium tracking-tight text-white leading-[1.1]"
+                        className="mt-6 text-4xl font-medium leading-[1.1] tracking-tight text-white xl:text-[44px]"
                       >
                         {pillar.titleTop}
-                        <span className="block text-[#52B788] italic font-normal">
+                        <span className="block font-normal italic text-neutral-400">
                           {pillar.titleAccent}
                         </span>
                       </h3>
 
                       <p
                         data-pillar-item
-                        className="mt-5 text-[15px] text-white leading-relaxed max-w-lg"
+                        className="mt-5 max-w-lg text-[15px] leading-relaxed text-neutral-300"
                       >
                         {pillar.description}
                       </p>
 
-                      <div
-                        data-pillar-item
-                        className="mt-6 flex flex-wrap items-center gap-2"
-                      >
+                      <div data-pillar-item className="mt-6 flex flex-wrap gap-2">
                         {pillar.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-3.5 py-1.5 rounded-full bg-[#131C17] border border-[#24362C] text-[10px] font-mono uppercase tracking-[0.1em] text-white"
+                            className="rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-200"
                           >
                             {tag}
                           </span>
@@ -1014,36 +918,29 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Bottom Progress Bar */}
-            <div className="relative z-10 w-full grid grid-cols-3 gap-6 pt-4">
+            <div className="relative z-10 grid w-full grid-cols-3 gap-6 pt-4">
               {ELECTRIC_PILLARS.map((pillar, idx) => {
                 const isCurrent = idx === activePillar;
                 const segmentFill = Math.max(
                   0,
-                  Math.min(
-                    100,
-                    (storyProgress * ELECTRIC_PILLARS.length - idx) * 100
-                  )
+                  Math.min(100, (storyProgress * ELECTRIC_PILLARS.length - idx) * 100)
                 );
-
                 return (
                   <button
                     key={pillar.number}
                     type="button"
                     onClick={() => scrollToPillar(idx)}
-                    className="group text-left cursor-pointer"
+                    className="cursor-pointer text-left"
                   >
-                    <div className="w-full h-[2px] bg-[#1F2E26] overflow-hidden rounded-full">
+                    <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/15">
                       <div
                         style={{ width: `${segmentFill}%` }}
-                        className="h-full bg-[#52B788] transition-[width] duration-150 ease-out"
+                        className="h-full bg-white transition-[width] duration-150 ease-out"
                       />
                     </div>
                     <p
-                      className={`mt-2.5 text-[11px] font-mono tracking-[0.12em] uppercase transition-colors duration-300 ${
-                        isCurrent
-                          ? 'font-semibold text-white'
-                          : 'text-white/70 group-hover:text-white'
+                      className={`mt-2.5 font-mono text-[11px] uppercase tracking-[0.12em] ${
+                        isCurrent ? 'font-semibold text-white' : 'text-white/50'
                       }`}
                     >
                       {pillar.number} {pillar.shortLabel}
@@ -1057,74 +954,47 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 4: SMALL SWITCHES. REAL POSSIBILITIES.
+          SECTION 5: SAVINGS CALCULATOR (Monochrome)
          ===================================================================== */}
       <section
         aria-labelledby="savings-calculator-heading"
-        className="w-full bg-white dark:bg-neutral-950 pt-16 sm:pt-24 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
+        className="w-full bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       >
-        <div className="w-full max-w-[1440px] mx-auto">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
-              Good for your everyday budget
-            </p>
-            <div id="savings-calculator-heading">
-              <SplitText
-                text="Small switches. Real possibilities."
-                tag="h2"
-                effect="rise"
-                splitType="words"
-                delay={55}
-                duration={0.75}
-                rootMargin="0px"
-                textAlign="left"
-                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-neutral-950 dark:text-white leading-[1.08]"
-              />
-            </div>
-            <p className="mt-2.5 text-sm sm:text-[15px] text-neutral-600 dark:text-white">
-              Your commute has a cost. See how the energy numbers compare.
-            </p>
-          </div>
-
-          <AnimatedContent
-            distance={50}
-            scale={0.92}
-            duration={0.65}
-            ease="back.out(1.25)"
-            initialOpacity={0}
-            threshold={0.12}
-            trigger="scroll"
-            once={true}
-            className="mt-7 sm:mt-8 w-full rounded-[22px] border border-[#E2E8DF] dark:border-white/20 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm"
+        <div className="mx-auto w-full max-w-[1440px]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+            Good for your everyday budget
+          </p>
+          <h2
+            id="savings-calculator-heading"
+            className="mt-2 text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-black sm:text-4xl lg:text-[42px]"
           >
-            {/* LEFT PANEL (Soft Sage in Light, Forest Charcoal in Dark) */}
-            <div className="lg:col-span-6 bg-[#F6F8F5] dark:bg-[#131C17] p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
+            Small switches. Real possibilities.
+          </h2>
+          <p className="mt-2.5 text-sm text-neutral-600 sm:text-[15px]">
+            Your commute has a cost. See how the energy numbers compare.
+          </p>
+
+          <div className="mt-8 grid w-full grid-cols-1 overflow-hidden rounded-[24px] border border-black/10 lg:grid-cols-12">
+            {/* Left panel */}
+            <div className="flex flex-col justify-between bg-[#F3F4F6] p-6 sm:p-8 lg:col-span-6">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#52B788]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                   Make the switch
                 </p>
-                <h3 className="mt-1.5 text-xl sm:text-2xl font-medium tracking-tight text-neutral-950 dark:text-white">
+                <h3 className="mt-1.5 text-xl font-medium tracking-tight text-black sm:text-2xl">
                   Your commute. Your savings.
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-[13px] text-neutral-600 dark:text-white leading-relaxed max-w-sm">
-                  See what your everyday riding could cost on electricity.
-                </p>
 
-                <div className="mt-5">
+                <div className="mt-6">
                   <div className="flex items-baseline justify-between gap-4">
-                    <label
-                      htmlFor="daily-km-slider"
-                      className="text-xs sm:text-[13px] font-medium text-neutral-800 dark:text-white"
-                    >
+                    <label htmlFor="daily-km-slider" className="text-xs font-medium text-neutral-800">
                       How far do you ride each day?
                     </label>
-                    <div className="text-right shrink-0">
-                      <span className="text-2xl sm:text-3xl font-medium tracking-tight text-neutral-950 dark:text-white">
+                    <div className="shrink-0 text-right">
+                      <span className="text-3xl font-medium tracking-tight text-black">
                         {dailyKm}
                       </span>
-                      <span className="ml-1 text-xs text-neutral-500 dark:text-white">
-                        km
-                      </span>
+                      <span className="ml-1 text-xs text-neutral-500">km</span>
                     </div>
                   </div>
 
@@ -1137,36 +1007,35 @@ export default function HomePage() {
                     value={dailyKm}
                     onChange={(e) => setDailyKm(Number(e.target.value))}
                     style={{
-                      background: `linear-gradient(to right, #193A2B 0%, #193A2B ${sliderFillPct}%, #DCE4D8 ${sliderFillPct}%, #DCE4D8 100%)`,
+                      background: `linear-gradient(to right, #000000 0%, #000000 ${sliderFillPct}%, #D1D5DB ${sliderFillPct}%, #D1D5DB 100%)`,
                     }}
-                    className="mt-3 w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#193A2B] dark:accent-[#52B788]"
+                    className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full accent-black"
                   />
 
-                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500 dark:text-white">
+                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-500">
                     <span>10 km</span>
                     <span>80 km</span>
                     <span>150 km</span>
                   </div>
 
-                  <p className="mt-3.5 text-xs text-neutral-600 dark:text-white">
-                    {monthlyKm.toLocaleString('en-IN')} km a month, riding{' '}
-                    {safeDays} days.
+                  <p className="mt-3.5 text-xs text-neutral-600">
+                    {monthlyKm.toLocaleString('en-IN')} km a month, riding {safeDays} days.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[#E2E8DF] dark:border-white/20">
+                <div className="mt-5 border-t border-black/10 pt-4">
                   <button
                     type="button"
                     onClick={() => setShowAssumptions((prev) => !prev)}
                     aria-expanded={showAssumptions}
-                    className="w-full flex items-center justify-between text-xs sm:text-[13px] font-medium text-neutral-900 dark:text-white hover:text-[#52B788] dark:hover:text-[#52B788] transition-colors cursor-pointer"
+                    className="flex w-full cursor-pointer items-center justify-between text-xs font-medium text-black"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-600 dark:text-white" />
+                      <SlidersHorizontal className="h-3.5 w-3.5" />
                       <span>Adjust your assumptions</span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-neutral-500 dark:text-white transition-transform duration-200 ${
+                      className={`h-4 w-4 transition-transform ${
                         showAssumptions ? 'rotate-180' : ''
                       }`}
                     />
@@ -1174,137 +1043,59 @@ export default function HomePage() {
 
                   {showAssumptions && (
                     <div className="mt-4 space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
-                            Riding days per month
-                          </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
-                            <input
-                              type="number"
-                              min={1}
-                              max={31}
-                              value={ridingDays}
-                              onChange={(e) =>
-                                setRidingDays(Number(e.target.value))
-                              }
-                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
-                            />
-                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
-                              days
-                            </span>
-                          </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
-                            1–31 days
-                          </span>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
-                            Petrol price
-                          </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
-                            <input
-                              type="number"
-                              min={1}
-                              max={250}
-                              value={petrolPrice}
-                              onChange={(e) =>
-                                setPetrolPrice(Number(e.target.value))
-                              }
-                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
-                            />
-                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
-                              ₹/L
-                            </span>
-                          </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
-                            1–250 ₹/L
-                          </span>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
-                            Petrol vehicle mileage
-                          </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
-                            <input
-                              type="number"
-                              min={5}
-                              max={120}
-                              value={petrolMileage}
-                              onChange={(e) =>
-                                setPetrolMileage(Number(e.target.value))
-                              }
-                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
-                            />
-                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
-                              km/L
-                            </span>
-                          </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
-                            5–120 km/L
-                          </span>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
-                            Electricity tariff
-                          </label>
-                          <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
-                            <input
-                              type="number"
-                              min={0}
-                              max={50}
-                              step="0.5"
-                              value={electricityTariff}
-                              onChange={(e) =>
-                                setElectricityTariff(Number(e.target.value))
-                              }
-                              className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
-                            />
-                            <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
-                              ₹/kWh
-                            </span>
-                          </div>
-                          <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
-                            0–50 ₹/kWh
-                          </span>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-medium text-neutral-700 dark:text-white">
-                          EV energy from the wall
-                        </label>
-                        <div className="mt-1 flex items-center justify-between rounded-lg border border-[#DCE4D8] dark:border-white/20 bg-white dark:bg-neutral-900 px-2.5 py-1.5">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <label className="block text-[11px] text-neutral-700">
+                          Riding days / month
                           <input
                             type="number"
                             min={1}
-                            max={20}
-                            step="0.5"
-                            value={evConsumption}
-                            onChange={(e) =>
-                              setEvConsumption(Number(e.target.value))
-                            }
-                            className="w-full text-xs font-medium text-neutral-950 dark:text-white bg-transparent focus:outline-none"
+                            max={31}
+                            value={ridingDays}
+                            onChange={(e) => setRidingDays(Number(e.target.value))}
+                            className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black outline-none focus:border-black"
                           />
-                          <span className="text-[11px] text-neutral-500 dark:text-white shrink-0">
-                            kWh/100 km
-                          </span>
-                        </div>
-                        <span className="mt-0.5 block text-[10px] text-neutral-500 dark:text-white">
-                          Include charging losses. Use the figure for your
-                          vehicle and riding conditions.
-                        </span>
+                        </label>
+                        <label className="block text-[11px] text-neutral-700">
+                          Petrol price (₹/L)
+                          <input
+                            type="number"
+                            min={1}
+                            max={250}
+                            value={petrolPrice}
+                            onChange={(e) => setPetrolPrice(Number(e.target.value))}
+                            className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black outline-none focus:border-black"
+                          />
+                        </label>
+                        <label className="block text-[11px] text-neutral-700">
+                          Petrol mileage (km/L)
+                          <input
+                            type="number"
+                            min={5}
+                            max={120}
+                            value={petrolMileage}
+                            onChange={(e) => setPetrolMileage(Number(e.target.value))}
+                            className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black outline-none focus:border-black"
+                          />
+                        </label>
+                        <label className="block text-[11px] text-neutral-700">
+                          Electricity tariff (₹/kWh)
+                          <input
+                            type="number"
+                            min={0}
+                            max={50}
+                            step="0.5"
+                            value={electricityTariff}
+                            onChange={(e) => setElectricityTariff(Number(e.target.value))}
+                            className="mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-black outline-none focus:border-black"
+                          />
+                        </label>
                       </div>
-
                       <button
                         type="button"
                         onClick={resetAssumptions}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600 dark:text-white underline underline-offset-4 hover:text-[#52B788] dark:hover:text-[#52B788] cursor-pointer"
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-neutral-600 underline underline-offset-4 hover:text-black"
                       >
-                        <RotateCcw className="w-3 h-3" />
+                        <RotateCcw className="h-3 w-3" />
                         <span>Reset assumptions</span>
                       </button>
                     </div>
@@ -1312,40 +1103,31 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E2E8DF] dark:border-white/20 flex items-start gap-2 text-[10px] sm:text-[11px] text-neutral-500 dark:text-white leading-relaxed">
-                <Info className="w-3.5 h-3.5 text-neutral-500 dark:text-white shrink-0 mt-0.5" />
+              <div className="mt-5 flex items-start gap-2 border-t border-black/10 pt-3 text-[11px] leading-relaxed text-neutral-500">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <p>
-                  Illustrative energy costs, not a vehicle range claim. All
-                  assumptions are editable. Maintenance, purchase price,
-                  finance, insurance and incentives are excluded.
+                  Illustrative energy costs, not a range claim. Maintenance,
+                  purchase price, finance, and insurance are excluded.
                 </p>
               </div>
             </div>
 
-            {/* RIGHT PANEL (Forest Green) */}
-            <div className="lg:col-span-6 bg-[#173628] dark:bg-[#152D22] dark:border-l dark:border-white/20 text-white p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
+            {/* Right panel (Solid Black) */}
+            <div className="flex flex-col justify-between bg-black p-6 text-white sm:p-8 lg:col-span-6">
               <div>
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full border border-[#52B788]/50 bg-[#1F4532] text-[#52B788] inline-flex items-center justify-center">
-                    <Zap className="w-3 h-3" />
-                  </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-white">
-                    Everyday electric
-                  </span>
-                </div>
-
-                <p className="mt-4 text-xs sm:text-[13px] text-white">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+                  Everyday electric
+                </p>
+                <p className="mt-4 text-xs text-neutral-300">
                   Estimated energy savings per year
                 </p>
-
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-none">
+                  <span className="text-4xl font-medium tracking-tight text-white">
                     ₹{yearlySavings.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-xs text-white">/ year</span>
+                  <span className="text-xs text-neutral-400">/ year</span>
                 </div>
-
-                <p className="mt-2 text-xs sm:text-[13px] text-[#52B788]">
+                <p className="mt-2 text-xs text-neutral-300">
                   ₹{Math.round(monthlySavings).toLocaleString('en-IN')} more in
                   your pocket each month.
                 </p>
@@ -1353,79 +1135,60 @@ export default function HomePage() {
                 <div className="mt-6 space-y-4">
                   <div>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-2 text-white">
-                        <Fuel className="w-3.5 h-3.5 text-white" />
+                      <span className="inline-flex items-center gap-2 text-neutral-300">
+                        <Fuel className="h-3.5 w-3.5" />
                         <span>Petrol vehicle</span>
                       </span>
                       <span className="font-semibold text-white">
-                        ₹{Math.round(monthlyPetrolCost).toLocaleString('en-IN')}{' '}
-                        <span className="font-normal text-white">/mo</span>
+                        ₹{Math.round(monthlyPetrolCost).toLocaleString('en-IN')} /mo
                       </span>
                     </div>
-                    <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
                       <div
                         style={{ width: `${petrolBarPct}%` }}
-                        className="h-full rounded-full bg-[#C4CEC8] transition-all duration-300"
+                        className="h-full rounded-full bg-neutral-400 transition-all duration-300"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-2 text-white">
-                        <Zap className="w-3.5 h-3.5 text-[#52B788]" />
+                      <span className="inline-flex items-center gap-2 text-neutral-300">
+                        <Zap className="h-3.5 w-3.5" />
                         <span>Electric vehicle</span>
                       </span>
                       <span className="font-semibold text-white">
-                        ₹
-                        {Math.round(monthlyElectricCost).toLocaleString('en-IN')}{' '}
-                        <span className="font-normal text-white">/mo</span>
+                        ₹{Math.round(monthlyElectricCost).toLocaleString('en-IN')} /mo
                       </span>
                     </div>
-                    <div className="mt-1.5 w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
                       <div
                         style={{ width: `${electricBarPct}%` }}
-                        className="h-full rounded-full bg-[#52B788] transition-all duration-300"
+                        className="h-full rounded-full bg-white transition-all duration-300"
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/15">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-[11px] text-white">
-                      Petrol energy cost
-                    </p>
-                    <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
-                      ₹{petrolCostPerKm.toFixed(2)}
-                      <span className="ml-1 text-xs font-normal text-white">
-                        /km
-                      </span>
-                    </p>
-                  </div>
-
-                  <div className="pl-4 border-l border-white/15">
-                    <p className="text-[11px] text-white">
-                      Electric energy cost
-                    </p>
-                    <p className="mt-1 text-xl sm:text-2xl font-medium text-white">
-                      ₹{electricCostPerKm.toFixed(2)}
-                      <span className="ml-1 text-xs font-normal text-white">
-                        /km
-                      </span>
-                    </p>
-                  </div>
+              <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5">
+                <div>
+                  <p className="text-[11px] text-neutral-400">Petrol energy cost</p>
+                  <p className="mt-1 text-2xl font-medium text-white">
+                    ₹{petrolCostPerKm.toFixed(2)}
+                    <span className="ml-1 text-xs font-normal text-neutral-400">/km</span>
+                  </p>
                 </div>
-
-                <p className="mt-4 text-[10px] sm:text-[11px] text-white leading-relaxed">
-                  Based on your inputs. Actual costs depend on your tariff,
-                  vehicle, load and riding conditions.
-                </p>
+                <div className="border-l border-white/15 pl-4">
+                  <p className="text-[11px] text-neutral-400">Electric energy cost</p>
+                  <p className="mt-1 text-2xl font-medium text-white">
+                    ₹{electricCostPerKm.toFixed(2)}
+                    <span className="ml-1 text-xs font-normal text-neutral-400">/km</span>
+                  </p>
+                </div>
               </div>
             </div>
-          </AnimatedContent>
+          </div>
         </div>
       </section>
 
