@@ -4,6 +4,8 @@ import React, { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -377,44 +379,68 @@ function FaqsContent() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-[#F3F4F6] text-neutral-600 antialiased`}
     >
       {/* 1. Hero Band */}
-      <section className="w-full border-b border-[#E5E9DF] dark:border-white/20 bg-[#F1F3EC] dark:bg-neutral-950 py-16 sm:py-22 transition-colors duration-200">
+      <section className="w-full border-b border-black/10 bg-[#F3F4F6] py-16 sm:py-22">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Headline */}
-            <div className="lg:col-span-6">
-              <span className="mb-4 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            <AnimatedContent
+              distance={35}
+              direction="vertical"
+              duration={0.7}
+              className="lg:col-span-6"
+            >
+              <span className="mb-4 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
                 OZOTEC HELP CENTRE
               </span>
 
               <h1 className="mb-5 text-[44px] leading-[1.06] tracking-[-0.03em] sm:text-[58px] lg:text-[66px]">
-                <span className="block font-medium text-neutral-950 dark:text-white">
-                  Good questions.
-                </span>
-                <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
-                  Clear answers.
-                </span>
+                <SplitText
+                  text="Good questions."
+                  className="block font-medium text-black"
+                  delay={30}
+                  duration={0.6}
+                  ease="power3.out"
+                  threshold={0.1}
+                  textAlign="left"
+                />
+                <SplitText
+                  text="Clear answers."
+                  className="block font-medium tracking-[-0.025em] text-neutral-500"
+                  delay={40}
+                  duration={0.6}
+                  ease="power3.out"
+                  threshold={0.1}
+                  textAlign="left"
+                />
               </h1>
 
-              <p className="max-w-[490px] text-[15px] leading-[1.65] text-neutral-600 dark:text-white sm:text-[16px]">
+              <p className="max-w-[490px] text-[15px] leading-[1.65] text-neutral-600 sm:text-[16px]">
                 From your first electric ride to everyday ownership. Find
                 answers about charging, battery care, range and keeping your
                 Ozotec ready for the road.
               </p>
-            </div>
+            </AnimatedContent>
 
-            {/* Right Search Box Card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-[26px] border border-[#E5E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-7 shadow-[0_14px_34px_rgba(29,40,35,0.035)] sm:p-9">
-                <h2 className="mb-4 text-[17px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white sm:text-[18px]">
+            {/* Right Search Box Card (pure white over tinted band) */}
+            <AnimatedContent
+              distance={40}
+              direction="vertical"
+              duration={0.75}
+              delay={0.08}
+              scale={0.97}
+              className="lg:col-span-6"
+            >
+              <div className="rounded-[26px] border border-black/10 bg-white p-7 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-9">
+                <h2 className="mb-4 text-[17px] font-semibold tracking-[-0.015em] text-black sm:text-[18px]">
                   What would you like to know?
                 </h2>
 
-                <div className="mb-3.5 flex items-center rounded-xl border border-[#DCE1D6] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 transition focus-within:border-[#1F4532] dark:focus-within:border-[#52B788]">
+                <div className="mb-3.5 flex items-center rounded-xl border border-neutral-300 bg-neutral-100 px-4 py-3.5 transition focus-within:border-black focus-within:bg-white">
                   <svg
-                    className="mr-3 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                    className="mr-3 h-4 w-4 shrink-0 text-black"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -432,13 +458,13 @@ function FaqsContent() {
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Search range, charging, warranty..."
                     aria-label="Search FAQs"
-                    className="w-full bg-transparent text-[14px] text-neutral-950 dark:text-white outline-none placeholder:text-neutral-400 dark:placeholder:text-white/50"
+                    className="w-full bg-transparent text-[14px] text-black outline-none placeholder:text-neutral-400"
                   />
                   {searchInput && (
                     <button
                       type="button"
                       onClick={() => setSearchInput("")}
-                      className="ml-2 cursor-pointer text-[12px] text-neutral-500 dark:text-white/80 hover:text-neutral-950 dark:hover:text-white"
+                      className="ml-2 cursor-pointer text-[12px] text-neutral-500 hover:text-black"
                       aria-label="Clear search"
                     >
                       ✕
@@ -446,11 +472,11 @@ function FaqsContent() {
                   )}
                 </div>
 
-                <p className="mb-5 text-[12.5px] text-neutral-600 dark:text-white">
+                <p className="mb-5 text-[12.5px] text-neutral-600">
                   Search a topic or browse the categories below.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[12.5px] text-neutral-600 dark:text-white">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[12.5px] text-neutral-600">
                   <span>Popular:</span>
                   {[
                     { label: "Home charging", query: "home" },
@@ -461,14 +487,14 @@ function FaqsContent() {
                       key={item.label}
                       type="button"
                       onClick={() => handlePopularClick(item.query)}
-                      className="cursor-pointer font-medium text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 transition hover:opacity-80"
+                      className="cursor-pointer font-medium text-black underline decoration-black/40 underline-offset-4 transition hover:opacity-70"
                     >
                       {item.label}
                     </button>
                   ))}
                 </div>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </div>
       </section>
@@ -481,7 +507,7 @@ function FaqsContent() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Sidebar */}
           <aside className="lg:sticky lg:top-8 lg:col-span-3">
-            <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
               BROWSE BY TOPIC
             </span>
 
@@ -491,16 +517,16 @@ function FaqsContent() {
                 onClick={() => setSelectedTopic("all")}
                 className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
                   selectedTopic === "all"
-                    ? "bg-[#F1F3EC] dark:bg-black dark:border dark:border-[#52B788]/60 font-semibold text-[#1F4532] dark:text-[#52B788]"
-                    : "font-medium text-neutral-600 dark:text-white hover:bg-[#F7F9F5] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
+                    ? "bg-black font-semibold text-white"
+                    : "font-medium text-neutral-600 hover:bg-white hover:text-black"
                 }`}
               >
                 <span>All questions</span>
                 <span
                   className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium tabular-nums ${
                     selectedTopic === "all"
-                      ? "bg-white dark:bg-neutral-900 text-[#1F4532] dark:text-[#52B788] shadow-2xs"
-                      : "bg-[#F3F6F1] dark:bg-white/10 text-neutral-600 dark:text-white"
+                      ? "bg-white/15 text-white"
+                      : "bg-neutral-200/80 text-neutral-700"
                   }`}
                 >
                   {topicCounts.all}
@@ -516,16 +542,16 @@ function FaqsContent() {
                     onClick={() => setSelectedTopic(topic.id)}
                     className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
                       isActive
-                        ? "bg-[#F1F3EC] dark:bg-black dark:border dark:border-[#52B788]/60 font-semibold text-[#1F4532] dark:text-[#52B788]"
-                        : "font-medium text-neutral-600 dark:text-white hover:bg-[#F7F9F5] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
+                        ? "bg-black font-semibold text-white"
+                        : "font-medium text-neutral-600 hover:bg-white hover:text-black"
                     }`}
                   >
                     <span>{topic.label}</span>
                     <span
                       className={`rounded-md px-2 py-0.5 text-[11.5px] font-medium tabular-nums ${
                         isActive
-                          ? "bg-white dark:bg-neutral-900 text-[#1F4532] dark:text-[#52B788] shadow-2xs"
-                          : "bg-[#F3F6F1] dark:bg-white/10 text-neutral-600 dark:text-white"
+                          ? "bg-white/15 text-white"
+                          : "bg-neutral-200/80 text-neutral-700"
                       }`}
                     >
                       {topicCounts[topic.id]}
@@ -536,43 +562,50 @@ function FaqsContent() {
             </nav>
 
             {/* Prefer a conversation card */}
-            <div className="mt-7 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-6">
-              <div className="mb-3.5 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
+            <AnimatedContent
+              distance={30}
+              direction="vertical"
+              duration={0.65}
+              className="mt-7"
+            >
+              <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                <div className="mb-3.5 text-black">
+                  <svg
+                    className="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+                    />
+                  </svg>
+                </div>
+                <h3 className="mb-1.5 text-[15px] font-semibold text-black">
+                  Prefer a conversation?
+                </h3>
+                <p className="mb-4 text-[13px] leading-[1.6] text-neutral-600">
+                  Our support team can help you find the next step.
+                </p>
+                <Link
+                  href="/support"
+                  className="inline-block text-[13px] font-semibold text-black underline decoration-black/40 underline-offset-4 hover:opacity-70"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
-                  />
-                </svg>
+                  Contact support
+                </Link>
               </div>
-              <h3 className="mb-1.5 text-[15px] font-semibold text-neutral-950 dark:text-white">
-                Prefer a conversation?
-              </h3>
-              <p className="mb-4 text-[13px] leading-[1.6] text-neutral-600 dark:text-white">
-                Our support team can help you find the next step.
-              </p>
-              <Link
-                href="/support"
-                className="inline-block text-[13px] font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 hover:opacity-80"
-              >
-                Contact support
-              </Link>
-            </div>
+            </AnimatedContent>
           </aside>
 
           {/* Right FAQ Content Column */}
           <div className="lg:col-span-9">
             {/* Top Status & Controls Bar */}
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-white/25 pb-4">
-              <p className="text-[13px] text-neutral-600 dark:text-white">
-                <span className="font-semibold text-neutral-950 dark:text-white tabular-nums">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-black/15 pb-4">
+              <p className="text-[13px] text-neutral-600">
+                <span className="font-semibold text-black tabular-nums">
                   {filteredFaqs.length}
                 </span>{" "}
                 {filteredFaqs.length === 1 ? "answer" : "answers"}{" "}
@@ -584,7 +617,7 @@ function FaqsContent() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="cursor-pointer text-neutral-600 dark:text-white transition hover:text-neutral-950 dark:hover:text-[#52B788]"
+                    className="cursor-pointer text-neutral-600 transition hover:text-black"
                   >
                     Reset filters
                   </button>
@@ -594,7 +627,7 @@ function FaqsContent() {
                   <button
                     type="button"
                     onClick={handleToggleAll}
-                    className="cursor-pointer font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:underline"
+                    className="cursor-pointer font-semibold text-black transition hover:underline"
                   >
                     {allExpanded ? "Collapse all" : "Expand all"}
                   </button>
@@ -604,102 +637,118 @@ function FaqsContent() {
 
             {/* Topic Sections & Accordions */}
             {visibleTopics.length > 0 ? (
-              <div className="space-y-12">
-                {visibleTopics.map((topic) => {
+              <div className="space-y-10">
+                {visibleTopics.map((topic, tIdx) => {
                   const topicQuestions = filteredFaqs.filter(
                     (faq) => faq.topicId === topic.id
                   );
 
                   return (
-                    <div key={topic.id}>
-                      <div className="mb-5">
-                        <h2 className="mb-1 text-[23px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[26px]">
-                          {topic.label}
-                        </h2>
-                        <p className="text-[13.5px] text-neutral-600 dark:text-white">
-                          {topic.subtitle}
-                        </p>
-                      </div>
+                    <AnimatedContent
+                      key={topic.id}
+                      distance={30}
+                      direction="vertical"
+                      duration={0.6}
+                      delay={Math.min(tIdx * 0.05, 0.2)}
+                    >
+                      <div className="rounded-[24px] border border-black/10 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-8">
+                        <div className="mb-5">
+                          <h2 className="mb-1 text-[23px] font-semibold tracking-[-0.02em] text-black sm:text-[26px]">
+                            <SplitText
+                              text={topic.label}
+                              className="inline-block"
+                              delay={20}
+                              duration={0.45}
+                              ease="power3.out"
+                              threshold={0.15}
+                              textAlign="left"
+                            />
+                          </h2>
+                          <p className="text-[13.5px] text-neutral-600">
+                            {topic.subtitle}
+                          </p>
+                        </div>
 
-                      <div className="divide-y divide-neutral-200 dark:divide-white/20 border-t border-b border-neutral-200 dark:border-white/20">
-                        {topicQuestions.map((faq) => {
-                          const isOpen = Boolean(openIds[faq.id]);
-                          return (
-                            <div key={faq.id} className="transition-colors">
-                              <button
-                                type="button"
-                                onClick={() => toggleItem(faq.id)}
-                                aria-expanded={isOpen}
-                                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
-                              >
-                                <span className="text-[15px] font-medium tracking-[-0.01em] text-neutral-950 dark:text-white transition-colors group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] sm:text-[16px]">
-                                  {faq.question}
-                                </span>
+                        <div className="divide-y divide-black/10 border-t border-b border-black/10">
+                          {topicQuestions.map((faq) => {
+                            const isOpen = Boolean(openIds[faq.id]);
+                            return (
+                              <div key={faq.id} className="transition-colors">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleItem(faq.id)}
+                                  aria-expanded={isOpen}
+                                  className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
+                                >
+                                  <span className="text-[15px] font-medium tracking-[-0.01em] text-black transition-colors group-hover:text-neutral-600 sm:text-[16px]">
+                                    {faq.question}
+                                  </span>
 
-                                {/* Circular Animated Button */}
-                                <span
-                                  aria-hidden="true"
-                                  className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
+                                  {/* Circular Animated Button */}
+                                  <span
+                                    aria-hidden="true"
+                                    className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
+                                      isOpen
+                                        ? "scale-105 border-black bg-black text-white shadow-xs"
+                                        : "border-neutral-300 bg-transparent text-black group-hover:border-black group-hover:bg-neutral-100"
+                                    }`}
+                                  >
+                                    <svg
+                                      className={`h-3.5 w-3.5 transition-transform duration-300 ease-out ${
+                                        isOpen ? "rotate-180" : "rotate-0"
+                                      }`}
+                                      viewBox="0 0 16 16"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="1.75"
+                                      strokeLinecap="round"
+                                    >
+                                      <line x1="3.5" y1="8" x2="12.5" y2="8" />
+                                      <line
+                                        x1="8"
+                                        y1="3.5"
+                                        x2="8"
+                                        y2="12.5"
+                                        className={`origin-center transition-all duration-300 ease-out ${
+                                          isOpen
+                                            ? "scale-y-0 opacity-0"
+                                            : "scale-y-100 opacity-100"
+                                        }`}
+                                      />
+                                    </svg>
+                                  </span>
+                                </button>
+
+                                {/* Smooth Accordion Answer Reveal */}
+                                <div
+                                  className={`grid transition-all duration-300 ease-out ${
                                     isOpen
-                                      ? "scale-105 border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
-                                      : "border-[#D5DDD1] dark:border-white/30 bg-transparent text-[#1F4532] dark:text-[#52B788] group-hover:border-[#1F4532] dark:group-hover:border-[#52B788] group-hover:bg-[#F1F3EC] dark:group-hover:bg-white/10"
+                                      ? "grid-rows-[1fr] pb-5 opacity-100"
+                                      : "grid-rows-[0fr] pb-0 opacity-0"
                                   }`}
                                 >
-                                  <svg
-                                    className={`h-3.5 w-3.5 transition-transform duration-300 ease-out ${
-                                      isOpen ? "rotate-180" : "rotate-0"
-                                    }`}
-                                    viewBox="0 0 16 16"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.75"
-                                    strokeLinecap="round"
-                                  >
-                                    <line x1="3.5" y1="8" x2="12.5" y2="8" />
-                                    <line
-                                      x1="8"
-                                      y1="3.5"
-                                      x2="8"
-                                      y2="12.5"
-                                      className={`origin-center transition-all duration-300 ease-out ${
-                                        isOpen
-                                          ? "scale-y-0 opacity-0"
-                                          : "scale-y-100 opacity-100"
-                                      }`}
-                                    />
-                                  </svg>
-                                </span>
-                              </button>
-
-                              {/* Smooth Accordion Answer Reveal */}
-                              <div
-                                className={`grid transition-all duration-300 ease-out ${
-                                  isOpen
-                                    ? "grid-rows-[1fr] pb-5 opacity-100"
-                                    : "grid-rows-[0fr] pb-0 opacity-0"
-                                }`}
-                              >
-                                <div className="overflow-hidden">
-                                  <p className="max-w-[780px] pr-12 text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                                    {faq.answer}
-                                  </p>
+                                  <div className="overflow-hidden">
+                                    <p className="max-w-[780px] pr-12 text-[14px] leading-[1.68] text-neutral-600">
+                                      {faq.answer}
+                                    </p>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          );
-                        })}
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
+                    </AnimatedContent>
                   );
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-8 text-[14px] text-neutral-600 dark:text-white">
+              <div className="rounded-2xl border border-black/10 bg-white p-8 text-[14px] text-neutral-600">
                 No questions matched “{searchInput}”.{" "}
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="cursor-pointer font-semibold text-[#1F4532] dark:text-[#52B788] underline"
+                  className="cursor-pointer font-semibold text-black underline"
                 >
                   Show all 28 answers
                 </button>
@@ -707,9 +756,9 @@ function FaqsContent() {
             )}
 
             {/* Bottom Guidance Disclaimer Box */}
-            <div className="mt-10 flex items-start gap-3.5 rounded-2xl border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black px-5 py-4 text-[12.5px] leading-[1.6] text-neutral-600 dark:text-white">
+            <div className="mt-10 flex items-start gap-3.5 rounded-2xl border border-black/10 bg-white px-5 py-4 text-[12.5px] leading-[1.6] text-neutral-600">
               <svg
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-black"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -727,7 +776,7 @@ function FaqsContent() {
                 it. For a specific concern,{" "}
                 <Link
                   href="/support"
-                  className="font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 hover:opacity-80"
+                  className="font-semibold text-black underline decoration-black/40 underline-offset-4 hover:opacity-70"
                 >
                   speak with our support team
                 </Link>
@@ -739,117 +788,141 @@ function FaqsContent() {
       </section>
 
       {/* 3. Your Next Step Band */}
-      <section className="w-full border-t border-[#E6ECE3] dark:border-white/20 bg-[#F1F3EC] dark:bg-neutral-950 py-18 sm:py-22 transition-colors duration-200">
+      <section className="w-full border-t border-black/10 bg-neutral-200/80 py-18 sm:py-22">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
               YOUR NEXT STEP
             </span>
-            <h2 className="text-[34px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
-              Keep exploring. We&apos;re here to help.
+            <h2 className="text-[34px] font-medium tracking-[-0.025em] text-black sm:text-[42px]">
+              <SplitText
+                text="Keep exploring. We're here to help."
+                className="block"
+                delay={25}
+                duration={0.55}
+                ease="power3.out"
+                threshold={0.15}
+                textAlign="left"
+              />
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
             {/* Card 1 */}
-            <Link
-              href="/ownership"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
-            >
-              <div>
-                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.75}
-                  >
-                    <rect x="2" y="7" width="16" height="10" rx="2" />
-                    <path
-                      d="M22 11v2M10 10l-2 2h3l-1 2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+            <AnimatedContent distance={35} direction="vertical" duration={0.65}>
+              <Link
+                href="/ownership"
+                className="group flex h-full min-h-[260px] flex-col justify-between rounded-[24px] border border-black/10 bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-black/40 hover:shadow-lg sm:p-9"
+              >
+                <div>
+                  <div className="mb-6 text-black">
+                    <svg
+                      className="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                    >
+                      <rect x="2" y="7" width="16" height="10" rx="2" />
+                      <path
+                        d="M22 11v2M10 10l-2 2h3l-1 2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-black">
+                    Understand EV ownership
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.64] text-neutral-600">
+                    Explore charging, range and everyday care.
+                  </p>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
-                  Understand EV ownership
-                </h3>
-                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
-                  Explore charging, range and everyday care.
-                </p>
-              </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
-                Ownership guide
-              </span>
-            </Link>
+                <span className="mt-8 text-[14px] font-semibold text-black group-hover:underline">
+                  Ownership guide
+                </span>
+              </Link>
+            </AnimatedContent>
 
             {/* Card 2 */}
-            <Link
-              href="/pricing"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
+            <AnimatedContent
+              distance={35}
+              direction="vertical"
+              duration={0.65}
+              delay={0.08}
             >
-              <div>
-                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.75}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                    />
-                  </svg>
+              <Link
+                href="/pricing"
+                className="group flex h-full min-h-[260px] flex-col justify-between rounded-[24px] border border-black/10 bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-black/40 hover:shadow-lg sm:p-9"
+              >
+                <div>
+                  <div className="mb-6 text-black">
+                    <svg
+                      className="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                  </div>
+                  <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-black">
+                    Plan your purchase
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.64] text-neutral-600">
+                    Review vehicle pricing and what goes into your quote.
+                  </p>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
-                  Plan your purchase
-                </h3>
-                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
-                  Review vehicle pricing and what goes into your quote.
-                </p>
-              </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
-                Explore pricing
-              </span>
-            </Link>
+                <span className="mt-8 text-[14px] font-semibold text-black group-hover:underline">
+                  Explore pricing
+                </span>
+              </Link>
+            </AnimatedContent>
 
             {/* Card 3 */}
-            <Link
-              href="/support"
-              className="group flex min-h-[260px] flex-col justify-between rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#FAFBF8] dark:bg-black p-8 transition-all duration-300 hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60 hover:bg-white dark:hover:bg-black hover:shadow-sm sm:p-9"
+            <AnimatedContent
+              distance={35}
+              direction="vertical"
+              duration={0.65}
+              delay={0.16}
             >
-              <div>
-                <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.75}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
+              <Link
+                href="/support"
+                className="group flex h-full min-h-[260px] flex-col justify-between rounded-[24px] border border-black/10 bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-black/40 hover:shadow-lg sm:p-9"
+              >
+                <div>
+                  <div className="mb-6 text-black">
+                    <svg
+                      className="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-black">
+                    Speak with our team
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.64] text-neutral-600">
+                    Find the right contact for your question.
+                  </p>
                 </div>
-                <h3 className="mb-2.5 text-[21px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
-                  Speak with our team
-                </h3>
-                <p className="text-[14.5px] leading-[1.64] text-neutral-600 dark:text-white">
-                  Find the right contact for your question.
-                </p>
-              </div>
-              <span className="mt-8 text-[14px] font-semibold text-[#1F4532] dark:text-[#52B788] group-hover:underline">
-                Visit support
-              </span>
-            </Link>
+                <span className="mt-8 text-[14px] font-semibold text-black group-hover:underline">
+                  Visit support
+                </span>
+              </Link>
+            </AnimatedContent>
           </div>
         </div>
       </section>
@@ -859,9 +932,7 @@ function FaqsContent() {
 
 export default function FaqsPage() {
   return (
-    <Suspense
-      fallback={<div className="min-h-screen bg-white dark:bg-neutral-950" />}
-    >
+    <Suspense fallback={<div className="min-h-screen bg-[#F3F4F6]" />}>
       <FaqsContent />
     </Suspense>
   );

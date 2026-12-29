@@ -8,7 +8,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/shell/ui/button';
 import TestRideModal from '@/components/test-ride/TestRideModal';
+import SplitText from '@/components/reactbits/SplitText';
 import FlioNeoFeatures from './components/Features';
+import FlioNeoSpecs from './components/SpecsSheet';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -150,7 +152,7 @@ export default function FlioNeoPage() {
           );
         });
 
-        // Center copy: gentle rise + fade
+        // Center copy eyebrow & subtitle: gentle rise + fade
         gsap.fromTo(
           slideSection.querySelectorAll('[data-glide-copy]'),
           { y: 24, opacity: 0 },
@@ -334,28 +336,29 @@ export default function FlioNeoPage() {
         {/* Center Headline */}
         <div
           data-glide-copy-wrap
-          className="relative z-20 w-full px-6 text-center py-10 sm:py-16"
+          className="relative z-20 flex w-full flex-col items-center px-6 py-10 text-center sm:py-16"
         >
           <p
             data-glide-copy
-            className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.28em] text-[#1F5E80]/80 mb-3"
+            className="text-sm font-semibold uppercase tracking-[0.22em] text-[#4A89B0]"
           >
             Coastal Edition
           </p>
-          <h2
-            data-glide-copy
-            className="text-3xl sm:text-5xl lg:text-[56px] leading-[1.05] tracking-[-0.03em]"
-          >
-            <span className="font-black uppercase">Tone on Tone</span>
-            <span className="block sm:inline font-serif italic font-normal text-[#1B5370] sm:ml-3">
-              Pure Breeze
-            </span>
-          </h2>
+
+          <SplitText
+            text="TONE ON TONE"
+            className="mt-2 font-oswald text-5xl font-bold uppercase leading-none tracking-[0.02em] text-[#1D232A] sm:text-7xl lg:text-8xl"
+            delay={40}
+            duration={0.6}
+            ease="power3.out"
+            threshold={0.15}
+          />
+
           <p
             data-glide-copy
-            className="mt-4 text-sm sm:text-base font-medium tracking-[0.01em] text-[#10232C]/65 max-w-md mx-auto"
+            className="mt-4 max-w-md text-sm font-medium tracking-[0.01em] text-[#10232C]/65 sm:text-base"
           >
-            Dive into a lighter, quieter everyday commute.
+            Pure breeze — dive into a lighter, quieter everyday commute.
           </p>
         </div>
 
@@ -513,115 +516,8 @@ export default function FlioNeoPage() {
       {/* 4. FEATURES CHAPTERS — AnimatedContent + SplitText */}
       <FlioNeoFeatures />
 
-      {/* 5. VARIANTS & SPECIFICATIONS */}
-      <section
-        id="specs"
-        className="w-full py-14 sm:py-24 px-4 sm:px-10 lg:px-16 bg-white dark:bg-neutral-950 text-[#10232C] dark:text-white border-t border-[#10232C]/8 dark:border-white/10"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-8 border-b border-[#10232C]/12 dark:border-white/15">
-            <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#2B6E8C] dark:text-[#7AC5E8]">
-                Variants &amp; Specs
-              </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-tight">
-                Flio Neo
-              </h2>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Select battery variant"
-              className="inline-flex items-center gap-1 rounded-full bg-[#EEF5F9] dark:bg-white/10 p-1 self-start sm:self-auto"
-            >
-              {VARIANTS.map((variant) => {
-                const isSelected = variant.id === activeVariantId;
-                return (
-                  <button
-                    key={variant.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveVariantId(variant.id)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
-                      isSelected
-                        ? 'bg-[#10232C] text-white dark:bg-[#7AC5E8] dark:text-[#10232C] shadow-sm'
-                        : 'text-[#10232C]/65 hover:text-[#10232C] dark:text-white/70 dark:hover:text-white'
-                    }`}
-                  >
-                    {variant.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-7 gap-x-5 py-8 sm:py-10 border-b border-[#10232C]/12 dark:border-white/15">
-            <div>
-              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
-                Range
-              </p>
-              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
-                {activeVariant.range}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
-                Top Speed
-              </p>
-              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
-                {activeVariant.topSpeed}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
-                Charge Time
-              </p>
-              <p className="mt-1.5 text-xl sm:text-3xl font-semibold tracking-tight">
-                {activeVariant.chargeTime}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[#10232C]/55 dark:text-white/55">
-                Battery
-              </p>
-              <p className="mt-1.5 text-lg sm:text-2xl font-semibold tracking-tight">
-                {activeVariant.battery}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-            {CONSTANT_SPECS.map((spec) => (
-              <div
-                key={spec.label}
-                className="py-4 flex items-center justify-between gap-4 border-b border-[#10232C]/10 dark:border-white/10"
-              >
-                <span className="text-sm text-[#10232C]/60 dark:text-white/60">
-                  {spec.label}
-                </span>
-                <span className="text-sm font-medium text-right">
-                  {spec.value}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs text-[#10232C]/50 dark:text-white/50">
-              *Indicative figures. Confirm final specs and pricing with your
-              nearest Ozotec dealer.
-            </p>
-            <Button
-              type="button"
-              onClick={() => setTestRideOpen(true)}
-              className="h-11 px-6 rounded-full bg-[#10232C] text-white hover:bg-[#1B3A48] dark:bg-[#7AC5E8] dark:text-[#10232C] dark:hover:bg-[#9AD4EF] shrink-0 cursor-pointer self-start sm:self-auto"
-            >
-              Book Test Ride
-            </Button>
-          </div>
-        </div>
-      </section>
+      {/* 5. SPECIFICATIONS SHEET */}
+      <FlioNeoSpecs onBookTestRide={() => setTestRideOpen(true)} />
 
       <TestRideModal
         isOpen={testRideOpen}

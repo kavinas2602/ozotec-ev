@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
@@ -38,6 +37,66 @@ function ChapterHeading({
         threshold={0.1}
       />
     </div>
+  );
+}
+
+function FullWidthBanner({
+  imageSrc,
+  imageAlt,
+  imageLabel,
+  title,
+  subtitle,
+  delay = 0,
+}: {
+  imageSrc?: string;
+  imageAlt: string;
+  imageLabel: string;
+  title: string;
+  subtitle: string;
+  delay?: number;
+}) {
+  return (
+    <AnimatedContent
+      distance={75}
+      direction="vertical"
+      duration={0.8}
+      ease="back.out(1.2)"
+      initialOpacity={0}
+      animateOpacity
+      scale={0.92}
+      threshold={0.1}
+      delay={delay}
+      once={false}
+    >
+      <div className="relative h-[300px] w-full overflow-hidden rounded-3xl bg-[#1d222b] sm:h-[360px] lg:h-[400px]">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            sizes="(max-width: 1120px) 100vw, 1120px"
+            className="object-cover object-center"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center px-6 text-center text-xs font-medium uppercase tracking-[0.14em] text-white/50">
+            {imageLabel}
+          </div>
+        )}
+
+        {/* Subtle dark gradient so white HTML text stays readable */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/55 via-black/15 to-transparent" />
+
+        {/* Bottom-left HTML text overlay */}
+        <div className="absolute bottom-6 left-6 z-10 max-w-md text-left text-white sm:bottom-10 sm:left-10">
+          <h3 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            {title}
+          </h3>
+          <p className="mt-2 text-sm font-medium text-white/90 sm:text-base">
+            {subtitle}
+          </p>
+        </div>
+      </div>
+    </AnimatedContent>
   );
 }
 
@@ -163,7 +222,7 @@ export default function FlioMaxFeatures() {
           <ChapterHeading eyebrow="Safer" title="SAFETY" />
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/disc-brake.png"
+            imageSrc="/images/vehicles/flio-max/features/disc-brake.png"
             imageAlt="FLIO MAX Front and Rear Disc Brakes"
             imageLabel="Disc Brake Close-up"
             cardBg="bg-white"
@@ -177,10 +236,10 @@ export default function FlioMaxFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/led-headlamp.png"
-            imageAlt="FLIO MAX LED Headlamp"
-            imageLabel="LED Headlamp Close-up"
-            cardBg="bg-[#dfeef4]"
+            imageSrc="/images/vehicles/flio-max/features/hill-hold.png"
+            imageAlt="FLIO MAX Hill Hold Assist"
+            imageLabel="Hill Hold Assist Close-up"
+            cardBg="bg-[#ffffff]"
             fadeFrom="from-[#dfeef4]"
             desktopImageBg="md:bg-[#f2efe8]"
             imageSide="right"
@@ -192,9 +251,9 @@ export default function FlioMaxFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/side-stand.png"
-            imageAlt="FLIO MAX Side Stand Sensor"
-            imageLabel="Side Stand Close-up"
+            imageSrc="/images/vehicles/flio-max/features/cruise-control.png"
+            imageAlt="FLIO MAX Cruise Control"
+            imageLabel="Cruise Control Close-up"
             cardBg="bg-[#f2efe8]"
             fadeFrom="from-[#f2efe8]"
             imageSide="left"
@@ -202,9 +261,7 @@ export default function FlioMaxFeatures() {
             delay={0.05}
           >
             <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Side Stand
-              <br />
-              Sensor
+              Cruise control
             </h3>
           </FeaturePair>
         </section>
@@ -216,7 +273,7 @@ export default function FlioMaxFeatures() {
           <ChapterHeading eyebrow="Easy" title="EASE" />
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/rear-wheel.png"
+            imageSrc="/images/vehicles/flio-max/features/reverse.png"
             imageAlt="FLIO MAX Rear Profile"
             imageLabel="Handlebar / Rear Shot"
             cardBg="bg-white"
@@ -240,8 +297,6 @@ export default function FlioMaxFeatures() {
             delay={0.05}
           >
             <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Cruise Control
-              <br />
               USB Port
             </h3>
           </FeaturePair>
@@ -272,7 +327,7 @@ export default function FlioMaxFeatures() {
           <ChapterHeading eyebrow="Fits" title="FITTINGLY" />
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/seat.png"
+            imageSrc="/images/vehicles/flio-max/features/seat.png"
             imageAlt="FLIO MAX 70 cm Extended Seat"
             imageLabel="Extended Seat Close-up"
             cardBg="bg-[#dfeef4]"
@@ -310,77 +365,27 @@ export default function FlioMaxFeatures() {
         </section>
 
         {/* ---------------------------------------------------------------- */}
-        {/* CLOSING: Compare & Test Ride                                     */}
+        {/* CHAPTER 4: MOVE (RANGE & MAX SPEED)                              */}
         {/* ---------------------------------------------------------------- */}
-        <section aria-label="Choose your color" className="pt-8 text-center">
-          <SplitText
-            text="CHOOSE YOUR RIDE"
-            className="font-oswald text-4xl font-bold uppercase tracking-[0.02em] text-[#1d222b] sm:text-5xl"
-            delay={35}
-            duration={0.55}
-            ease="power3.out"
-            threshold={0.1}
+        <section aria-label="Performance" className="space-y-5">
+          <ChapterHeading eyebrow="Ready to" title="MOVE" />
+
+          <FullWidthBanner
+            imageSrc="/images/vehicles/flio-max/features/go-far.png"
+            imageAlt="FLIO MAX long range ride"
+            imageLabel="Go Far — Range Banner"
+            title="Go Far"
+            subtitle="Range up to 120 km*"
           />
-          <div className="mt-3">
-            <Link
-              href="/compare"
-              className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[#3e6f9e] hover:underline"
-            >
-              Compare Flio Models &rsaquo;
-            </Link>
-          </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {[
-              { name: 'Glossy White', src: undefined, label: 'White Scooter' },
-              { name: 'Cosmic Blue', src: undefined, label: 'Blue Scooter' },
-              { name: 'Glossy Silver', src: undefined, label: 'Silver Scooter' },
-            ].map((variant, i) => (
-              <AnimatedContent
-                key={variant.name}
-                distance={75}
-                direction="vertical"
-                duration={0.8}
-                ease="back.out(1.2)"
-                initialOpacity={0}
-                animateOpacity
-                scale={0.92}
-                threshold={0.1}
-                delay={i * 0.08}
-                once={false}
-              >
-                <div className="flex flex-col items-center rounded-3xl bg-white p-6">
-                  <div className="relative flex aspect-[4/3] min-h-[200px] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#f4f5f7] sm:min-h-[220px]">
-                    {variant.src ? (
-                      <Image
-                        src={variant.src}
-                        alt={`FLIO MAX in ${variant.name}`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                        className="object-contain p-4"
-                      />
-                    ) : (
-                      <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#6b7280]">
-                        {variant.label}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-5 text-base font-semibold text-[#1d222b]">
-                    {variant.name}
-                  </p>
-                </div>
-              </AnimatedContent>
-            ))}
-          </div>
-
-          <div className="mt-12">
-            <Link
-              href="/test-ride"
-              className="inline-flex items-center justify-center rounded-full bg-[#1d222b] px-9 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-[#3e6f9e]"
-            >
-              Book a Test Ride
-            </Link>
-          </div>
+          <FullWidthBanner
+            imageSrc="/images/vehicles/flio-max/features/ride-fast.png"
+            imageAlt="FLIO MAX riding fast on the road"
+            imageLabel="Ride Fast — Speed Banner"
+            title="Ride Fast"
+            subtitle="Ride up to 75 km/h*"
+            delay={0.05}
+          />
         </section>
       </div>
     </div>

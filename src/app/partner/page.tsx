@@ -4,6 +4,8 @@ import ConsentCheckboxes from "@/components/shell/ConsentCheckboxes";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -76,10 +78,6 @@ export default function PartnerPage() {
       }
     }
   }, []);
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
 
   const scrollToFormWithType = (type: EnquiryType) => {
     setForm((prev) => ({ ...prev, enquiryType: type }));
@@ -183,54 +181,69 @@ export default function PartnerPage() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-[#F3F4F6] text-neutral-600 antialiased`}
     >
       {/* 1. Hero Section */}
       <section className="mx-auto w-full max-w-[1440px] px-4 pt-12 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
-            <span className="mb-4 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+          <AnimatedContent
+            distance={35}
+            direction="vertical"
+            duration={0.7}
+            className="lg:col-span-6"
+          >
+            <span className="mb-4 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
               THE NEXT OPPORTUNITY IS ELECTRIC
             </span>
 
             <h1 className="mb-6 text-[46px] leading-[1.06] tracking-[-0.03em] sm:text-[58px] lg:text-[64px]">
-              <span className="block font-medium text-neutral-950 dark:text-white">
-                Let&apos;s move
-              </span>
-              <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
-                business forward.
-              </span>
+              <SplitText
+                text="Let's move"
+                className="block font-medium text-black"
+                delay={30}
+                duration={0.6}
+                ease="power3.out"
+                threshold={0.1}
+                textAlign="left"
+              />
+              <SplitText
+                text="business forward."
+                className="block font-medium tracking-[-0.025em] text-neutral-500"
+                delay={40}
+                duration={0.6}
+                ease="power3.out"
+                threshold={0.1}
+                textAlign="left"
+              />
             </h1>
 
-            <p className="mb-8 max-w-[490px] text-[15px] leading-[1.68] text-neutral-600 dark:text-white sm:text-[15.5px]">
-              Bring electric mobility to your community. Build a fleet around
-              your everyday operations. Find your next chapter with Ozotec.
+            <p className="mb-8 max-w-[490px] text-[15px] leading-[1.68] text-neutral-600 sm:text-[15.5px]">
+              Bring electric mobility to your community. Partner with Ozotec on
+              retail or service operations and find your next chapter.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => scrollToFormWithType("dealership")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] px-7 py-3.5 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(31,69,50,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black"
+                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-black px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-800"
               >
                 Become a partner
               </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection("fleets")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black px-6 py-3.5 text-[13px] font-semibold text-neutral-950 dark:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] hover:text-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
-              >
-                Explore fleet solutions
-              </button>
             </div>
-          </div>
+          </AnimatedContent>
 
-          <div className="lg:col-span-6">
-            <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[22px] border border-[#E1E8DC] dark:border-2 dark:border-white/30 bg-[#EBF1E5] dark:bg-black p-7 sm:min-h-[430px] sm:p-9">
+          <AnimatedContent
+            distance={40}
+            direction="vertical"
+            duration={0.7}
+            delay={0.08}
+            className="lg:col-span-6"
+          >
+            <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-7 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:min-h-[430px] sm:p-9">
               <div
                 aria-hidden="true"
-                className="pointer-events-none relative z-0 select-none text-[44px] font-semibold leading-[0.94] tracking-[-0.03em] text-[#1F4532]/15 dark:text-[#52B788]/25 sm:text-[56px]"
+                className="pointer-events-none relative z-0 select-none text-[44px] font-semibold leading-[0.94] tracking-[-0.03em] text-black/10 sm:text-[56px]"
               >
                 MORE
                 <br />
@@ -241,15 +254,18 @@ export default function PartnerPage() {
                 <img
                   src="/images/ozotec-bheem.png"
                   alt="Ozotec Bheem electric utility vehicle"
-                  className="h-auto max-h-[290px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(29,40,35,0.14)] sm:max-h-[330px]"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="h-auto max-h-[290px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)] sm:max-h-[330px]"
                 />
               </div>
 
-              <p className="relative z-20 text-[12.5px] font-medium text-neutral-600 dark:text-white">
+              <p className="relative z-20 text-[12.5px] font-medium text-neutral-600">
                 Built for your next move.
               </p>
             </div>
-          </div>
+          </AnimatedContent>
         </div>
       </section>
 
@@ -259,15 +275,23 @@ export default function PartnerPage() {
         className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
       >
         <div className="mb-10 max-w-[780px]">
-          <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+          <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
             GROW SOMETHING THAT MOVES PEOPLE
           </span>
 
-          <h2 className="mb-2.5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
-            Your local knowledge. Our electric ambition.
+          <h2 className="mb-2.5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-black sm:text-[42px]">
+            <SplitText
+              text="Your local knowledge. Our electric ambition."
+              className="block"
+              delay={25}
+              duration={0.55}
+              ease="power3.out"
+              threshold={0.15}
+              textAlign="left"
+            />
           </h2>
 
-          <p className="text-[14.5px] leading-[1.6] text-neutral-600 dark:text-white">
+          <p className="text-[14.5px] leading-[1.6] text-neutral-600">
             Start a conversation about bringing Ozotec closer to the riders in
             your community.
           </p>
@@ -275,368 +299,234 @@ export default function PartnerPage() {
 
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
           {/* Card 1: Dealership Partners */}
-          <div className="flex flex-col justify-between rounded-[22px] border border-[#E1E8DC] dark:border-2 dark:border-white/30 bg-[#F1F5EC] dark:bg-black p-8 sm:p-11 transition-all duration-300 hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60">
-            <div>
-              <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-9 w-9"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.75}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 9l1.5-5h15L21 9" />
-                  <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
-                  <path d="M5 12v8h14v-8" />
-                  <path d="M9 20v-4h6v4" />
-                </svg>
+          <AnimatedContent distance={35} direction="vertical" duration={0.65}>
+            <div className="flex h-full flex-col justify-between rounded-[22px] bg-neutral-950 p-8 text-white shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:shadow-xl sm:p-11">
+              <div>
+                <div className="mb-6 text-white">
+                  <svg
+                    className="h-9 w-9"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 9l1.5-5h15L21 9" />
+                    <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
+                    <path d="M5 12v8h14v-8" />
+                    <path d="M9 20v-4h6v4" />
+                  </svg>
+                </div>
+
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
+                  DEALERSHIP PARTNERS
+                </span>
+
+                <h3 className="mb-4 text-[28px] font-medium leading-[1.16] tracking-[-0.02em] text-white sm:text-[32px]">
+                  Bring a new choice
+                  <br />
+                  to your community.
+                </h3>
+
+                <p className="mb-6 max-w-[440px] text-[14px] leading-[1.68] text-white/75">
+                  Tell us about your city, business experience, location and
+                  plans. We&apos;ll help you explore the fit and discuss the
+                  requirements.
+                </p>
+
+                <ul className="mb-9 space-y-2.5 text-[13px] font-medium text-white">
+                  {[
+                    "Retail and customer experience",
+                    "Vehicle enquiries and test rides",
+                    "Local market opportunities",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
-                DEALERSHIP PARTNERS
-              </span>
-
-              <h3 className="mb-4 text-[28px] font-medium leading-[1.16] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[32px]">
-                Bring a new choice
-                <br />
-                to your community.
-              </h3>
-
-              <p className="mb-6 max-w-[440px] text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                Tell us about your city, business experience, location and
-                plans. We&apos;ll help you explore the fit and discuss the
-                requirements.
-              </p>
-
-              <ul className="mb-9 space-y-2.5 text-[13px] font-medium text-[#1F4532] dark:text-white">
-                {[
-                  "Retail and customer experience",
-                  "Vehicle enquiries and test rides",
-                  "Local market opportunities",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F4532] dark:bg-[#52B788]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => scrollToFormWithType("dealership")}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
+                >
+                  Explore a dealership
+                </button>
+              </div>
             </div>
-
-            <div>
-              <button
-                type="button"
-                onClick={() => scrollToFormWithType("dealership")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black"
-              >
-                Explore a dealership
-              </button>
-            </div>
-          </div>
+          </AnimatedContent>
 
           {/* Card 2: Service Partners */}
-          <div className="flex flex-col justify-between rounded-[22px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-8 sm:p-11 transition-all duration-300 hover:shadow-lg hover:border-[#1F4532]/40 dark:hover:border-[#52B788]/60">
-            <div>
-              <div className="mb-6 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-9 w-9"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.75}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+          <AnimatedContent
+            distance={35}
+            direction="vertical"
+            duration={0.65}
+            delay={0.08}
+          >
+            <div className="flex h-full flex-col justify-between rounded-[22px] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 hover:shadow-lg sm:p-11">
+              <div>
+                <div className="mb-6 text-black">
+                  <svg
+                    className="h-9 w-9"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-500">
+                  SERVICE PARTNERS
+                </span>
+
+                <h3 className="mb-4 text-[28px] font-medium leading-[1.16] tracking-[-0.02em] text-black sm:text-[32px]">
+                  Keep the everyday
+                  <br />
+                  moving forward.
+                </h3>
+
+                <p className="mb-6 max-w-[440px] text-[14px] leading-[1.68] text-neutral-600">
+                  Have workshop expertise and a customer-first approach? Share
+                  your capabilities and talk about service partnership
+                  opportunities.
+                </p>
+
+                <ul className="mb-9 space-y-2.5 text-[13px] font-medium text-black">
+                  {[
+                    "Technical capability and facilities",
+                    "Local rider support",
+                    "Service readiness and training needs",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => scrollToFormWithType("service")}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#F3F4F6] px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
                 >
-                  <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
-                </svg>
+                  Enquire about service partnership
+                </button>
               </div>
-
-              <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
-                SERVICE PARTNERS
-              </span>
-
-              <h3 className="mb-4 text-[28px] font-medium leading-[1.16] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[32px]">
-                Keep the everyday
-                <br />
-                moving forward.
-              </h3>
-
-              <p className="mb-6 max-w-[440px] text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                Have workshop expertise and a customer-first approach? Share
-                your capabilities and talk about service partnership
-                opportunities.
-              </p>
-
-              <ul className="mb-9 space-y-2.5 text-[13px] font-medium text-[#1F4532] dark:text-white">
-                {[
-                  "Technical capability and facilities",
-                  "Local rider support",
-                  "Service readiness and training needs",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F4532] dark:bg-[#52B788]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-
-            <div>
-              <button
-                type="button"
-                onClick={() => scrollToFormWithType("service")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black px-7 py-3.5 text-[13px] font-semibold text-neutral-950 dark:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] hover:text-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
-              >
-                Enquire about service partnership
-              </button>
-            </div>
-          </div>
+          </AnimatedContent>
         </div>
       </section>
 
-      {/* 3. Fleets That Fit Your Operation */}
-      <section
-        id="fleets"
-        className="w-full scroll-mt-24 bg-[#F3F6EF] dark:bg-neutral-950 border-y border-neutral-200/80 dark:border-y dark:border-white/20 py-16 sm:py-22 transition-colors duration-200"
-      >
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="relative flex min-h-[340px] items-center justify-center lg:col-span-6 sm:min-h-[400px]">
-              <div
-                aria-hidden="true"
-                className="absolute h-[300px] w-[360px] rounded-[54%_46%_48%_52%/52%_48%_52%_48%] bg-[#E2EBDA] dark:bg-black dark:border-2 dark:border-white/30 sm:h-[360px] sm:w-[460px]"
-              />
-              <img
-                src="/images/ozotec-bheem-lite.png"
-                alt="Ozotec Bheem Lite utility vehicle"
-                className="relative z-10 h-auto max-h-[280px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(29,40,35,0.14)] sm:max-h-[330px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-2 left-0 z-20 select-none text-[32px] font-semibold leading-[0.98] tracking-[-0.025em] text-[#1F4532]/25 dark:text-[#52B788]/40 sm:bottom-4 sm:text-[42px]"
-              >
-                WORK DAYS.
-                <br />
-                ELECTRIC WAYS.
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
-                FLEETS THAT FIT YOUR OPERATION
-              </span>
-
-              <h2 className="mb-5 text-[34px] font-medium leading-[1.1] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
-                Your routes.
-                <br />
-                Your workload.
-                <br />
-                Your electric plan.
-              </h2>
-
-              <p className="mb-7 max-w-[500px] text-[14.5px] leading-[1.68] text-neutral-600 dark:text-white">
-                From daily deliveries to business travel, the right setup starts
-                with your actual operation. Let&apos;s look at routes, load,
-                charging access and support together.
-              </p>
-
-              <div className="mb-9 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-                <div className="flex items-center gap-3 text-[13.5px] font-medium text-neutral-700 dark:text-white">
-                  <svg
-                    className="h-5.5 w-5.5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1"
-                    />
-                  </svg>
-                  <span>Daily distance &amp; payload</span>
-                </div>
-
-                <div className="flex items-center gap-3 text-[13.5px] font-medium text-neutral-700 dark:text-white">
-                  <svg
-                    className="h-5.5 w-5.5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13 10V3L4 14h7v7l9-11h-7z"
-                    />
-                  </svg>
-                  <span>Charging &amp; shift planning</span>
-                </div>
-
-                <div className="flex items-center gap-3 text-[13.5px] font-medium text-neutral-700 dark:text-white">
-                  <svg
-                    className="h-5.5 w-5.5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
-                    />
-                  </svg>
-                  <span>Service &amp; operating needs</span>
-                </div>
-
-                <div className="flex items-center gap-3 text-[13.5px] font-medium text-neutral-700 dark:text-white">
-                  <svg
-                    className="h-5.5 w-5.5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
-                  <span>Total cost discussions</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => scrollToFormWithType("dealership")}
-                className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] px-7 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black"
-              >
-                Discuss your fleet
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. From an Idea to the Next Step */}
-      <section className="mx-auto w-full max-w-[1440px] px-4 pt-16 pb-14 sm:px-6 sm:pt-20 lg:px-8">
+      {/* 3. From an Idea to the Next Step */}
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:px-8">
         <div className="mb-10">
-          <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+          <span className="mb-2.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-black/60">
             A CONVERSATION, THEN A CLEAR PLAN
           </span>
 
-          <h2 className="text-[34px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[42px]">
+          <h2 className="text-[34px] font-medium tracking-[-0.025em] text-black sm:text-[42px]">
             From an idea to the next step.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 border-t border-neutral-200 dark:border-white/25 pt-9 md:grid-cols-3">
-          <div>
-            <div className="mb-5 grid h-13 w-13 place-items-center rounded-full bg-[#EFF4EA] dark:bg-black dark:border-2 dark:border-white/30 text-[#1F4532] dark:text-[#52B788]">
-              <svg
-                className="h-6.5 w-6.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 9l1.5-5h15L21 9" />
-                <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
-                <path d="M5 12v8h14v-8" />
-              </svg>
-            </div>
-            <h3 className="mb-2 text-[17px] font-semibold text-neutral-950 dark:text-white">
-              Tell us your plans
-            </h3>
-            <p className="max-w-[340px] text-[13.5px] leading-[1.65] text-neutral-600 dark:text-white">
-              Share your city, business profile and the opportunity you see.
-            </p>
-          </div>
-
-          <div>
-            <div className="mb-5 grid h-13 w-13 place-items-center rounded-full bg-[#EFF4EA] dark:bg-black dark:border-2 dark:border-white/30 text-[#1F4532] dark:text-[#52B788]">
-              <svg
-                className="h-6.5 w-6.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+        <div className="grid grid-cols-1 gap-8 border-t border-black/10 pt-9 md:grid-cols-3">
+          {[
+            {
+              title: "Tell us your plans",
+              desc: "Share your city, business profile and the opportunity you see.",
+              icon: (
+                <>
+                  <path d="M3 9l1.5-5h15L21 9" />
+                  <path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" />
+                  <path d="M5 12v8h14v-8" />
+                </>
+              ),
+            },
+            {
+              title: "Find the right fit",
+              desc: "Discuss the requirements, local needs and practical questions.",
+              icon: (
                 <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            </div>
-            <h3 className="mb-2 text-[17px] font-semibold text-neutral-950 dark:text-white">
-              Find the right fit
-            </h3>
-            <p className="max-w-[340px] text-[13.5px] leading-[1.65] text-neutral-600 dark:text-white">
-              Discuss the requirements, local needs and practical questions.
-            </p>
-          </div>
-
-          <div>
-            <div className="mb-5 grid h-13 w-13 place-items-center rounded-full bg-[#EFF4EA] dark:bg-black dark:border-2 dark:border-white/30 text-[#1F4532] dark:text-[#52B788]">
-              <svg
-                className="h-6.5 w-6.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
-                <path d="M3.27 6.96L12 12.01l8.73-5.05" />
-                <path d="M12 22.08V12" />
-              </svg>
-            </div>
-            <h3 className="mb-2 text-[17px] font-semibold text-neutral-950 dark:text-white">
-              Work through the details
-            </h3>
-            <p className="max-w-[340px] text-[13.5px] leading-[1.65] text-neutral-600 dark:text-white">
-              Review the proposed terms and next steps with the Ozotec team.
-            </p>
-          </div>
+              ),
+            },
+            {
+              title: "Work through the details",
+              desc: "Review the proposed terms and next steps with the Ozotec team.",
+              icon: (
+                <>
+                  <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                  <path d="M3.27 6.96L12 12.01l8.73-5.05" />
+                  <path d="M12 22.08V12" />
+                </>
+              ),
+            },
+          ].map((step, idx) => (
+            <AnimatedContent
+              key={step.title}
+              distance={30}
+              direction="vertical"
+              duration={0.6}
+              delay={idx * 0.08}
+            >
+              <div className="mb-5 grid h-13 w-13 place-items-center rounded-full bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                <svg
+                  className="h-6.5 w-6.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {step.icon}
+                </svg>
+              </div>
+              <h3 className="mb-2 text-[17px] font-semibold text-black">
+                {step.title}
+              </h3>
+              <p className="max-w-[340px] text-[13.5px] leading-[1.65] text-neutral-600">
+                {step.desc}
+              </p>
+            </AnimatedContent>
+          ))}
         </div>
       </section>
 
-      {/* 5. Inline Dealership & Partnership Application Form (#apply) */}
+      {/* 4. Inline Dealership & Partnership Application Form (#apply) */}
       <section
         id="apply"
         className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
       >
-        <div className="overflow-hidden rounded-[24px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-10 lg:p-12">
+        <div className="overflow-hidden rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Intro Column */}
             <div className="lg:col-span-4">
-              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-[#1F4532] dark:text-[#52B788]">
+              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-black">
                 Official Form
               </span>
-              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[36px]">
+              <h2 className="mt-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-black sm:text-[36px]">
                 Apply for an Ozotec EV dealership
               </h2>
-              <p className="mt-3 text-[14.5px] leading-[1.65] text-neutral-600 dark:text-white">
+              <p className="mt-3 text-[14.5px] leading-[1.65] text-neutral-600">
                 Three quick questions, then your contact details. Your enquiry
                 will go directly to the Ozotec dealership team.
               </p>
 
               {/* Safety Notice */}
-              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 p-4 text-[12.5px] leading-[1.55] text-neutral-600 dark:text-white">
+              <div className="mt-7 flex items-start gap-3 rounded-2xl bg-[#F3F4F6] p-4 text-[12.5px] leading-[1.55] text-neutral-600">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -649,7 +539,7 @@ export default function PartnerPage() {
                   />
                 </svg>
                 <span>
-                  <strong className="font-semibold text-neutral-950 dark:text-white">
+                  <strong className="font-semibold text-black">
                     Application safety:
                   </strong>{" "}
                   Ozotec does not request payments, OTPs, bank details, or
@@ -660,10 +550,10 @@ export default function PartnerPage() {
 
             {/* Right Clean Form Column */}
             <div className="lg:col-span-8">
-              <div className="rounded-[20px] border border-neutral-200 dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 sm:p-8">
+              <div className="rounded-[20px] bg-[#F3F4F6] p-6 sm:p-8">
                 {submitted ? (
                   <div className="flex flex-col items-center justify-center py-10 text-center">
-                    <div className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-[#1F4532]/20 dark:border-[#52B788]/50 bg-white dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788]">
+                    <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-white text-black shadow-xs">
                       <svg
                         className="h-7 w-7"
                         fill="none"
@@ -678,10 +568,10 @@ export default function PartnerPage() {
                         />
                       </svg>
                     </div>
-                    <h3 className="text-[24px] font-semibold text-neutral-950 dark:text-white">
+                    <h3 className="text-[24px] font-semibold text-black">
                       Application received
                     </h3>
-                    <p className="mt-2 max-w-[400px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
+                    <p className="mt-2 max-w-[400px] text-[14px] leading-[1.6] text-neutral-600">
                       Thank you, {form.fullName || "partner"}. Our dealership
                       team will reach out to you on +91 {form.phone} shortly.
                     </p>
@@ -692,16 +582,16 @@ export default function PartnerPage() {
                         setGpsStatus("idle");
                         setSubmitted(false);
                       }}
-                      className="mt-7 cursor-pointer rounded-full border border-neutral-300 dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-2.5 text-[13px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
+                      className="mt-7 cursor-pointer rounded-full bg-black px-6 py-2.5 text-[13px] font-semibold text-white transition hover:bg-neutral-800"
                     >
                       Submit another enquiry
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    {/* Enquiry Type Selector (Dealership & Service only) */}
+                    {/* Enquiry Type Selector */}
                     <div>
-                      <span className="mb-2.5 block text-[13px] font-semibold text-neutral-950 dark:text-white">
+                      <span className="mb-2.5 block text-[13px] font-semibold text-black">
                         Partnership type
                       </span>
                       <div className="flex flex-wrap gap-2.5">
@@ -724,8 +614,8 @@ export default function PartnerPage() {
                               }
                               className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition ${
                                 active
-                                  ? "bg-[#1F4532] text-white"
-                                  : "border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white hover:border-[#1F4532] dark:hover:border-[#52B788]"
+                                  ? "bg-black text-white"
+                                  : "bg-white text-neutral-600 hover:text-black"
                               }`}
                             >
                               {opt.label}
@@ -735,9 +625,9 @@ export default function PartnerPage() {
                       </div>
                     </div>
 
-                    {/* Q1: When would you like to start? */}
+                    {/* Q1 */}
                     <div>
-                      <span className="mb-2.5 block text-[14px] font-semibold text-neutral-950 dark:text-white">
+                      <span className="mb-2.5 block text-[14px] font-semibold text-black">
                         When would you like to start? *
                       </span>
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -746,10 +636,10 @@ export default function PartnerPage() {
                           return (
                             <label
                               key={option}
-                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px] font-medium transition ${
+                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-3 text-[13.5px] font-medium transition ${
                                 checked
-                                  ? "border-[#1F4532] dark:border-[#52B788] bg-[#F3F6F1] dark:bg-[#131C17] text-neutral-950 dark:text-white ring-1 ring-[#1F4532] dark:ring-[#52B788]"
-                                  : "border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white hover:border-neutral-400 dark:hover:border-white/60"
+                                  ? "bg-black text-white"
+                                  : "bg-white text-neutral-700 hover:bg-neutral-50"
                               }`}
                             >
                               <input
@@ -763,7 +653,7 @@ export default function PartnerPage() {
                                     startTimeline: e.target.value,
                                   }))
                                 }
-                                className="h-4 w-4 accent-[#1F4532] dark:accent-[#52B788]"
+                                className="h-4 w-4 accent-black"
                               />
                               <span>{option}</span>
                             </label>
@@ -772,9 +662,9 @@ export default function PartnerPage() {
                       </div>
                     </div>
 
-                    {/* Q2: How much are you planning to invest? */}
+                    {/* Q2 */}
                     <div>
-                      <span className="mb-2.5 block text-[14px] font-semibold text-neutral-950 dark:text-white">
+                      <span className="mb-2.5 block text-[14px] font-semibold text-black">
                         How much are you planning to invest? *
                       </span>
                       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -783,10 +673,10 @@ export default function PartnerPage() {
                           return (
                             <label
                               key={option}
-                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px] font-medium transition ${
+                              className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-3 text-[13.5px] font-medium transition ${
                                 checked
-                                  ? "border-[#1F4532] dark:border-[#52B788] bg-[#F3F6F1] dark:bg-[#131C17] text-neutral-950 dark:text-white ring-1 ring-[#1F4532] dark:ring-[#52B788]"
-                                  : "border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white hover:border-neutral-400 dark:hover:border-white/60"
+                                  ? "bg-black text-white"
+                                  : "bg-white text-neutral-700 hover:bg-neutral-50"
                               }`}
                             >
                               <input
@@ -800,7 +690,7 @@ export default function PartnerPage() {
                                     investmentBudget: e.target.value,
                                   }))
                                 }
-                                className="h-4 w-4 accent-[#1F4532] dark:accent-[#52B788]"
+                                className="h-4 w-4 accent-black"
                               />
                               <span>{option}</span>
                             </label>
@@ -809,9 +699,9 @@ export default function PartnerPage() {
                       </div>
                     </div>
 
-                    {/* Q3: Do you currently run an automobile or EV business? */}
+                    {/* Q3 */}
                     <div>
-                      <span className="mb-2.5 block text-[14px] font-semibold text-neutral-950 dark:text-white">
+                      <span className="mb-2.5 block text-[14px] font-semibold text-black">
                         Do you currently run an automobile or EV business? *
                       </span>
                       <div className="flex flex-wrap gap-3">
@@ -820,10 +710,10 @@ export default function PartnerPage() {
                           return (
                             <label
                               key={option}
-                              className={`flex min-w-[120px] cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-[13.5px] font-medium transition ${
+                              className={`flex min-w-[120px] cursor-pointer items-center gap-2.5 rounded-xl px-4 py-3 text-[13.5px] font-medium transition ${
                                 checked
-                                  ? "border-[#1F4532] dark:border-[#52B788] bg-[#F3F6F1] dark:bg-[#131C17] text-neutral-950 dark:text-white ring-1 ring-[#1F4532] dark:ring-[#52B788]"
-                                  : "border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white hover:border-neutral-400 dark:hover:border-white/60"
+                                  ? "bg-black text-white"
+                                  : "bg-white text-neutral-700 hover:bg-neutral-50"
                               }`}
                             >
                               <input
@@ -837,7 +727,7 @@ export default function PartnerPage() {
                                     runsAutoOrEvBusiness: option,
                                   }))
                                 }
-                                className="h-4 w-4 accent-[#1F4532] dark:accent-[#52B788]"
+                                className="h-4 w-4 accent-black"
                               />
                               <span>{option}</span>
                             </label>
@@ -847,8 +737,8 @@ export default function PartnerPage() {
                     </div>
 
                     {/* Divider */}
-                    <div className="border-t border-neutral-200 dark:border-white/25 pt-6">
-                      <h3 className="mb-4 text-[15px] font-semibold text-neutral-950 dark:text-white">
+                    <div className="border-t border-black/10 pt-6">
+                      <h3 className="mb-4 text-[15px] font-semibold text-black">
                         How can our dealership team contact you?
                       </h3>
 
@@ -856,7 +746,7 @@ export default function PartnerPage() {
                         <div>
                           <label
                             htmlFor="apply-full-name"
-                            className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
+                            className="mb-1.5 block text-[13px] font-medium text-black"
                           >
                             Full name *
                           </label>
@@ -872,19 +762,19 @@ export default function PartnerPage() {
                               }))
                             }
                             placeholder="Your full name"
-                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
+                            className="w-full rounded-xl bg-white px-4 py-3 text-[14px] text-black placeholder:text-neutral-400 outline-none transition focus:ring-2 focus:ring-black/15"
                           />
                         </div>
 
                         <div>
                           <label
                             htmlFor="apply-phone"
-                            className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
+                            className="mb-1.5 block text-[13px] font-medium text-black"
                           >
                             Mobile number *
                           </label>
-                          <div className="flex items-center rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 transition focus-within:border-[#1F4532] dark:focus-within:border-[#52B788] focus-within:ring-1 focus-within:ring-[#1F4532] dark:focus-within:ring-[#52B788]">
-                            <span className="mr-2.5 shrink-0 whitespace-nowrap text-[13px] font-medium text-neutral-600 dark:text-white">
+                          <div className="flex items-center rounded-xl bg-white px-3.5 transition focus-within:ring-2 focus-within:ring-black/15">
+                            <span className="mr-2.5 shrink-0 whitespace-nowrap text-[13px] font-medium text-neutral-600">
                               IN +91
                             </span>
                             <input
@@ -902,7 +792,7 @@ export default function PartnerPage() {
                                 }))
                               }
                               placeholder="98765 43210"
-                              className="w-full bg-transparent py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none"
+                              className="w-full bg-transparent py-3 text-[14px] text-black placeholder:text-neutral-400 outline-none"
                             />
                           </div>
                         </div>
@@ -911,10 +801,10 @@ export default function PartnerPage() {
                       <div className="mt-4">
                         <label
                           htmlFor="apply-email"
-                          className="mb-1.5 block text-[13px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-1.5 block text-[13px] font-medium text-black"
                         >
                           Email address{" "}
-                          <span className="font-normal text-neutral-500 dark:text-white/70">
+                          <span className="font-normal text-neutral-500">
                             (optional)
                           </span>
                         </label>
@@ -929,21 +819,21 @@ export default function PartnerPage() {
                             }))
                           }
                           placeholder="you@example.com"
-                          className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[14px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
+                          className="w-full rounded-xl bg-white px-4 py-3 text-[14px] text-black placeholder:text-neutral-400 outline-none transition focus:ring-2 focus:ring-black/15"
                         />
                       </div>
 
-                      {/* Location (GPS or PIN code / District & State fallback) */}
-                      <div className="mt-5 rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-neutral-950 p-4">
+                      {/* Location */}
+                      <div className="mt-5 rounded-xl bg-white p-4">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                          <p className="text-[12.5px] leading-[1.5] text-neutral-600 dark:text-white">
+                          <p className="text-[12.5px] leading-[1.5] text-neutral-600">
                             Share your current GPS location, or enter your PIN
                             code / district and state below.
                           </p>
                           <button
                             type="button"
                             onClick={requestGpsLocation}
-                            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-300 dark:border-white/30 bg-white dark:bg-black px-4 py-2 text-[12px] font-semibold text-[#1F4532] dark:text-[#52B788] transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
+                            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#F3F4F6] px-4 py-2 text-[12px] font-semibold text-black transition hover:bg-neutral-200"
                           >
                             <svg
                               className="h-3.5 w-3.5"
@@ -967,7 +857,7 @@ export default function PartnerPage() {
                         </div>
 
                         {gpsStatus === "unavailable" && (
-                          <p className="mt-2 text-[12px] text-neutral-500 dark:text-white/80">
+                          <p className="mt-2 text-[12px] text-neutral-500">
                             GPS unavailable — please fill in your PIN code or
                             district and state below.
                           </p>
@@ -986,7 +876,7 @@ export default function PartnerPage() {
                               }))
                             }
                             placeholder="PIN code (e.g. 641659)"
-                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
+                            className="w-full rounded-xl bg-[#F3F4F6] px-3.5 py-2.5 text-[13.5px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                           />
                           <input
                             type="text"
@@ -998,7 +888,7 @@ export default function PartnerPage() {
                               }))
                             }
                             placeholder="District"
-                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
+                            className="w-full rounded-xl bg-[#F3F4F6] px-3.5 py-2.5 text-[13.5px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                           />
                           <input
                             type="text"
@@ -1010,7 +900,7 @@ export default function PartnerPage() {
                               }))
                             }
                             placeholder="State"
-                            className="w-full rounded-xl border border-neutral-200 dark:border-white/30 bg-white dark:bg-black px-3.5 py-2.5 text-[13.5px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788] focus:ring-1 focus:ring-[#1F4532] dark:focus:ring-[#52B788]"
+                            className="w-full rounded-xl bg-[#F3F4F6] px-3.5 py-2.5 text-[13.5px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                           />
                         </div>
                       </div>
@@ -1025,7 +915,7 @@ export default function PartnerPage() {
                     />
 
                     {errorMsg && (
-                      <p className="rounded-xl border border-red-200 dark:border-red-500/40 bg-red-50 dark:bg-red-950/40 px-4 py-2.5 text-[13px] text-red-700 dark:text-red-300">
+                      <p className="rounded-xl bg-red-50 px-4 py-2.5 text-[13px] text-red-700">
                         {errorMsg}
                       </p>
                     )}
@@ -1034,7 +924,7 @@ export default function PartnerPage() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full cursor-pointer rounded-full bg-[#1F4532] px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-[#173627] dark:hover:bg-[#52B788] dark:hover:text-black disabled:opacity-60 sm:w-auto sm:min-w-[220px]"
+                        className="w-full cursor-pointer rounded-full bg-black px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-60 sm:w-auto sm:min-w-[220px]"
                       >
                         {submitting ? "Submitting..." : "Submit application"}
                       </button>
@@ -1047,86 +937,91 @@ export default function PartnerPage() {
         </div>
       </section>
 
-      {/* 6. Dark Forest Green Test Ride CTA Banner */}
+      {/* 5. Dark Monochrome Test Ride CTA Banner */}
       <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-20 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[24px] bg-[#173628] dark:bg-black dark:border-2 dark:border-white/30 px-8 py-12 sm:px-14 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-12 h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-white/10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-28 h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-white/10"
-          />
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-14 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
-          </svg>
+        <AnimatedContent distance={35} direction="vertical" duration={0.7}>
+          <div className="relative overflow-hidden rounded-[24px] bg-neutral-950 px-8 py-12 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:px-14 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-12 h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-white/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-28 h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-white/10"
+            />
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-14 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
+            </svg>
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
-                LESS WONDERING. MORE WANDERING.
-              </span>
+            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
+                  LESS WONDERING. MORE WANDERING.
+                </span>
 
-              <h2 className="mb-4 text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px]">
-                Your next chapter
-                <br />
-                starts with a test ride.
-              </h2>
+                <h2 className="mb-4 text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px]">
+                  Your next chapter
+                  <br />
+                  starts with a test ride.
+                </h2>
 
-              <p className="mb-8 text-[14.5px] text-white/85 dark:text-white">
-                Meet your Ozotec. Take it for a spin. Make it your own.
-              </p>
+                <p className="mb-8 text-[14.5px] text-white/80">
+                  Meet your Ozotec. Take it for a spin. Make it your own.
+                </p>
 
-              <div className="flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/findozo"
-                  className="inline-flex items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#173628] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white dark:hover:bg-[#52B788] dark:hover:text-black"
-                >
-                  Book a test ride
-                </Link>
-
-                <Link
-                  href="/findozo"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-transparent px-6 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#52B788] hover:text-[#52B788]"
-                >
-                  <svg
-                    className="h-5 w-5 text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.9}
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/findozo"
+                    className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
-                  Find Ozotec
-                </Link>
+                    Book a test ride
+                  </Link>
+
+                  <Link
+                    href="/findozo"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-6 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                  >
+                    <svg
+                      className="h-5 w-5 text-white"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.9}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                    Find Ozotec
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                <img
+                  src="/images/ozotec-flio-pro-white.png"
+                  alt="Ozotec Flio Pro in white"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="relative z-10 h-auto max-h-[290px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_18px_28px_rgba(0,0,0,0.3)]"
+                />
               </div>
             </div>
-
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <img
-                src="/images/ozotec-flio-pro-white.png"
-                alt="Ozotec Flio Pro in white"
-                className="relative z-10 h-auto max-h-[290px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.3)]"
-              />
-            </div>
           </div>
-        </div>
+        </AnimatedContent>
       </section>
     </main>
   );

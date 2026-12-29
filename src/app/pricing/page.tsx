@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowUpRight,
   Calculator,
   Check,
   ChevronDown,
@@ -10,14 +11,14 @@ import {
   FlaskConical,
   Headphones,
   HelpCircle,
-  Info,
   MapPin,
   ReceiptText,
   X,
 } from 'lucide-react';
 import ConsentCheckboxes from '@/components/shell/ConsentCheckboxes';
+import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import SplitText from '@/components/reactbits/SplitText';
 
-// Optional: set in .env.local when Ozotec's backend API is ready.
 const PRICING_API_URL =
   process.env.NEXT_PUBLIC_PRICING_API_URL ??
   process.env.NEXT_PUBLIC_VEHICLES_API_URL ??
@@ -49,16 +50,42 @@ export interface PricingModel {
 
 const DEFAULT_MODELS: PricingModel[] = [
   {
-    id: 'flio-pro-v2',
+    id: 'flio-neo',
+    slug: 'flio-neo',
+    name: 'Flio Neo',
+    shortName: 'Flio Neo',
+    badge: 'Everyday scooter',
+    category: 'everyday',
+    defaultBatteryLabel: 'Graphene 60V',
+    imageUrl: null,
+    imageNote: 'Representative image.',
+    variants: [
+      {
+        id: 'graphene-60v',
+        label: 'Graphene 60V · 60V',
+        batteryType: 'Graphene',
+        voltage: '60 V',
+        price: 75000,
+      },
+      {
+        id: 'lfp-60v',
+        label: 'LFP Smart · 60V',
+        batteryType: 'LFP Smart',
+        voltage: '60 V',
+        price: 88000,
+      },
+    ],
+  },
+  {
+    id: 'flio-pro',
     slug: 'flio-pro',
-    name: 'Flio Pro V2',
-    shortName: 'Flio Pro V2',
+    name: 'Flio Pro',
+    shortName: 'Flio Pro',
     badge: 'Everyday scooter',
     category: 'everyday',
     defaultBatteryLabel: 'Graphene 48V',
-    imageUrl: null, // e.g. '/images/flio-pro-v2.png'
-    imageNote:
-      'Representative Flio Pro image. Confirm the final configuration and colour with your dealer.',
+    imageUrl: null,
+    imageNote: 'Representative image.',
     variants: [
       {
         id: 'graphene-48v',
@@ -84,34 +111,6 @@ const DEFAULT_MODELS: PricingModel[] = [
     ],
   },
   {
-    id: 'flio-neo',
-    slug: 'flio-neo',
-    name: 'Flio Neo',
-    shortName: 'Flio Neo',
-    badge: 'Everyday scooter',
-    category: 'everyday',
-    defaultBatteryLabel: 'Graphene 60V',
-    imageUrl: null,
-    imageNote:
-      'Representative Flio Neo image. Confirm the final configuration and colour with your dealer.',
-    variants: [
-      {
-        id: 'graphene-60v',
-        label: 'Graphene 60V · 60V',
-        batteryType: 'Graphene',
-        voltage: '60 V',
-        price: 75000,
-      },
-      {
-        id: 'lfp-60v',
-        label: 'LFP Smart · 60V',
-        batteryType: 'LFP Smart',
-        voltage: '60 V',
-        price: 88000,
-      },
-    ],
-  },
-  {
     id: 'flio-max',
     slug: 'flio-max',
     name: 'Flio Max',
@@ -120,8 +119,7 @@ const DEFAULT_MODELS: PricingModel[] = [
     category: 'everyday',
     defaultBatteryLabel: 'Graphene 60V',
     imageUrl: null,
-    imageNote:
-      'Representative Flio Max image. Confirm the final configuration and colour with your dealer.',
+    imageNote: 'Representative image.',
     variants: [
       {
         id: 'graphene-60v',
@@ -140,16 +138,15 @@ const DEFAULT_MODELS: PricingModel[] = [
     ],
   },
   {
-    id: 'bheem-lite',
-    slug: 'bheem-lite',
-    name: 'Bheem Lite',
-    shortName: 'Bheem Lite',
-    badge: 'Utility scooter',
+    id: 'bheem-plus-shakthi',
+    slug: 'bheem-plus-shakthi',
+    name: 'Bheem Plus Shakthi',
+    shortName: 'Bheem Plus Shakthi',
+    badge: 'Utility moped',
     category: 'utility',
     defaultBatteryLabel: 'Smart Fixed',
     imageUrl: null,
-    imageNote:
-      'Representative Bheem Lite image. Confirm the final configuration and colour with your dealer.',
+    imageNote: 'Representative image.',
     variants: [
       {
         id: 'smart-fixed',
@@ -160,31 +157,10 @@ const DEFAULT_MODELS: PricingModel[] = [
       },
       {
         id: 'smart-fixed-plus',
-        label: 'Smart Fixed Plus · 60V',
-        batteryType: 'Smart Fixed',
-        voltage: '60 V',
-        price: 118990,
-      },
-    ],
-  },
-  {
-    id: 'bheem-q7',
-    slug: 'bheem-q7',
-    name: 'Bheem Q7',
-    shortName: 'Bheem Q7',
-    badge: 'Utility scooter',
-    category: 'utility',
-    defaultBatteryLabel: 'Smart Fixed',
-    imageUrl: null,
-    imageNote:
-      'Representative Bheem Q7 image. Confirm the final configuration and colour with your dealer.',
-    variants: [
-      {
-        id: 'smart-fixed',
-        label: 'Smart Fixed · LFP',
+        label: 'Smart Fixed Plus · 72V',
         batteryType: 'Smart Fixed',
         voltage: '72 V',
-        price: 144990,
+        price: 118990,
       },
     ],
   },
@@ -208,7 +184,7 @@ function getStartingPrice(model: PricingModel): number {
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedConfig: string; // e.g. "Flio Pro V2 · Graphene 48V · 48 V"
+  selectedConfig: string;
 }
 
 function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
@@ -239,47 +215,38 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
       onClick={handleClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+        className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.24)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close modal"
-          className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-transparent dark:border-white/25 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
+          className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F3F4F6] text-black transition hover:bg-neutral-200"
         >
           <X className="h-5 w-5 stroke-[1.8]" />
         </button>
 
         <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-          <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
-            Explore the experience
-          </span>
           <h2
             id="quote-modal-title"
-            className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
+            className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-black sm:text-[28px]"
           >
-            Get a price &amp; finance quote
+            Get a quote
           </h2>
-          <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
-            Tell us a little about your plans. We&apos;ll help you find your fit.
+          <p className="mb-5 text-[14px] text-neutral-600">
+            {selectedConfig || 'Standard Configuration'}
           </p>
 
-          {/* Test Mode Banner */}
-          <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
-            <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-            <span>
-              Test mode. This form won&apos;t send your details or create a real
-              booking.
-            </span>
+          <div className="mb-6 flex items-start gap-3 rounded-2xl bg-[#F3F4F6] px-4 py-3 text-[13px] text-neutral-700">
+            <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-black" />
+            <span>Test mode. No booking is created.</span>
           </div>
 
-          {/* 3-Step Indicator */}
-          <div className="mb-7 flex items-center justify-between gap-2">
+          <div className="mb-6 flex items-center justify-between gap-2">
             {[
-              { id: 1 as const, label: 'Your plans' },
-              { id: 2 as const, label: 'Your details' },
+              { id: 1 as const, label: 'Plans' },
+              { id: 2 as const, label: 'Details' },
               { id: 3 as const, label: 'Review' },
             ].map((s) => {
               const isActive = step === s.id;
@@ -289,17 +256,15 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                   <span
                     className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                       isActive || isDone
-                        ? 'bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black'
-                        : 'border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white'
+                        ? 'bg-black text-white'
+                        : 'bg-[#F3F4F6] text-neutral-600'
                     }`}
                   >
                     {s.id}
                   </span>
                   <span
                     className={`text-[13px] font-medium ${
-                      isActive
-                        ? 'text-[#1F4532] dark:text-[#52B788]'
-                        : 'text-neutral-500 dark:text-white/75'
+                      isActive ? 'text-black' : 'text-neutral-500'
                     }`}
                   >
                     {s.label}
@@ -309,35 +274,21 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
             })}
           </div>
 
-          {/* Step 1: Selected Configuration + PIN + Notes */}
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <p className="mb-1 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
-                  Selected configuration
-                </p>
-                <p className="text-[15px] font-semibold text-neutral-950 dark:text-white">
-                  {selectedConfig || 'Standard Configuration'}
-                </p>
-                <p className="mt-1 text-[12.5px] text-neutral-600 dark:text-white/80">
-                  Your selected pricing configuration is included in the request
-                  below.
-                </p>
-              </div>
-
-              <div>
                 <label
                   htmlFor="quote-pin"
-                  className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                  className="mb-2 block text-[14px] font-medium text-black"
                 >
-                  Your PIN code *
+                  PIN code *
                 </label>
                 <input
                   id="quote-pin"
                   type="text"
                   inputMode="numeric"
                   maxLength={6}
-                  placeholder="e.g. 641659"
+                  placeholder="641659"
                   value={form.pinCode}
                   onChange={(e) =>
                     setForm((prev) => ({
@@ -345,32 +296,25 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                       pinCode: e.target.value.replace(/\D/g, ''),
                     }))
                   }
-                  className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                  className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                 />
-                <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
-                  Helps us connect you with the right team.
-                </p>
               </div>
 
               <div>
                 <label
                   htmlFor="quote-notes"
-                  className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                  className="mb-2 block text-[14px] font-medium text-black"
                 >
-                  How can we help?{' '}
-                  <span className="font-normal text-neutral-500 dark:text-white/70">
-                    optional
-                  </span>
+                  Notes
                 </label>
                 <textarea
                   id="quote-notes"
                   rows={3}
-                  placeholder="Tell us what you need help with."
                   value={form.notes}
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, notes: e.target.value }))
                   }
-                  className="w-full resize-y rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                  className="w-full resize-y rounded-2xl bg-[#F3F4F6] px-4 py-3 text-[15px] text-black outline-none transition focus:bg-neutral-200/80"
                 />
               </div>
 
@@ -378,14 +322,13 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 type="button"
                 disabled={form.pinCode.length < 6}
                 onClick={() => setStep(2)}
-                className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C] disabled:opacity-50"
+                className="w-full cursor-pointer rounded-full bg-black py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50"
               >
                 Continue
               </button>
             </div>
           )}
 
-          {/* Step 2: Your Details + Terms & Conditions */}
           {step === 2 && (
             <div className="space-y-4">
               <input
@@ -395,7 +338,7 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none focus:bg-neutral-200/80"
               />
               <input
                 type="tel"
@@ -404,7 +347,7 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
-                className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none focus:bg-neutral-200/80"
               />
               <input
                 type="email"
@@ -413,7 +356,7 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none focus:bg-neutral-200/80"
               />
 
               <ConsentCheckboxes
@@ -428,7 +371,7 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="w-1/3 cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 py-3.5 text-[14px] font-medium text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
+                  className="w-1/3 cursor-pointer rounded-full bg-[#F3F4F6] py-3.5 text-[14px] font-medium text-black transition hover:bg-neutral-200"
                 >
                   Back
                 </button>
@@ -436,7 +379,7 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                   type="button"
                   disabled={!form.agreeContact}
                   onClick={() => setStep(3)}
-                  className="w-2/3 cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C] disabled:opacity-50"
+                  className="w-2/3 cursor-pointer rounded-full bg-black py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50"
                 >
                   Continue
                 </button>
@@ -444,21 +387,15 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
             </div>
           )}
 
-          {/* Step 3: Review */}
           {step === 3 && (
             <div className="space-y-4">
-              <div className="space-y-2 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-4 text-[13.5px] text-neutral-950 dark:text-white">
+              <div className="space-y-2 rounded-2xl bg-[#F3F4F6] p-4 text-[13.5px] text-black">
                 <p>
                   <strong>Configuration:</strong> {selectedConfig}
                 </p>
                 <p>
-                  <strong>PIN Code:</strong> {form.pinCode || '—'}
+                  <strong>PIN:</strong> {form.pinCode || '—'}
                 </p>
-                {form.notes && (
-                  <p>
-                    <strong>Notes:</strong> {form.notes}
-                  </p>
-                )}
                 <p>
                   <strong>Name:</strong> {form.name || '—'}
                 </p>
@@ -473,24 +410,20 @@ function QuoteModal({ isOpen, onClose, selectedConfig }: QuoteModalProps) {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="w-1/3 cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 py-3.5 text-[14px] font-medium text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
+                  className="w-1/3 cursor-pointer rounded-full bg-[#F3F4F6] py-3.5 text-[14px] font-medium text-black transition hover:bg-neutral-200"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-2/3 cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+                  className="w-2/3 cursor-pointer rounded-full bg-black py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800"
                 >
-                  Done (Test Mode)
+                  Done
                 </button>
               </div>
             </div>
           )}
-
-          <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
-            Preview only · No personal details are saved
-          </p>
         </div>
       </div>
     </div>
@@ -502,16 +435,19 @@ export default function PricingPage() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const [models, setModels] = useState<PricingModel[]>(DEFAULT_MODELS);
-  const [selectedModelId, setSelectedModelId] = useState<string>('flio-pro-v2');
-  const [selectedVariantId, setSelectedVariantId] = useState<string>('graphene-48v');
+  const [selectedModelId, setSelectedModelId] = useState<string>('flio-pro');
+  const [selectedVariantId, setSelectedVariantId] =
+    useState<string>('graphene-48v');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
 
-  // Close configuration dropdown on outside click / Escape
   useEffect(() => {
     if (!dropdownOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
         setDropdownOpen(false);
       }
     };
@@ -526,7 +462,6 @@ export default function PricingPage() {
     };
   }, [dropdownOpen]);
 
-  // Optional live API hook
   useEffect(() => {
     if (!PRICING_API_URL) return;
     const controller = new AbortController();
@@ -581,7 +516,10 @@ export default function PricingPage() {
     setSelectedVariantId(model.variants[0]?.id ?? '');
     setDropdownOpen(false);
     if (scrollUp && configuratorRef.current) {
-      configuratorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      configuratorRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
     }
   };
 
@@ -596,28 +534,37 @@ export default function PricingPage() {
     .join(' · ');
 
   return (
-    <div className="min-h-screen w-full bg-white dark:bg-neutral-950 text-neutral-950 dark:text-white transition-colors duration-200">
-      {/* =================================================================
-          1. HERO BAND
-         ================================================================= */}
-      <section className="w-full border-b border-[#E1E7DC] dark:border-white/25 bg-[#EFF3EC] dark:bg-black transition-colors duration-200">
+    <div className="min-h-screen w-full bg-[#F3F4F6] text-black">
+      {/* 1. HERO */}
+      <section className="w-full bg-[#F3F4F6]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pt-20 sm:pb-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
-            {/* Left Copy */}
-            <div className="md:col-span-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-                Find your electric everyday
-              </p>
-              <h1 className="mt-4 text-[48px] sm:text-[72px] font-medium tracking-[-0.03em] leading-[1.05] text-neutral-950 dark:text-white">
-                Your next ride.
-                <span className="block text-[#1F4532] dark:text-[#52B788]">
-                  Clearly priced.
-                </span>
+            <AnimatedContent
+              distance={35}
+              direction="vertical"
+              duration={0.7}
+              className="md:col-span-8"
+            >
+              <h1 className="text-[48px] sm:text-[72px] font-medium tracking-[-0.03em] leading-[1.05] text-black">
+                <SplitText
+                  text="Your next ride."
+                  className="block text-black"
+                  delay={30}
+                  duration={0.6}
+                  ease="power3.out"
+                  threshold={0.1}
+                  textAlign="left"
+                />
+                <SplitText
+                  text="Clearly priced."
+                  className="block text-neutral-500"
+                  delay={40}
+                  duration={0.6}
+                  ease="power3.out"
+                  threshold={0.1}
+                  textAlign="left"
+                />
               </h1>
-              <p className="mt-5 max-w-2xl text-lg sm:text-[19px] leading-relaxed text-neutral-600 dark:text-white">
-                Explore official MRP by model and configuration. Find your fit,
-                then get an on-road quote for your location.
-              </p>
               <button
                 type="button"
                 onClick={() =>
@@ -626,69 +573,61 @@ export default function PricingPage() {
                     block: 'start',
                   })
                 }
-                className="mt-7 inline-flex cursor-pointer items-center border-b-2 border-[#1F4532] dark:border-[#52B788] pb-0.5 text-base sm:text-[17px] font-medium text-[#1F4532] dark:text-[#52B788] transition hover:opacity-80"
+                className="mt-7 inline-flex cursor-pointer items-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800"
               >
                 Explore prices
               </button>
-            </div>
+            </AnimatedContent>
 
-            {/* Right Starting Price Callout */}
-            <div className="pt-1 md:col-span-4 md:border-l md:border-[#DCE4D7] dark:md:border-white/25 md:pl-10">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#DCE4D7] dark:border-white/25 bg-white dark:bg-neutral-950 text-[#1F4532] dark:text-[#52B788] shadow-sm">
+            <AnimatedContent
+              distance={35}
+              direction="vertical"
+              duration={0.7}
+              delay={0.08}
+              className="pt-1 md:col-span-4 md:border-l md:border-black/10 md:pl-10"
+            >
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
                 <ReceiptText className="h-6 w-6" />
               </div>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-                The range starts at
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
+                Starts at
               </p>
-              <p className="mt-1.5 text-[44px] sm:text-[52px] font-semibold tracking-[-0.025em] tabular-nums leading-none text-neutral-950 dark:text-white">
+              <p className="mt-1.5 text-[44px] sm:text-[52px] font-semibold tracking-[-0.025em] tabular-nums leading-none text-black">
                 {formatInr(globalStart.price)}
               </p>
-              <p className="mt-3 text-[15px] text-neutral-600 dark:text-white">
+              <p className="mt-3 text-[15px] text-neutral-600">
                 {globalStart.label}
               </p>
-              <span className="mt-3.5 inline-flex items-center rounded-full border border-[#CFD9CA] dark:border-white/30 bg-white dark:bg-neutral-950 px-3.5 py-1 text-[13px] font-medium text-neutral-800 dark:text-white">
-                Official MRP
-              </span>
-              <p className="mt-3 text-sm text-neutral-500 dark:text-white/80">
-                Final on-road price confirmed in your quote.
-              </p>
-            </div>
+            </AnimatedContent>
           </div>
 
-          {/* Snapshot Meta Bar */}
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-[#DCE4D7] dark:border-white/25 pt-6 text-sm text-neutral-600 dark:text-white">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#1F4532] dark:text-[#52B788]">
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-black/10 pt-6 text-sm text-neutral-600">
+            <span className="inline-flex items-center gap-1.5 font-medium text-black">
               <Check className="h-4 w-4" />
-              {models.length} models · {totalConfigurations} configurations
+              {models.length} models · {totalConfigurations} variants
             </span>
-            <span>Price snapshot: 14 December 2026</span>
-            <span>Effective: 23 October 2026</span>
+            <span>Effective 23 October 2026</span>
           </div>
         </div>
       </section>
 
-      {/* =================================================================
-          2. "A PRICE FOR YOUR PLANS." MODEL CONFIGURATOR
-         ================================================================= */}
+      {/* 2. CONFIGURATOR */}
       <section
         ref={configuratorRef}
         className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-18"
       >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-              Choose your ride
-            </p>
-            <h2 className="mt-2 text-4xl sm:text-[48px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-              A price for your plans.
-            </h2>
-          </div>
-          <p className="text-base text-neutral-600 dark:text-white sm:text-right sm:pb-1 sm:whitespace-nowrap">
-            Select a model. Explore its configurations.
-          </p>
-        </div>
+        <h2 className="text-4xl sm:text-[48px] font-medium tracking-[-0.025em] text-black">
+          <SplitText
+            text="Configure your model."
+            className="block"
+            delay={25}
+            duration={0.55}
+            ease="power3.out"
+            threshold={0.15}
+            textAlign="left"
+          />
+        </h2>
 
-        {/* Model Pill Selector */}
         <div className="mt-7 flex flex-wrap items-center gap-3">
           {models.map((model) => {
             const isActive = model.id === activeModel.id;
@@ -697,10 +636,10 @@ export default function PricingPage() {
                 key={model.id}
                 type="button"
                 onClick={() => handleSelectModel(model)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-6 py-2.5 text-[15px] font-medium transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-6 py-2.5 text-[15px] font-medium transition-colors ${
                   isActive
-                    ? 'border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black'
-                    : 'border-[#DCE4D8] dark:border-white/30 bg-white dark:bg-black text-neutral-950 dark:text-white hover:border-[#1F4532]/50 dark:hover:border-[#52B788]'
+                    ? 'bg-black text-white shadow-xs'
+                    : 'bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-neutral-100'
                 }`}
               >
                 <span>{model.shortName}</span>
@@ -710,383 +649,312 @@ export default function PricingPage() {
           })}
         </div>
 
-        {/* Main 2-Column Showcase Card */}
-        <div className="mt-7 rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-5 sm:p-8 shadow-[0_14px_40px_-22px_rgba(16,24,20,0.14)]">
-          <div className="grid grid-cols-1 gap-8 lg:gap-12 md:grid-cols-12 md:items-stretch">
-            {/* Left Image Panel */}
-            <div className="md:col-span-6 flex min-h-[380px] sm:min-h-[480px] lg:min-h-[520px] flex-col justify-between rounded-2xl border border-transparent dark:border-white/25 bg-[#EDF2E9] dark:bg-neutral-950 p-6 sm:p-9">
-              <div>
-                <span className="inline-flex rounded-full border border-[#CFD9CA] dark:border-white/30 bg-white dark:bg-black px-4 py-1.5 text-[13px] font-medium text-[#1F4532] dark:text-[#52B788]">
-                  {activeModel.badge}
+        <AnimatedContent distance={35} direction="vertical" duration={0.7}>
+          <div className="mt-7 rounded-[28px] bg-white p-5 sm:p-8 shadow-[0_14px_40px_-22px_rgba(0,0,0,0.12)]">
+            <div className="grid grid-cols-1 gap-8 lg:gap-12 md:grid-cols-12 md:items-stretch">
+              <div className="md:col-span-6 relative flex min-h-[380px] sm:min-h-[480px] lg:min-h-[520px] flex-col justify-between overflow-hidden rounded-2xl bg-[#F3F4F6] p-6 sm:p-9">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[56px] sm:text-[84px] font-bold tracking-[-0.04em] uppercase text-black/[0.04]"
+                >
+                  {activeModel.shortName}
                 </span>
-              </div>
 
-              <div className="my-8 flex flex-1 items-center justify-center">
-                {activeImage ? (
-                  <img
-                    src={activeImage}
-                    alt={activeModel.name}
-                    className="max-h-80 sm:max-h-[360px] w-full object-contain drop-shadow-lg"
-                  />
-                ) : (
-                  <div className="text-center">
-                    <p className="text-4xl sm:text-5xl font-semibold tracking-[0.14em] uppercase text-[#4B5F53] dark:text-white">
+                <div className="relative z-10">
+                  <span className="inline-flex rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                    {activeModel.badge}
+                  </span>
+                </div>
+
+                <div className="relative z-10 my-8 flex flex-1 items-center justify-center">
+                  {activeImage ? (
+                    <img
+                      src={activeImage}
+                      alt={activeModel.name}
+                      className="max-h-80 sm:max-h-[360px] w-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.14)]"
+                    />
+                  ) : (
+                    <p className="text-3xl sm:text-5xl font-semibold tracking-[0.1em] uppercase text-black/80">
                       {activeModel.name}
                     </p>
-                    <p className="mt-2.5 text-[15px] text-neutral-500 dark:text-white/70">
-                      Add imageUrl in PricingPage.tsx
-                    </p>
-                  </div>
-                )}
+                  )}
+                </div>
+
+                <p className="relative z-10 text-center text-xs text-neutral-500">
+                  {activeModel.imageNote}
+                </p>
               </div>
 
-              <p className="mx-auto max-w-md text-center text-sm text-neutral-600 dark:text-white/80">
-                {activeModel.imageNote}
-              </p>
-            </div>
+              <div className="md:col-span-6 flex flex-col justify-between py-2 px-1 sm:px-3">
+                <div>
+                  <h3 className="text-4xl sm:text-[48px] font-medium tracking-[-0.025em] text-black">
+                    {activeModel.name}
+                  </h3>
 
-            {/* Right Configuration Details */}
-            <div className="md:col-span-6 flex flex-col justify-between py-2 px-1 sm:px-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-                  Your selected model
-                </p>
-                <h3 className="mt-2 text-4xl sm:text-[48px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-                  {activeModel.name}
-                </h3>
-                <p className="mt-2 text-base text-neutral-600 dark:text-white">
-                  {activeModel.variants.length}{' '}
-                  {activeModel.variants.length === 1
-                    ? 'published configuration'
-                    : 'published configurations'}
-                </p>
+                  <div className="mt-7">
+                    <label className="mb-2 block text-sm font-medium text-neutral-700">
+                      Configuration
+                    </label>
+                    <div ref={dropdownRef} className="relative">
+                      <button
+                        type="button"
+                        onClick={() => setDropdownOpen((o) => !o)}
+                        className="flex w-full cursor-pointer items-center justify-between rounded-xl bg-[#F3F4F6] px-4 py-3.5 text-base font-medium text-black transition hover:bg-neutral-200/80"
+                      >
+                        <span>{activeVariant.label}</span>
+                        <ChevronDown
+                          className={`h-5 w-5 text-neutral-600 transition-transform ${
+                            dropdownOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
 
-                {/* Configuration Dropdown */}
-                <div className="mt-7">
-                  <label className="mb-2 block text-sm font-medium text-neutral-700 dark:text-white">
-                    Choose your configuration
-                  </label>
-                  <div ref={dropdownRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setDropdownOpen((o) => !o)}
-                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-[#D4DDD0] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-base font-medium text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788]"
-                    >
-                      <span>{activeVariant.label}</span>
-                      <ChevronDown
-                        className={`h-5 w-5 text-neutral-500 dark:text-white transition-transform ${
-                          dropdownOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    {dropdownOpen && (
-                      <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-[#D8E1D4] dark:border-white/30 bg-white dark:bg-neutral-950 p-1.5 shadow-lg">
-                        {activeModel.variants.map((v) => {
-                          const isSelected = v.id === activeVariant.id;
-                          return (
-                            <button
-                              key={v.id}
-                              type="button"
-                              onClick={() => {
-                                setSelectedVariantId(v.id);
-                                setDropdownOpen(false);
-                              }}
-                              className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-[15px] transition ${
-                                isSelected
-                                  ? 'bg-[#EFF3EC] dark:bg-[#131C17] font-semibold text-[#1F4532] dark:text-[#52B788]'
-                                  : 'text-neutral-900 dark:text-white hover:bg-[#F5F8F4] dark:hover:bg-white/10'
-                              }`}
-                            >
-                              <span>{v.label}</span>
-                              <span className="text-sm tabular-nums text-neutral-600 dark:text-white/80">
-                                {formatInr(v.price)}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
+                      {dropdownOpen && (
+                        <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-xl bg-white p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
+                          {activeModel.variants.map((v) => {
+                            const isSelected = v.id === activeVariant.id;
+                            return (
+                              <button
+                                key={v.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedVariantId(v.id);
+                                  setDropdownOpen(false);
+                                }}
+                                className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-[15px] transition ${
+                                  isSelected
+                                    ? 'bg-black font-semibold text-white'
+                                    : 'text-black hover:bg-[#F3F4F6]'
+                                }`}
+                              >
+                                <span>{v.label}</span>
+                                <span
+                                  className={`text-sm tabular-nums ${
+                                    isSelected
+                                      ? 'text-white/80'
+                                      : 'text-neutral-600'
+                                  }`}
+                                >
+                                  {formatInr(v.price)}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                {/* Spec Summary Row */}
-                <div className="mt-6 grid grid-cols-2 gap-5 border-b border-[#E6EBE4] dark:border-white/25 pb-6">
-                  <div>
-                    <p className="text-sm text-neutral-600 dark:text-white/80">
-                      Battery type
-                    </p>
-                    <p className="mt-1 text-lg font-medium text-neutral-950 dark:text-white">
-                      {activeVariant.batteryType ?? 'Standard'}
-                    </p>
+                  <div className="mt-6 grid grid-cols-2 gap-5 border-b border-black/10 pb-6">
+                    <div>
+                      <p className="text-sm text-neutral-500">Battery</p>
+                      <p className="mt-1 text-lg font-medium text-black">
+                        {activeVariant.batteryType ?? 'Standard'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-neutral-500">Voltage</p>
+                      <p className="mt-1 text-lg font-medium text-black">
+                        {activeVariant.voltage ?? '—'}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm text-neutral-600 dark:text-white/80">
-                      Voltage
-                    </p>
-                    <p className="mt-1 text-lg font-medium text-neutral-950 dark:text-white">
-                      {activeVariant.voltage ?? '—'}
+
+                  <div className="mt-6">
+                    <p className="text-sm text-neutral-500">MRP</p>
+                    <p className="mt-1 text-[44px] sm:text-[52px] font-semibold tracking-[-0.025em] tabular-nums leading-none text-black">
+                      {formatInr(activeVariant.price)}
                     </p>
                   </div>
                 </div>
 
-                {/* Price Readout */}
-                <div className="mt-6">
-                  <p className="text-sm text-neutral-600 dark:text-white/80">
-                    Official MRP
-                  </p>
-                  <p className="mt-1 text-[44px] sm:text-[52px] font-semibold tracking-[-0.025em] tabular-nums leading-none text-neutral-950 dark:text-white">
-                    {formatInr(activeVariant.price)}
-                  </p>
-                  <p className="mt-2.5 text-sm text-neutral-500 dark:text-white/80">
-                    Final on-road price confirmed by your dealer.
-                  </p>
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="mt-8 space-y-3.5">
-                <button
-                  type="button"
-                  onClick={() => setQuoteOpen(true)}
-                  className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-4 text-base font-medium text-white dark:text-black transition hover:bg-[#173628] dark:hover:bg-[#40916C]"
-                >
-                  Request an on-road quote
-                </button>
-
-                <div className="flex flex-col items-center gap-1.5">
-                  <Link
-                    href="/findozo"
-                    className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1F4532] dark:text-[#52B788] underline-offset-4 hover:underline"
+                <div className="mt-8 space-y-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setQuoteOpen(true)}
+                    className="flex w-full cursor-pointer items-center justify-center rounded-full bg-black px-6 py-4 text-base font-medium text-white transition hover:bg-neutral-800"
                   >
-                    <MapPin className="h-4 w-4" />
-                    <span>Find Ozotec near you</span>
-                  </Link>
-                  <p className="text-center text-sm text-neutral-500 dark:text-white/80">
-                    Confirm battery capacity, approved charger and included
-                    equipment in your quote.
-                  </p>
+                    Request quote
+                  </button>
+
+                  <div className="flex justify-center">
+                    <Link
+                      href="/findozo"
+                      className="inline-flex items-center gap-1.5 text-[15px] font-medium text-black underline-offset-4 hover:underline"
+                    >
+                      <MapPin className="h-4 w-4" />
+                      <span>Find Ozotec</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Fine Print Note */}
-        <p className="mt-5 flex items-start gap-2.5 text-sm text-neutral-600 dark:text-white/85">
-          <Info className="mt-1 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-          <span>
-            Prices are a dated snapshot of Ozotec&apos;s official catalogue.
-            Select the exact model and configuration above; brochure
-            specifications on other pages may describe a different
-            configuration.
-          </span>
-        </p>
+        </AnimatedContent>
       </section>
 
-      {/* =================================================================
-          3. "MEET YOUR STARTING POINTS." 5-CARD GRID
-         ================================================================= */}
-      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-8 pb-18 sm:pb-24">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-              The range at a glance
-            </p>
-            <h2 className="mt-1.5 text-4xl sm:text-[46px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-              Meet your starting points.
-            </h2>
-          </div>
-          <p className="text-base text-neutral-600 dark:text-white sm:text-right sm:pb-1 sm:whitespace-nowrap">
-            Official MRP for each model&apos;s entry configuration.
-          </p>
-        </div>
+      {/* 3. STARTING POINTS — UNIFORM WHITE 2x2 CARDS, NO OUTLINE */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pb-28">
+        <h2 className="text-4xl sm:text-[46px] font-medium tracking-[-0.025em] text-black">
+          Meet your starting points.
+        </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {models.map((model) => {
+        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
+          {models.map((model, idx) => {
             const isSelected = model.id === activeModel.id;
             const startPrice = getStartingPrice(model);
 
             return (
-              <div
+              <AnimatedContent
                 key={model.id}
-                onClick={() => handleSelectModel(model, true)}
-                className={`group flex cursor-pointer flex-col justify-between rounded-2xl border bg-white dark:bg-black p-5 transition-all ${
-                  isSelected
-                    ? 'border-[#1F4532] dark:border-[#52B788] ring-1 ring-[#1F4532]/20 dark:ring-[#52B788]/40 shadow-sm'
-                    : 'border-[#DCE4D8] dark:border-white/30 hover:border-[#1F4532]/50 dark:hover:border-[#52B788]'
-                }`}
+                distance={35}
+                direction="vertical"
+                duration={0.65}
+                delay={idx * 0.06}
               >
-                <div>
-                  <div className="flex h-36 items-center justify-center overflow-hidden rounded-xl border border-transparent dark:border-white/20 bg-[#F4F7F2] dark:bg-neutral-950">
-                    {model.imageUrl ? (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  data-model={model.id}
+                  aria-label={`${model.name}, starts at ${formatInr(startPrice)}`}
+                  onClick={() => handleSelectModel(model, true)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectModel(model, true);
+                    }
+                  }}
+                  className={`group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] bg-white p-7 sm:p-9 text-black transition-all duration-300 ease-out hover:-translate-y-1 ${
+                    isSelected
+                      ? 'shadow-[0_18px_42px_-16px_rgba(0,0,0,0.18)]'
+                      : 'shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_42px_-20px_rgba(0,0,0,0.16)]'
+                  }`}
+                >
+                  <div className="relative z-10 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xs font-semibold tabular-nums text-neutral-400">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="rounded-full bg-[#F3F4F6] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-600">
+                        {model.badge}
+                      </span>
+                    </div>
+
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F4F6] text-black transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black group-hover:text-white">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <div className="relative my-7 flex h-56 sm:h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6]">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none select-none px-6 text-center text-[28px] sm:text-[38px] font-bold tracking-[-0.04em] uppercase leading-tight text-black/[0.11] transition-transform duration-500 group-hover:scale-105"
+                    >
+                      {model.shortName}
+                    </span>
+
+                    {model.imageUrl && (
                       <img
                         src={model.imageUrl}
                         alt={model.name}
-                        className="max-h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="absolute inset-0 m-auto max-h-48 sm:max-h-56 w-auto object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.2)] transition-transform duration-500 ease-out group-hover:scale-105"
                       />
-                    ) : (
-                      <span className="text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-white/80">
-                        {model.shortName}
-                      </span>
                     )}
                   </div>
 
-                  <h3 className="mt-4 text-lg font-semibold text-neutral-950 dark:text-white">
-                    {model.name}
-                  </h3>
-                  <p className="text-sm text-neutral-600 dark:text-white/80">
-                    {model.defaultBatteryLabel}
-                  </p>
+                  <div className="relative z-10 flex items-end justify-between gap-4">
+                    <div>
+                      <h3 className="text-[26px] sm:text-[30px] font-medium tracking-[-0.02em] leading-tight">
+                        {model.name}
+                      </h3>
+                      <p className="mt-1 text-xs font-medium text-neutral-400">
+                        {model.defaultBatteryLabel}
+                      </p>
+                    </div>
 
-                  <p className="mt-4 text-[13px] text-neutral-500 dark:text-white/75">
-                    Official MRP from
-                  </p>
-                  <p className="text-[24px] font-semibold tabular-nums text-neutral-950 dark:text-white">
-                    {formatInr(startPrice)}
-                  </p>
+                    <div className="text-right">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+                        Starts
+                      </span>
+                      <span className="mt-0.5 block text-[26px] sm:text-[30px] font-semibold tracking-[-0.025em] tabular-nums leading-none">
+                        {formatInr(startPrice)}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="mt-4 border-t border-[#E8EDE5] dark:border-white/20 pt-3">
-                  <span className="text-sm font-medium text-[#1F4532] dark:text-[#52B788] group-hover:underline">
-                    See configurations
-                  </span>
-                </div>
-              </div>
+              </AnimatedContent>
             );
           })}
         </div>
-
-        <p className="mt-5 text-sm text-neutral-500 dark:text-white/80">
-          Images represent the model family. Equipment, colour and configuration
-          are confirmed with your dealer.
-        </p>
       </section>
 
-      {/* =================================================================
-          4. "FROM PUBLISHED PRICE TO YOUR QUOTE." BAND
-         ================================================================= */}
-      <section className="w-full border-y border-[#E1E7DC] dark:border-white/25 bg-[#EFF3EC] dark:bg-black py-18 sm:py-22 transition-colors duration-200">
+      {/* 4. NEXT STEPS */}
+      <section className="w-full bg-neutral-200/80 py-18 sm:py-22">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-                Know what comes next
-              </p>
-              <h2 className="mt-1.5 text-4xl sm:text-[46px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-                From published price to your quote.
-              </h2>
-            </div>
-            <p className="text-base text-neutral-600 dark:text-white sm:text-right sm:pb-1 sm:whitespace-nowrap">
-              A clear conversation before you decide.
-            </p>
-          </div>
+          <h2 className="text-4xl sm:text-[46px] font-medium tracking-[-0.025em] text-black">
+            Next steps.
+          </h2>
 
           <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
             {[
               {
-                title: 'Your selected configuration',
-                body: 'Start with the official MRP shown here. Your enquiry includes the exact model and configuration you have chosen.',
+                title: 'Configuration',
+                body: 'Selected model and battery variant.',
               },
               {
-                title: 'Your on-road total',
-                body: 'Your dealer confirms registration, insurance, accessories and any location-dependent charges in an itemised quote.',
+                title: 'On-road quote',
+                body: 'Registration, insurance, and local charges.',
               },
               {
-                title: 'Your ownership details',
-                body: 'Review the battery, charger, warranty and availability. Ask about finance options and any incentives applicable to your purchase.',
+                title: 'Ownership',
+                body: 'Warranty, charger, and finance options.',
               },
             ].map((item) => (
-              <div
-                key={item.title}
-                className="border-t border-[#CFD9CA] dark:border-white/25 pt-6"
-              >
-                <h3 className="text-lg sm:text-[19px] font-semibold text-neutral-950 dark:text-white">
+              <div key={item.title} className="border-t border-black/15 pt-6">
+                <h3 className="text-lg font-semibold text-black">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-600 dark:text-white">
-                  {item.body}
-                </p>
+                <p className="mt-2 text-[15px] text-neutral-600">{item.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =================================================================
-          5. "A LITTLE MORE CLARITY." 3-CARD ROW
-         ================================================================= */}
+      {/* 5. LINKS & FOOTER */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-18 pb-22 sm:pt-22 sm:pb-26">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
-          Feel ready for electric
-        </p>
-        <h2 className="mt-1.5 text-4xl sm:text-[46px] font-medium tracking-[-0.025em] text-neutral-950 dark:text-white">
-          A little more clarity.
-        </h2>
-
-        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
             href="/compare"
-            className="flex items-start gap-4 rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm"
+            className="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
           >
-            <Calculator className="mt-0.5 h-6 w-6 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-            <div>
-              <h3 className="text-lg font-semibold text-neutral-950 dark:text-white">
-                Explore running costs
-              </h3>
-              <p className="mt-1 text-[15px] text-neutral-600 dark:text-white">
-                Compare electricity and petrol for your daily ride.
-              </p>
-            </div>
+            <Calculator className="h-6 w-6 shrink-0 text-black" />
+            <h3 className="text-lg font-semibold text-black">Running costs</h3>
           </Link>
 
           <Link
             href="/faqs"
-            className="flex items-start gap-4 rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm"
+            className="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
           >
-            <HelpCircle className="mt-0.5 h-6 w-6 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-            <div>
-              <h3 className="text-lg font-semibold text-neutral-950 dark:text-white">
-                Find your answers
-              </h3>
-              <p className="mt-1 text-[15px] text-neutral-600 dark:text-white">
-                Charging, battery care and everyday ownership.
-              </p>
-            </div>
+            <HelpCircle className="h-6 w-6 shrink-0 text-black" />
+            <h3 className="text-lg font-semibold text-black">FAQs</h3>
           </Link>
 
           <Link
             href="/support"
-            className="flex items-start gap-4 rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black p-6 transition hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-sm"
+            className="flex items-center gap-4 rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
           >
-            <Headphones className="mt-0.5 h-6 w-6 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-            <div>
-              <h3 className="text-lg font-semibold text-neutral-950 dark:text-white">
-                Talk to Ozotec
-              </h3>
-              <p className="mt-1 text-[15px] text-neutral-600 dark:text-white">
-                Get help choosing a configuration that fits.
-              </p>
-            </div>
+            <Headphones className="h-6 w-6 shrink-0 text-black" />
+            <h3 className="text-lg font-semibold text-black">Support</h3>
           </Link>
         </div>
 
-        {/* Source Footer */}
-        <footer className="mt-14 flex items-start gap-2.5 border-t border-[#E6EBE4] dark:border-white/25 pt-6 text-sm text-neutral-600 dark:text-white/85">
-          <FileText className="mt-1 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]" />
-          <p>
-            Source:{' '}
-            <span className="underline underline-offset-2">
-              Ozotec official pricing catalogue
-            </span>
-            . Snapshot reviewed 14 December 2026; listed prices effective 23
-            October 2026. Prices use the catalogue&apos;s default location basis.
-            Confirm current pricing and the final on-road total before purchase.
-          </p>
+        <footer className="mt-14 flex items-center gap-2.5 border-t border-black/10 pt-6 text-sm text-neutral-600">
+          <FileText className="h-4 w-4 shrink-0 text-black" />
+          <p>Ozotec official pricing catalogue · 14 December 2026</p>
         </footer>
       </section>
 
-      {/* Quote Request Modal */}
       <QuoteModal
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}

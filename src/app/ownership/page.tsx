@@ -3,6 +3,8 @@ import ConsentCheckboxes from "@/components/shell/ConsentCheckboxes";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SplitText from "@/components/reactbits/SplitText";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -227,7 +229,6 @@ export default function OwnershipPage() {
     useState<DistanceKey>("short");
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  // Track which section is in view to highlight the active jump pill
   useEffect(() => {
     const sectionIds: SectionId[] = ["charging", "range", "warranty", "faqs"];
     const observers: IntersectionObserver[] = [];
@@ -275,35 +276,52 @@ export default function OwnershipPage() {
 
   return (
     <main
-      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white antialiased transition-colors duration-200`}
+      className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-[#F3F4F6] text-neutral-600 antialiased`}
     >
-      {/* 1. Tinted Hero Band (matches Support & FAQ pages) */}
-      <section className="w-full border-b border-[#E5E9DF] dark:border-white/25 bg-[#F1F3EC] dark:bg-black pt-16 pb-14 sm:pt-20 sm:pb-16 transition-colors duration-200">
+      {/* 1. Tinted Hero Band */}
+      <section className="w-full bg-[#F3F4F6] pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-[740px]">
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
+          <AnimatedContent
+            distance={35}
+            direction="vertical"
+            duration={0.7}
+            className="max-w-[740px]"
+          >
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-black/60">
               Make electric feel familiar
             </p>
 
             <h1 className="mb-6 text-[46px] leading-[1.05] tracking-[-0.03em] sm:text-[60px] lg:text-[68px]">
-              <span className="block font-semibold text-neutral-950 dark:text-white">
-                Know more.
-              </span>
-              <span className="block font-medium tracking-[-0.025em] text-[#1F4532] dark:text-[#52B788]">
-                Ride with confidence.
-              </span>
+              <SplitText
+                text="Know more."
+                className="block font-semibold text-black"
+                delay={30}
+                duration={0.6}
+                ease="power3.out"
+                threshold={0.1}
+                textAlign="left"
+              />
+              <SplitText
+                text="Ride with confidence."
+                className="block font-medium tracking-[-0.025em] text-neutral-500"
+                delay={40}
+                duration={0.6}
+                ease="power3.out"
+                threshold={0.1}
+                textAlign="left"
+              />
             </h1>
 
-            <p className="max-w-[560px] text-[16px] leading-[1.68] text-neutral-600 dark:text-white sm:text-[17.5px]">
+            <p className="max-w-[560px] text-[16px] leading-[1.68] text-neutral-600 sm:text-[17.5px]">
               Practical answers about charging, range, batteries and everything
               that comes after your first ride.
             </p>
-          </div>
+          </AnimatedContent>
         </div>
       </section>
 
       {/* Sticky Active Jump Bar */}
-      <div className="sticky top-0 z-30 border-b border-[#E8ECE4] dark:border-white/25 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md transition-colors duration-200">
+      <div className="sticky top-0 z-30 bg-white/95 shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-[1440px] items-center gap-2.5 overflow-x-auto px-4 py-3.5 sm:px-6 lg:px-8">
           {JUMP_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -312,19 +330,13 @@ export default function OwnershipPage() {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4.5 py-2 text-[13px] font-medium transition-all duration-200 ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4.5 py-2 text-[13px] font-medium transition-all duration-200 ${
                   isActive
-                    ? "border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
-                    : "border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-black text-neutral-950 dark:text-white hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
+                    ? "bg-black text-white shadow-xs"
+                    : "bg-[#F3F4F6] text-black hover:bg-neutral-200/80"
                 }`}
               >
-                <span
-                  className={
-                    isActive
-                      ? "text-[#B8D0BC] dark:text-black"
-                      : "text-[#1F4532] dark:text-[#52B788]"
-                  }
-                >
+                <span className={isActive ? "text-white/80" : "text-black"}>
                   {item.icon}
                 </span>
                 {item.label}
@@ -341,11 +353,15 @@ export default function OwnershipPage() {
       >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Graphic Card */}
-          <div className="lg:col-span-6">
-            <div className="relative flex min-h-[330px] flex-col justify-end overflow-hidden rounded-[28px] border border-[#D4DFCA] dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#E9EFE1] to-[#DCE6D0] dark:from-black dark:to-black p-8 shadow-[0_14px_40px_rgba(33,67,45,0.06)] sm:min-h-[430px] sm:p-12">
-              {/* Top-Right Diagonal Plug & Z-Bolt Illustration */}
+          <AnimatedContent
+            distance={40}
+            direction="vertical"
+            duration={0.7}
+            className="lg:col-span-6"
+          >
+            <div className="relative flex min-h-[330px] flex-col justify-end overflow-hidden rounded-[28px] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:min-h-[430px] sm:p-12">
               <svg
-                className="absolute top-6 right-6 h-16 w-16 text-[#1F4532] dark:text-[#52B788] sm:top-9 sm:right-9 sm:h-24 sm:w-24"
+                className="absolute top-6 right-6 h-16 w-16 text-black sm:top-9 sm:right-9 sm:h-24 sm:w-24"
                 viewBox="0 0 96 96"
                 fill="none"
                 stroke="currentColor"
@@ -360,17 +376,16 @@ export default function OwnershipPage() {
                 <path d="M74 14L61 29H79L66 44" />
               </svg>
 
-              {/* Decorative Bottom-Right Arc */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -bottom-20 h-56 w-56 rounded-full border-[16px] border-[#C1D1B2]/75 dark:border-[#52B788]/20 sm:-right-20 sm:-bottom-24 sm:h-80 sm:w-80 sm:border-[22px]"
+                className="pointer-events-none absolute -right-16 -bottom-20 h-56 w-56 rounded-full bg-[#F3F4F6] sm:-right-20 sm:-bottom-24 sm:h-80 sm:w-80"
               />
 
               <div className="relative z-10">
-                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-500">
                   YOUR ROUTINE, ELECTRIFIED
                 </span>
-                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[40px]">
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-black sm:text-[40px]">
                   Come home.
                   <br />
                   Plug in.
@@ -379,25 +394,38 @@ export default function OwnershipPage() {
                 </h2>
               </div>
             </div>
-          </div>
+          </AnimatedContent>
 
           {/* Right Checklist Copy */}
-          <div className="lg:col-span-6">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+          <AnimatedContent
+            distance={40}
+            direction="vertical"
+            duration={0.7}
+            delay={0.08}
+            className="lg:col-span-6"
+          >
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-black/60">
               CHARGING THAT FITS YOUR LIFE
             </span>
 
-            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
-              A new habit.
-              <br />A familiar feeling.
+            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-black sm:text-[44px]">
+              <SplitText
+                text="A new habit. A familiar feeling."
+                className="block"
+                delay={25}
+                duration={0.55}
+                ease="power3.out"
+                threshold={0.15}
+                textAlign="left"
+              />
             </h2>
 
-            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600 dark:text-white">
+            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600">
               Think about where you park, how far you travel and when you can
               plug in. Your charging setup should fit your routine.
             </p>
 
-            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800 dark:text-white">
+            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800">
               {[
                 "Confirm your battery and approved charger.",
                 "Check the outlet and electrical requirements.",
@@ -406,7 +434,7 @@ export default function OwnershipPage() {
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-black"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -429,15 +457,15 @@ export default function OwnershipPage() {
                 setSupportStep(1);
                 setIsSupportOpen(true);
               }}
-              className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1F4532] dark:border-[#52B788] bg-white dark:bg-black px-6 py-3 text-[14px] font-medium text-[#1F4532] dark:text-[#52B788] transition hover:bg-[#1F4532] hover:text-white dark:hover:bg-[#52B788] dark:hover:text-black"
+              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-black px-6 py-3 text-[14px] font-medium text-white transition hover:bg-neutral-800"
             >
               Ask a charging question
             </button>
-          </div>
+          </AnimatedContent>
         </div>
 
         {/* 3-Step First Charge Strip */}
-        <div className="mt-14 grid grid-cols-1 gap-4 rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-6 sm:grid-cols-3 sm:gap-6 sm:p-8 transition-colors duration-200">
+        <div className="mt-14 grid grid-cols-1 gap-4 rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:grid-cols-3 sm:gap-6 sm:p-8">
           {[
             {
               step: "01",
@@ -458,18 +486,16 @@ export default function OwnershipPage() {
             <div
               key={item.step}
               className={`flex flex-col ${
-                idx !== 0
-                  ? "border-t border-[#E2E8DF] dark:border-white/25 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6"
-                  : ""
+                idx !== 0 ? "pt-4 sm:pt-0 sm:pl-6" : ""
               }`}
             >
-              <span className="mb-2 text-[11.5px] font-bold tracking-[0.14em] text-[#1F4532] dark:text-[#52B788]">
+              <span className="mb-2 text-[11.5px] font-bold tracking-[0.14em] text-neutral-500">
                 STEP {item.step}
               </span>
-              <h3 className="mb-1 text-[16px] font-semibold text-neutral-950 dark:text-white">
+              <h3 className="mb-1 text-[16px] font-semibold text-black">
                 {item.title}
               </h3>
-              <p className="text-[13.5px] leading-[1.6] text-neutral-600 dark:text-white">
+              <p className="text-[13.5px] leading-[1.6] text-neutral-600">
                 {item.desc}
               </p>
             </div>
@@ -480,126 +506,109 @@ export default function OwnershipPage() {
       {/* 3. Make Range Relevant + Interactive Distance Check */}
       <section
         id="range"
-        className="w-full scroll-mt-24 border-y border-[#E4EAE0] dark:border-white/25 bg-[#F1F3EC] dark:bg-black py-18 sm:py-22 transition-colors duration-200"
+        className="w-full scroll-mt-24 bg-neutral-200/80 py-18 sm:py-22"
       >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-[680px]">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-black/60">
               MAKE RANGE RELEVANT
             </span>
-            <h2 className="mb-3 text-[34px] font-semibold tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
-              Start with your everyday distance.
+            <h2 className="mb-3 text-[34px] font-semibold tracking-[-0.025em] text-black sm:text-[44px]">
+              <SplitText
+                text="Start with your everyday distance."
+                className="block"
+                delay={25}
+                duration={0.55}
+                ease="power3.out"
+                threshold={0.15}
+                textAlign="left"
+              />
             </h2>
-            <p className="text-[15.5px] leading-[1.6] text-neutral-600 dark:text-white">
+            <p className="text-[15.5px] leading-[1.6] text-neutral-600">
               A published range figure is a reference. Your route is what
               matters.
             </p>
           </div>
 
           <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Card 1 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                >
+            {[
+              {
+                title: "Know the test figure",
+                desc: "IDC range comes from a standardized cycle. It helps you understand a stated configuration, but everyday results will vary.",
+                icon: (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
-                </svg>
-              </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
-                Know the test figure
-              </h3>
-              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                IDC range comes from a standardized cycle. It helps you
-                understand a stated configuration, but everyday results will
-                vary.
-              </p>
-            </div>
-
-            {/* Card 2 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                >
+                ),
+              },
+              {
+                title: "Consider your conditions",
+                desc: "Speed, hills, load, weather and battery condition influence how far you can ride on a charge.",
+                icon: (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"
                   />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
-                  />
-                </svg>
-              </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
-                Consider your conditions
-              </h3>
-              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                Speed, hills, load, weather and battery condition influence how
-                far you can ride on a charge.
-              </p>
-            </div>
-
-            {/* Card 3 */}
-            <div className="rounded-[24px] border border-[#E2E8DF] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-8 shadow-[0_6px_24px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532]/50 dark:hover:border-[#52B788] hover:shadow-[0_12px_30px_rgba(29,40,35,0.05)]">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#EDF2EA] dark:bg-black dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                >
+                ),
+              },
+              {
+                title: "Leave room in your routine",
+                desc: "Discuss your regular route and charging access. Choose with a practical margin and take a test ride before deciding.",
+                icon: (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
                   />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="mb-2.5 text-[18px] font-semibold text-neutral-950 dark:text-white">
-                Leave room in your routine
-              </h3>
-              <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white">
-                Discuss your regular route and charging access. Choose with a
-                practical margin and take a test ride before deciding.
-              </p>
-            </div>
+                ),
+              },
+            ].map((card, idx) => (
+              <AnimatedContent
+                key={card.title}
+                distance={35}
+                direction="vertical"
+                duration={0.65}
+                delay={idx * 0.08}
+              >
+                <div className="h-full rounded-[24px] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                  <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#F3F4F6] text-black">
+                    <svg
+                      className="h-5 w-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.9}
+                    >
+                      {card.icon}
+                    </svg>
+                  </div>
+                  <h3 className="mb-2.5 text-[18px] font-semibold text-black">
+                    {card.title}
+                  </h3>
+                  <p className="text-[14px] leading-[1.68] text-neutral-600">
+                    {card.desc}
+                  </p>
+                </div>
+              </AnimatedContent>
+            ))}
           </div>
 
           {/* Interactive Everyday Distance Quick Check */}
-          <div className="mb-10 rounded-[24px] border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 p-6 sm:p-8">
+          <div className="mb-10 rounded-[24px] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <span className="mb-1.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+                <span className="mb-1.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-500">
                   QUICK ROUTINE CHECK
                 </span>
-                <h3 className="text-[19px] font-semibold text-neutral-950 dark:text-white">
+                <h3 className="text-[19px] font-semibold text-black">
                   How far do you ride on a typical day?
                 </h3>
               </div>
 
-              <div className="inline-flex flex-wrap gap-2 rounded-full border border-transparent dark:border-white/25 bg-[#F1F3EC] dark:bg-black p-1.5">
+              <div className="inline-flex flex-wrap gap-2 rounded-full bg-[#F3F4F6] p-1.5">
                 {(Object.keys(DISTANCE_GUIDANCE) as DistanceKey[]).map(
                   (key) => {
                     const active = selectedDistance === key;
@@ -610,8 +619,8 @@ export default function OwnershipPage() {
                         onClick={() => setSelectedDistance(key)}
                         className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
                           active
-                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
-                            : "text-neutral-600 dark:text-white hover:text-neutral-950 dark:hover:text-[#52B788]"
+                            ? "bg-black text-white shadow-xs"
+                            : "text-neutral-600 hover:text-black"
                         }`}
                       >
                         {DISTANCE_GUIDANCE[key].label}
@@ -622,11 +631,11 @@ export default function OwnershipPage() {
               </div>
             </div>
 
-            <div className="mt-5 border-t border-[#ECEFEA] dark:border-white/25 pt-5">
-              <p className="mb-1 text-[14.5px] font-semibold text-neutral-950 dark:text-white">
+            <div className="mt-5 border-t border-black/10 pt-5">
+              <p className="mb-1 text-[14.5px] font-semibold text-black">
                 {activeDistance.headline}
               </p>
-              <p className="max-w-[760px] text-[14px] leading-[1.65] text-neutral-600 dark:text-white">
+              <p className="max-w-[760px] text-[14px] leading-[1.65] text-neutral-600">
                 {activeDistance.tip}
               </p>
             </div>
@@ -634,38 +643,43 @@ export default function OwnershipPage() {
 
           <Link
             href="/vehicles"
-            className="inline-flex items-center justify-center rounded-full border border-[#D4DDD0] dark:border-2 dark:border-white/30 bg-white dark:bg-neutral-950 px-7 py-3.5 text-[13.5px] font-semibold text-neutral-950 dark:text-white shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
+            className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-50"
           >
             Compare battery configurations
           </Link>
         </div>
       </section>
 
-      {/* 4. Your Battery. Your Written Cover (Warranty Anchor #warranty) */}
+      {/* 4. Your Battery. Your Written Cover */}
       <section
         id="warranty"
         className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 py-16 sm:px-6 sm:py-22 lg:px-8"
       >
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Checklist Column */}
-          <div className="lg:col-span-6">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+          <AnimatedContent
+            distance={35}
+            direction="vertical"
+            duration={0.7}
+            className="lg:col-span-6"
+          >
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-black/60">
               CONFIDENCE IN THE DETAILS
             </span>
 
-            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
+            <h2 className="mb-5 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-black sm:text-[44px]">
               Your battery.
               <br />
               Your written cover.
             </h2>
 
-            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600 dark:text-white">
+            <p className="mb-7 max-w-[490px] text-[15.5px] leading-[1.68] text-neutral-600">
               Battery options and warranty terms vary. Get clarity on the exact
               vehicle you&apos;re buying, so you know where you stand from the
               first day.
             </p>
 
-            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800 dark:text-white">
+            <ul className="mb-9 space-y-4 text-[14.5px] text-neutral-800">
               {[
                 "Battery chemistry, capacity and configuration.",
                 "Warranty duration and any usage limits.",
@@ -674,7 +688,7 @@ export default function OwnershipPage() {
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <svg
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-black"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -694,21 +708,22 @@ export default function OwnershipPage() {
             <button
               type="button"
               onClick={openSupportModal}
-              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3 text-[13px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+              className="inline-flex cursor-pointer items-center justify-center rounded-full bg-black px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-neutral-800"
             >
               Talk to our team
             </button>
-          </div>
+          </AnimatedContent>
 
-          {/* Right Dark Forest Green Card */}
-          <div className="lg:col-span-6">
-            <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#234A31] to-[#1A3524] dark:from-black dark:to-black p-9 text-white shadow-[0_18px_42px_rgba(26,53,36,0.2)] sm:min-h-[420px] sm:p-12">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/[0.04] blur-2xl"
-              />
-
-              <div className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/10 dark:bg-neutral-950 dark:border dark:border-white/25 text-[#52B788]">
+          {/* Right Dark Monochrome Card */}
+          <AnimatedContent
+            distance={35}
+            direction="vertical"
+            duration={0.7}
+            delay={0.08}
+            className="lg:col-span-6"
+          >
+            <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] bg-neutral-950 p-9 text-white shadow-[0_18px_42px_rgba(0,0,0,0.16)] sm:min-h-[420px] sm:p-12">
+              <div className="relative z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-white">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -725,7 +740,7 @@ export default function OwnershipPage() {
               </div>
 
               <div className="relative z-10">
-                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
                   BEFORE YOU BRING IT HOME
                 </span>
 
@@ -735,15 +750,15 @@ export default function OwnershipPage() {
                   Keep the answers.
                 </h3>
 
-                <p className="mb-7 max-w-[430px] text-[14.5px] leading-[1.68] text-white/85 dark:text-white">
+                <p className="mb-7 max-w-[430px] text-[14.5px] leading-[1.68] text-white/80">
                   Request the applicable warranty document, invoice, vehicle
                   manual and service schedule for your selected model.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-6 border-t border-white/15 dark:border-white/25 pt-5 text-[13px] font-medium text-white">
+                <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-5 text-[13px] font-medium text-white">
                   <span className="inline-flex items-center gap-2">
                     <svg
-                      className="h-4 w-4 text-[#52B788]"
+                      className="h-4 w-4 text-white"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -759,7 +774,7 @@ export default function OwnershipPage() {
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <svg
-                      className="h-4 w-4 text-[#52B788]"
+                      className="h-4 w-4 text-white"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -776,13 +791,13 @@ export default function OwnershipPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </AnimatedContent>
         </div>
 
         {/* Sleek Two-Column Sustainability Strip */}
-        <div className="mt-16 grid grid-cols-1 items-center gap-5 rounded-[24px] border border-[#DFE6DB] dark:border-2 dark:border-white/30 bg-[#F5F7F2] dark:bg-black px-7 py-6 sm:px-9 md:grid-cols-12 transition-colors duration-200">
+        <div className="mt-16 grid grid-cols-1 items-center gap-5 rounded-[24px] bg-white px-7 py-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-9 md:grid-cols-12">
           <div className="flex items-center gap-4 md:col-span-5">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white dark:bg-neutral-950 dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788] shadow-[0_2px_8px_rgba(29,40,35,0.04)]">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F3F4F6] text-black">
               <svg
                 className="h-6 w-6"
                 viewBox="0 0 24 24"
@@ -796,12 +811,12 @@ export default function OwnershipPage() {
                 <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
               </svg>
             </div>
-            <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-neutral-950 dark:text-white">
+            <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-black">
               A thoughtful step forward.
             </h3>
           </div>
 
-          <p className="text-[14px] leading-[1.68] text-neutral-600 dark:text-white md:col-span-7 md:border-l md:border-[#DCE2D8] dark:md:border-white/25 md:pl-7">
+          <p className="text-[14px] leading-[1.68] text-neutral-600 md:col-span-7 md:border-l md:border-black/10 md:pl-7">
             Electric vehicles have no tailpipe exhaust while riding. Their wider
             environmental impact depends on manufacturing, electricity supply,
             use and end-of-life treatment. We believe progress should come with
@@ -810,7 +825,7 @@ export default function OwnershipPage() {
         </div>
       </section>
 
-      {/* 5. Ask Away — Good Questions. Clearer Decisions. */}
+      {/* 5. Ask Away */}
       <section
         id="faqs"
         className="mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 pt-4 pb-18 sm:px-6 lg:px-8"
@@ -818,28 +833,27 @@ export default function OwnershipPage() {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Left Sticky Header */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+            <span className="mb-3 block text-[11.5px] font-semibold tracking-[0.18em] uppercase text-black/60">
               ASK AWAY
             </span>
 
-            <h2 className="mb-4 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-neutral-950 dark:text-white sm:text-[44px]">
+            <h2 className="mb-4 text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-black sm:text-[44px]">
               Good questions.
               <br />
               Clearer decisions.
             </h2>
 
-            <p className="mb-7 text-[15px] leading-[1.6] text-neutral-600 dark:text-white">
+            <p className="mb-7 text-[15px] leading-[1.6] text-neutral-600">
               Have something else on your mind?
             </p>
 
-            {/* Phone Call + One-Click Copy */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-[#F8FAF7] dark:bg-black p-1.5 pl-4">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-white p-1.5 pl-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
               <a
                 href="tel:+919943755556"
-                className="inline-flex items-center gap-2 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:text-[#1F4532] dark:hover:text-[#52B788]"
+                className="inline-flex items-center gap-2 text-[14px] font-semibold text-black transition hover:opacity-70"
               >
                 <svg
-                  className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]"
+                  className="h-4 w-4 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -857,7 +871,7 @@ export default function OwnershipPage() {
               <button
                 type="button"
                 onClick={handleCopyPhone}
-                className="cursor-pointer rounded-full bg-white dark:bg-neutral-950 border border-transparent dark:border-white/25 px-3.5 py-1.5 text-[12px] font-semibold text-[#1F4532] dark:text-[#52B788] shadow-2xs transition hover:bg-[#EDF2EA] dark:hover:bg-white/10"
+                className="cursor-pointer rounded-full bg-[#F3F4F6] px-3.5 py-1.5 text-[12px] font-semibold text-black transition hover:bg-neutral-200"
                 aria-label="Copy phone number"
               >
                 {copiedPhone ? "Copied!" : "Copy"}
@@ -867,7 +881,7 @@ export default function OwnershipPage() {
 
           {/* Right Accordion List */}
           <div className="lg:col-span-7">
-            <div className="divide-y divide-[#E4E9E0] dark:divide-white/20 border-t border-b border-[#E4E9E0] dark:border-white/20">
+            <div className="divide-y divide-black/10 rounded-[24px] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-8">
               {OWNERSHIP_FAQS.map((faq) => {
                 const isOpen = openFaqId === faq.id;
                 return (
@@ -878,16 +892,16 @@ export default function OwnershipPage() {
                       aria-expanded={isOpen}
                       className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left"
                     >
-                      <span className="text-[15.5px] font-medium text-neutral-950 dark:text-white transition-colors group-hover:text-[#1F4532] dark:group-hover:text-[#52B788] sm:text-[16.5px]">
+                      <span className="text-[15.5px] font-medium text-black transition-colors group-hover:text-neutral-600 sm:text-[16.5px]">
                         {faq.question}
                       </span>
 
                       <span
                         aria-hidden="true"
-                        className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
+                        className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out ${
                           isOpen
-                            ? "scale-105 border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black shadow-xs"
-                            : "border-[#DCE2D8] dark:border-white/30 bg-transparent text-[#1F4532] dark:text-[#52B788] group-hover:border-[#1F4532] dark:group-hover:border-[#52B788] group-hover:bg-[#F1F3EC] dark:group-hover:bg-white/10"
+                            ? "scale-105 bg-black text-white shadow-xs"
+                            : "bg-[#F3F4F6] text-black group-hover:bg-neutral-200"
                         }`}
                       >
                         <svg
@@ -924,12 +938,12 @@ export default function OwnershipPage() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="mb-3 pr-10 text-[14.5px] leading-[1.7] text-neutral-600 dark:text-white">
+                        <p className="mb-3 pr-10 text-[14.5px] leading-[1.7] text-neutral-600">
                           {faq.answer}
                         </p>
                         <Link
                           href={`/faqs?q=${faq.faqQuery}`}
-                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1F4532] dark:text-[#52B788] underline decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 underline-offset-4 transition hover:opacity-80"
+                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-black underline decoration-black/40 underline-offset-4 transition hover:opacity-70"
                         >
                           {faq.faqLabel} →
                         </Link>
@@ -940,18 +954,17 @@ export default function OwnershipPage() {
               })}
             </div>
 
-            {/* Bottom Links Row */}
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Link
                 href="/faqs"
-                className="inline-flex items-center justify-center rounded-full border border-[#DCE2D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black px-7 py-3.5 text-[13.5px] font-semibold text-neutral-950 dark:text-white shadow-[0_2px_6px_rgba(29,40,35,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F4532] dark:hover:border-[#52B788] dark:hover:text-[#52B788]"
+                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-50"
               >
                 Browse all FAQs
               </Link>
 
               <Link
                 href="/support"
-                className="text-[13.5px] font-semibold text-neutral-950 dark:text-white underline decoration-[#B6C2B2] dark:decoration-white/40 underline-offset-4 transition hover:text-[#1F4532] dark:hover:text-[#52B788] hover:decoration-[#1F4532] dark:hover:decoration-[#52B788]"
+                className="text-[13.5px] font-semibold text-black underline decoration-black/40 underline-offset-4 transition hover:opacity-70"
               >
                 Visit support centre
               </Link>
@@ -960,90 +973,92 @@ export default function OwnershipPage() {
         </div>
       </section>
 
-      {/* 6. Dark Forest Green Test Ride CTA Banner */}
+      {/* 6. Dark Monochrome Test Ride CTA Banner */}
       <section className="mx-auto w-full max-w-[1440px] px-4 pb-22 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-gradient-to-br from-[#234A31] to-[#1A3524] dark:from-black dark:to-black px-8 py-14 shadow-[0_20px_50px_rgba(26,53,36,0.22)] sm:px-14 sm:py-16">
-          {/* Decorative Concentric Rings & Lightning Bolt Watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-12 h-[460px] w-[460px] -translate-y-1/2 rounded-full border border-white/10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-28 h-[320px] w-[320px] -translate-y-1/2 rounded-full border border-white/10"
-          />
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-16 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
-          </svg>
+        <AnimatedContent distance={35} direction="vertical" duration={0.7}>
+          <div className="relative overflow-hidden rounded-[28px] bg-neutral-950 px-8 py-14 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:px-14 sm:py-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-12 h-[460px] w-[460px] -translate-y-1/2 rounded-full border border-white/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-28 h-[320px] w-[320px] -translate-y-1/2 rounded-full border border-white/10"
+            />
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-16 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
+            </svg>
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Copy & CTAs */}
-            <div className="lg:col-span-7">
-              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#52B788]">
-                LESS WONDERING. MORE WANDERING.
-              </span>
+            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
+                  LESS WONDERING. MORE WANDERING.
+                </span>
 
-              <h2 className="mb-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[46px]">
-                Your next chapter
-                <br />
-                starts with a test ride.
-              </h2>
+                <h2 className="mb-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[46px]">
+                  Your next chapter
+                  <br />
+                  starts with a test ride.
+                </h2>
 
-              <p className="mb-9 text-[15.5px] text-white/85 dark:text-white">
-                Meet your Ozotec. Take it for a spin. Make it your own.
-              </p>
+                <p className="mb-9 text-[15.5px] text-white/80">
+                  Meet your Ozotec. Take it for a spin. Make it your own.
+                </p>
 
-              <div className="flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={openTestRideModal}
-                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#F5F7F2] px-7 py-3.5 text-[13px] font-semibold text-[#173628] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white dark:hover:bg-[#52B788] dark:hover:text-black"
-                >
-                  Book a test ride
-                </button>
-
-                <Link
-                  href="/findozo"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#52B788] hover:text-[#52B788]"
-                >
-                  <svg
-                    className="h-4 w-4 text-[#52B788]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.9}
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={openTestRideModal}
+                    className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
-                  Find Ozotec
-                </Link>
+                    Book a test ride
+                  </button>
+
+                  <Link
+                    href="/findozo"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-6 py-3.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                  >
+                    <svg
+                      className="h-4 w-4 text-white"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.9}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                    Find Ozotec
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                <img
+                  src="/images/ozotec-scooter-white.png"
+                  alt="Ozotec electric two-wheeler"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  className="relative z-10 h-auto max-h-[310px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_20px_32px_rgba(0,0,0,0.38)]"
+                />
               </div>
             </div>
-
-            {/* Right Scooter Image Slot */}
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <img
-                src="/images/ozotec-scooter-white.png"
-                alt="Ozotec electric two-wheeler"
-                className="relative z-10 h-auto max-h-[310px] w-auto object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.32)]"
-              />
-            </div>
           </div>
-        </div>
+        </AnimatedContent>
       </section>
 
       {/* Centered Book a Test Ride Modal */}
@@ -1056,15 +1071,14 @@ export default function OwnershipPage() {
           onClick={closeTestRideModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.24)]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top-Right Close Button */}
             <button
               type="button"
               onClick={closeTestRideModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F4F6F1] dark:bg-neutral-950 border border-transparent dark:border-white/25 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F3F4F6] text-black transition hover:bg-neutral-200"
             >
               <svg
                 className="h-5 w-5"
@@ -1082,24 +1096,22 @@ export default function OwnershipPage() {
             </button>
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-              {/* Eyebrow & Heading */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-500">
                 EXPLORE THE EXPERIENCE
               </span>
               <h2
                 id="ownership-test-ride-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-black sm:text-[28px]"
               >
                 Book a test ride
               </h2>
-              <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
+              <p className="mb-5 text-[14px] text-neutral-600">
                 Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
-              {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1115,7 +1127,6 @@ export default function OwnershipPage() {
                 </span>
               </div>
 
-              {/* 3-Step Indicator */}
               <div className="mb-7 flex items-center justify-between gap-2">
                 {[
                   { id: 1 as const, label: "Your plans" },
@@ -1129,17 +1140,15 @@ export default function OwnershipPage() {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
-                            : "border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white"
+                            ? "bg-black text-white"
+                            : "bg-[#F3F4F6] text-neutral-600"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive
-                            ? "text-[#1F4532] dark:text-[#52B788]"
-                            : "text-neutral-500 dark:text-white/75"
+                          isActive ? "text-black" : "text-neutral-500"
                         }`}
                       >
                         {s.label}
@@ -1149,10 +1158,9 @@ export default function OwnershipPage() {
                 })}
               </div>
 
-              {/* Confirmation Screen */}
               {submitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] dark:bg-neutral-950 dark:border dark:border-[#52B788]/50 text-[#1F4532] dark:text-[#52B788]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#F3F4F6] text-black">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -1163,16 +1171,16 @@ export default function OwnershipPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-neutral-950 dark:text-white">
+                  <h3 className="mb-2 text-[22px] font-semibold text-black">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600">
                     No personal details were saved or sent because this form is in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeTestRideModal}
-                    className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+                    className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800"
                   >
                     Done
                   </button>
@@ -1189,13 +1197,12 @@ export default function OwnershipPage() {
                   }}
                   className="flex flex-1 flex-col"
                 >
-                  {/* Step 1: Your plans */}
                   {step === 1 && (
                     <div className="space-y-5">
                       <div>
                         <label
                           htmlFor="ownership-tr-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -1204,7 +1211,7 @@ export default function OwnershipPage() {
                             id="ownership-tr-vehicle"
                             value={form.vehicle}
                             onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 pr-10 text-[15px] text-neutral-950 dark:text-white outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                            className="w-full appearance-none rounded-2xl bg-[#F3F4F6] px-4 py-3.5 pr-10 text-[15px] text-black outline-none transition focus:bg-neutral-200/80"
                           >
                             <option value="Help me choose">Help me choose</option>
                             <option value="Flio">Flio</option>
@@ -1213,7 +1220,7 @@ export default function OwnershipPage() {
                             <option value="Bheem Lite">Bheem Lite</option>
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -1227,7 +1234,7 @@ export default function OwnershipPage() {
                       <div>
                         <label
                           htmlFor="ownership-tr-pin"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Your PIN code *
                         </label>
@@ -1243,9 +1250,9 @@ export default function OwnershipPage() {
                             setForm({ ...form, pinCode: e.target.value.replace(/\D/g, "") })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
-                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
+                        <p className="mt-2 text-[12.5px] text-neutral-600">
                           Helps us connect you with the right team.
                         </p>
                       </div>
@@ -1253,32 +1260,31 @@ export default function OwnershipPage() {
                       <div>
                         <label
                           htmlFor="ownership-tr-date"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Preferred date{" "}
-                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
+                          <span className="font-normal text-neutral-500">optional</span>
                         </label>
                         <input
                           id="ownership-tr-date"
                           type="date"
                           value={form.preferredDate}
                           onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black outline-none transition focus:bg-neutral-200/80"
                         />
-                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
+                        <p className="mt-2 text-[12.5px] text-neutral-600">
                           Your preferred date is a request, subject to availability.
                         </p>
                       </div>
                     </div>
                   )}
 
-                  {/* Step 2: Your details */}
                   {step === 2 && (
                     <div className="space-y-5">
                       <div>
                         <label
                           htmlFor="ownership-tr-name"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Full name *
                         </label>
@@ -1289,14 +1295,14 @@ export default function OwnershipPage() {
                           value={form.fullName}
                           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-tr-phone"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Phone number *
                         </label>
@@ -1307,17 +1313,17 @@ export default function OwnershipPage() {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-tr-email"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Email address{" "}
-                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
+                          <span className="font-normal text-neutral-500">optional</span>
                         </label>
                         <input
                           id="ownership-tr-email"
@@ -1325,7 +1331,7 @@ export default function OwnershipPage() {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
                       <ConsentCheckboxes
@@ -1338,54 +1344,52 @@ export default function OwnershipPage() {
                     </div>
                   )}
 
-                  {/* Step 3: Review */}
                   {step === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">Vehicle</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">{form.vehicle}</span>
+                    <div className="space-y-4 rounded-2xl bg-[#F3F4F6] p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">Vehicle</span>
+                        <span className="font-medium text-black">{form.vehicle}</span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">PIN code</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">{form.pinCode || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">PIN code</span>
+                        <span className="font-medium text-black">{form.pinCode || "—"}</span>
                       </div>
                       {form.preferredDate && (
-                        <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                          <span className="text-neutral-600 dark:text-white/80">Preferred date</span>
-                          <span className="font-medium text-neutral-950 dark:text-white">{form.preferredDate}</span>
+                        <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                          <span className="text-neutral-600">Preferred date</span>
+                          <span className="font-medium text-black">{form.preferredDate}</span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">Name</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">{form.fullName || "—"}</span>
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">Name</span>
+                        <span className="font-medium text-black">{form.fullName || "—"}</span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-neutral-600 dark:text-white/80">Phone</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">{form.phone || "—"}</span>
+                        <span className="text-neutral-600">Phone</span>
+                        <span className="font-medium text-black">{form.phone || "—"}</span>
                       </div>
                     </div>
                   )}
 
-                  {/* Bottom Actions */}
                   <div className="mt-auto pt-8">
                     <div className="flex items-center gap-3">
                       {step > 1 && (
                         <button
                           type="button"
                           onClick={() => setStep((prev) => (prev - 1) as 1 | 2 | 3)}
-                          className="cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3.5 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
+                          className="cursor-pointer rounded-full bg-[#F3F4F6] px-6 py-3.5 text-[14px] font-semibold text-black transition hover:bg-neutral-200"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+                        className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-neutral-800"
                       >
                         {step === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
+                    <p className="mt-4 text-center text-[12px] text-neutral-600">
                       Preview only · No personal details are saved
                     </p>
                   </div>
@@ -1406,15 +1410,14 @@ export default function OwnershipPage() {
           onClick={closeSupportModal}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] border border-transparent dark:border-2 dark:border-white/30 bg-white dark:bg-black shadow-[0_24px_60px_rgba(29,40,35,0.22)]"
+            className="relative flex max-h-[92vh] w-full max-w-[490px] flex-col overflow-y-auto rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.24)]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={closeSupportModal}
               aria-label="Close modal"
-              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F4F6F1] dark:bg-neutral-950 border border-transparent dark:border-white/25 text-neutral-950 dark:text-white transition hover:bg-[#E7ECE2] dark:hover:bg-white/10"
+              className="absolute top-6 right-6 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-[#F3F4F6] text-black transition hover:bg-neutral-200"
             >
               <svg
                 className="h-5 w-5"
@@ -1432,24 +1435,22 @@ export default function OwnershipPage() {
             </button>
 
             <div className="flex flex-1 flex-col px-7 pt-8 pb-8 sm:px-9">
-              {/* Header */}
-              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-[#1F4532] dark:text-[#52B788]">
+              <span className="mb-2 block text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-500">
                 EXPLORE THE EXPERIENCE
               </span>
               <h2
                 id="support-modal-title"
-                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-neutral-950 dark:text-white sm:text-[28px]"
+                className="mb-1.5 pr-10 text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-black sm:text-[28px]"
               >
                 Talk to our support team
               </h2>
-              <p className="mb-5 text-[14px] text-neutral-600 dark:text-white">
+              <p className="mb-5 text-[14px] text-neutral-600">
                 Tell us a little about your plans. We&apos;ll help you find your fit.
               </p>
 
-              {/* Test Mode Banner */}
-              <div className="mb-7 flex items-start gap-3 rounded-2xl border border-[#E4EADF] dark:border-white/25 bg-[#F3F7EC] dark:bg-neutral-950 px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700 dark:text-white">
+              <div className="mb-7 flex items-start gap-3 rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[13.5px] leading-[1.5] text-neutral-700">
                 <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4532] dark:text-[#52B788]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-black"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1465,7 +1466,6 @@ export default function OwnershipPage() {
                 </span>
               </div>
 
-              {/* 3-Step Indicator */}
               <div className="mb-7 flex items-center justify-between gap-2">
                 {[
                   { id: 1 as const, label: "Your plans" },
@@ -1479,17 +1479,15 @@ export default function OwnershipPage() {
                       <span
                         className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-semibold transition ${
                           isActive || isDone
-                            ? "bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black"
-                            : "border border-[#D5DDD1] dark:border-white/30 bg-[#F4F6F1] dark:bg-neutral-950 text-neutral-600 dark:text-white"
+                            ? "bg-black text-white"
+                            : "bg-[#F3F4F6] text-neutral-600"
                         }`}
                       >
                         {s.id}
                       </span>
                       <span
                         className={`text-[13px] font-medium ${
-                          isActive
-                            ? "text-[#1F4532] dark:text-[#52B788]"
-                            : "text-neutral-500 dark:text-white/75"
+                          isActive ? "text-black" : "text-neutral-500"
                         }`}
                       >
                         {s.label}
@@ -1499,10 +1497,9 @@ export default function OwnershipPage() {
                 })}
               </div>
 
-              {/* Submitted State */}
               {supportSubmitted ? (
                 <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
-                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#EDF2EA] dark:bg-neutral-950 dark:border dark:border-[#52B788]/50 text-[#1F4532] dark:text-[#52B788]">
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#F3F4F6] text-black">
                     <svg
                       className="h-7 w-7"
                       fill="none"
@@ -1517,16 +1514,16 @@ export default function OwnershipPage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="mb-2 text-[22px] font-semibold text-neutral-950 dark:text-white">
+                  <h3 className="mb-2 text-[22px] font-semibold text-black">
                     Preview complete
                   </h3>
-                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600 dark:text-white">
+                  <p className="mb-8 max-w-[320px] text-[14px] leading-[1.6] text-neutral-600">
                     No personal details were saved or sent because this form is in test mode.
                   </p>
                   <button
                     type="button"
                     onClick={closeSupportModal}
-                    className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+                    className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14px] font-semibold text-white transition hover:bg-neutral-800"
                   >
                     Done
                   </button>
@@ -1543,13 +1540,12 @@ export default function OwnershipPage() {
                   }}
                   className="flex flex-1 flex-col"
                 >
-                  {/* Step 1: Your plans */}
                   {supportStep === 1 && (
                     <div className="space-y-5">
                       <div>
                         <label
                           htmlFor="ownership-support-vehicle"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Which Ozotec feels like you?
                         </label>
@@ -1560,7 +1556,7 @@ export default function OwnershipPage() {
                             onChange={(e) =>
                               setSupportForm({ ...supportForm, vehicle: e.target.value })
                             }
-                            className="w-full appearance-none rounded-2xl border border-[#4B634E] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 pr-10 text-[15px] text-neutral-950 dark:text-white outline-none ring-1 ring-[#4B634E]/20 dark:ring-0 transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                            className="w-full appearance-none rounded-2xl bg-[#F3F4F6] px-4 py-3.5 pr-10 text-[15px] text-black outline-none transition focus:bg-neutral-200/80"
                           >
                             <option value="Help me choose">Help me choose</option>
                             <option value="Flio">Flio</option>
@@ -1571,7 +1567,7 @@ export default function OwnershipPage() {
                             <option value="Bheem Lite">Bheem Lite</option>
                           </select>
                           <svg
-                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500 dark:text-white"
+                            className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-neutral-500"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -1589,7 +1585,7 @@ export default function OwnershipPage() {
                       <div>
                         <label
                           htmlFor="ownership-support-pin"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Your PIN code *
                         </label>
@@ -1608,9 +1604,9 @@ export default function OwnershipPage() {
                             })
                           }
                           placeholder="e.g. 641659"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
-                        <p className="mt-2 text-[12.5px] text-neutral-600 dark:text-white/80">
+                        <p className="mt-2 text-[12.5px] text-neutral-600">
                           Helps us connect you with the right team.
                         </p>
                       </div>
@@ -1618,10 +1614,10 @@ export default function OwnershipPage() {
                       <div>
                         <label
                           htmlFor="ownership-support-message"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           How can we help?{" "}
-                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
+                          <span className="font-normal text-neutral-500">optional</span>
                         </label>
                         <textarea
                           id="ownership-support-message"
@@ -1631,19 +1627,18 @@ export default function OwnershipPage() {
                             setSupportForm({ ...supportForm, message: e.target.value })
                           }
                           placeholder="Tell us what you need help with."
-                          className="w-full resize-y rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full resize-y rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
                     </div>
                   )}
 
-                  {/* Step 2: Your details */}
                   {supportStep === 2 && (
                     <div className="space-y-5">
                       <div>
                         <label
                           htmlFor="ownership-support-name"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Full name *
                         </label>
@@ -1656,14 +1651,14 @@ export default function OwnershipPage() {
                             setSupportForm({ ...supportForm, fullName: e.target.value })
                           }
                           placeholder="Enter your name"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-support-phone"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Phone number *
                         </label>
@@ -1676,17 +1671,17 @@ export default function OwnershipPage() {
                             setSupportForm({ ...supportForm, phone: e.target.value })
                           }
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="ownership-support-email"
-                          className="mb-2 block text-[14px] font-medium text-neutral-950 dark:text-white"
+                          className="mb-2 block text-[14px] font-medium text-black"
                         >
                           Email address{" "}
-                          <span className="font-normal text-neutral-500 dark:text-white/70">optional</span>
+                          <span className="font-normal text-neutral-500">optional</span>
                         </label>
                         <input
                           id="ownership-support-email"
@@ -1696,51 +1691,49 @@ export default function OwnershipPage() {
                             setSupportForm({ ...supportForm, email: e.target.value })
                           }
                           placeholder="you@example.com"
-                          className="w-full rounded-2xl border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-4 py-3.5 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/50 outline-none transition focus:border-[#1F4532] dark:focus:border-[#52B788]"
+                          className="w-full rounded-2xl bg-[#F3F4F6] px-4 py-3.5 text-[15px] text-black placeholder:text-neutral-400 outline-none transition focus:bg-neutral-200/80"
                         />
                       </div>
                     </div>
                   )}
 
-                  {/* Step 3: Review */}
                   {supportStep === 3 && (
-                    <div className="space-y-4 rounded-2xl border border-[#E4E9E0] dark:border-white/25 bg-[#F8FAF7] dark:bg-neutral-950 p-5 text-[14px]">
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">Vehicle</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">
+                    <div className="space-y-4 rounded-2xl bg-[#F3F4F6] p-5 text-[14px]">
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">Vehicle</span>
+                        <span className="font-medium text-black">
                           {supportForm.vehicle}
                         </span>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">PIN code</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">PIN code</span>
+                        <span className="font-medium text-black">
                           {supportForm.pinCode || "—"}
                         </span>
                       </div>
                       {supportForm.message && (
-                        <div className="border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                          <span className="mb-1 block text-neutral-600 dark:text-white/80">Message</span>
-                          <span className="font-medium text-neutral-950 dark:text-white">
+                        <div className="border-b border-black/10 pb-3">
+                          <span className="mb-1 block text-neutral-600">Message</span>
+                          <span className="font-medium text-black">
                             {supportForm.message}
                           </span>
                         </div>
                       )}
-                      <div className="flex justify-between gap-4 border-b border-[#E4E9E0] dark:border-white/20 pb-3">
-                        <span className="text-neutral-600 dark:text-white/80">Name</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">
+                      <div className="flex justify-between gap-4 border-b border-black/10 pb-3">
+                        <span className="text-neutral-600">Name</span>
+                        <span className="font-medium text-black">
                           {supportForm.fullName || "—"}
                         </span>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <span className="text-neutral-600 dark:text-white/80">Phone</span>
-                        <span className="font-medium text-neutral-950 dark:text-white">
+                        <span className="text-neutral-600">Phone</span>
+                        <span className="font-medium text-black">
                           {supportForm.phone || "—"}
                         </span>
                       </div>
                     </div>
                   )}
 
-                  {/* Actions */}
                   <div className="mt-auto pt-8">
                     <div className="flex items-center gap-3">
                       {supportStep > 1 && (
@@ -1749,19 +1742,19 @@ export default function OwnershipPage() {
                           onClick={() =>
                             setSupportStep((prev) => (prev - 1) as 1 | 2 | 3)
                           }
-                          className="cursor-pointer rounded-full border border-[#DCE2D8] dark:border-white/30 bg-white dark:bg-neutral-950 px-6 py-3.5 text-[14px] font-semibold text-neutral-950 dark:text-white transition hover:border-[#1F4532] dark:hover:border-[#52B788] hover:bg-[#F7F9F5] dark:hover:bg-white/10"
+                          className="cursor-pointer rounded-full bg-[#F3F4F6] px-6 py-3.5 text-[14px] font-semibold text-black transition hover:bg-neutral-200"
                         >
                           Back
                         </button>
                       )}
                       <button
                         type="submit"
-                        className="w-full cursor-pointer rounded-full bg-[#1F4532] dark:bg-[#52B788] px-6 py-3.5 text-[14.5px] font-semibold text-white dark:text-black transition hover:bg-[#173627] dark:hover:bg-[#40916C]"
+                        className="w-full cursor-pointer rounded-full bg-black px-6 py-3.5 text-[14.5px] font-semibold text-white transition hover:bg-neutral-800"
                       >
                         {supportStep === 3 ? "Submit preview" : "Continue"}
                       </button>
                     </div>
-                    <p className="mt-4 text-center text-[12px] text-neutral-600 dark:text-white/80">
+                    <p className="mt-4 text-center text-[12px] text-neutral-600">
                       Preview only · No personal details are saved
                     </p>
                   </div>
