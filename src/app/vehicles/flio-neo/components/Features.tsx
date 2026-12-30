@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
@@ -8,19 +8,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import SplitText from '@/components/reactbits/SplitText';
 
-
 gsap.registerPlugin(ScrollTrigger);
 
 // Flio Neo color template tokens:
 // - Powder Blue: #74B9DE (surface #EAF4F9)
 // - Glacier Blue: #C2D4E6 (surface #E3ECF4)
+// - Sandy: #f2efe8
 // - Glossy Charcoal: #424A52 (dark card #1D232A)
 // - White: #FFFFFF (page #F8FAFC)
 const DESKTOP_CARD_BG: Record<string, string> = {
   'bg-white': 'md:bg-white',
   'bg-[#EAF4F9]': 'md:bg-[#EAF4F9]',
   'bg-[#E3ECF4]': 'md:bg-[#E3ECF4]',
+  'bg-[#f2efe8]': 'md:bg-[#f2efe8]',
   'bg-[#1D232A]': 'md:bg-[#1D232A]',
+  'bg-black': 'md:bg-black',
 };
 
 function ChapterHeading({
@@ -109,6 +111,8 @@ function FullWidthBanner({
 
 function FeaturePair({
   imageSrc,
+  imageSrcs,
+  intervalMs = 2500,
   imageAlt,
   imageLabel,
   imageClassName = 'object-cover object-bottom',
@@ -122,6 +126,8 @@ function FeaturePair({
   delay = 0,
 }: {
   imageSrc?: string;
+  imageSrcs?: string[];
+  intervalMs?: number;
   imageAlt: string;
   imageLabel: string;
   imageClassName?: string;
@@ -135,6 +141,17 @@ function FeaturePair({
   delay?: number;
 }) {
   const isImageLeft = imageSide === 'left';
+  const images =
+    imageSrcs && imageSrcs.length > 0 ? imageSrcs : imageSrc ? [imageSrc] : [];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const id = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, intervalMs);
+    return () => clearInterval(id);
+  }, [images.length, intervalMs]);
 
   return (
     <AnimatedContent
@@ -175,15 +192,20 @@ function FeaturePair({
             mergedOnDesktop ? '' : `md:rounded-3xl ${desktopImageBg}`
           } ${isImageLeft ? 'md:order-1' : 'md:order-2'}`}
         >
-          {imageSrc ? (
+          {images.length > 0 ? (
             <>
-              <Image
-                src={imageSrc}
-                alt={imageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className={imageClassName}
-              />
+              {images.map((src, idx) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={`${imageClassName} transition-opacity duration-700 ease-in-out ${
+                    idx === activeIndex ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
               <div
                 className={`pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${fadeFrom} to-transparent md:hidden`}
               />
@@ -197,6 +219,64 @@ function FeaturePair({
               {imageLabel}
             </div>
           )}
+        </div>
+      </div>
+    </AnimatedContent>
+  );
+}
+
+function UsbPortCard({ delay = 0 }: { delay?: number }) {
+  return (
+    <AnimatedContent
+      distance={75}
+      direction="vertical"
+      duration={0.8}
+      ease="back.out(1.2)"
+      initialOpacity={0}
+      animateOpacity
+      scale={0.92}
+      threshold={0.2}
+      delay={delay}
+      once={false}
+    >
+      <div className="overflow-hidden rounded-3xl bg-[#EAF4F9] md:grid md:grid-cols-2">
+        {/* Graphic Side — Minimal Port Icon on soft slate gradient */}
+        <div className="flex min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-[#bcc6d0] via-[#9aa6b2] to-[#7d8a97] px-8 py-12 text-white sm:min-h-[300px] md:order-1 md:min-h-[340px] lg:min-h-[400px]">
+          <svg
+            viewBox="0 0 180 76"
+            className="w-40 drop-shadow-sm sm:w-48 lg:w-56"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            {/* Outer rounded port frame */}
+            <rect
+              x="6"
+              y="6"
+              width="168"
+              height="64"
+              rx="18"
+              stroke="white"
+              strokeWidth="9"
+            />
+            {/* Inner flat tongue */}
+            <rect x="34" y="29" width="112" height="18" rx="6" fill="white" />
+          </svg>
+          <p className="mt-5 text-2xl font-medium tracking-[0.22em] text-white/95 sm:text-3xl">
+            USB PORT
+          </p>
+        </div>
+
+        {/* Text Side */}
+        <div className="flex flex-col items-center justify-center px-8 py-12 text-center text-[#1D232A] md:order-2 md:min-h-[340px] md:p-8 lg:min-h-[400px] lg:p-14">
+          <span className="mb-1 text-xl font-bold text-[#4A89B0] sm:text-2xl">
+            5V / 2A*
+          </span>
+          <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            USB Port &amp;
+            <br />
+            Home Charge
+          </h3>
         </div>
       </div>
     </AnimatedContent>
@@ -230,22 +310,22 @@ export default function FlioNeoFeatures() {
           <ChapterHeading eyebrow="Safer" title="SAFETY" />
 
           <FeaturePair
-  imageSrc="/images/vehicles/flio-neo/features/brakes.png"
-  imageAlt="Flio Neo disc brakes and 12-inch wheels"
-  imageLabel="Disc Brake & 12-Inch Wheel Shot"
-  imageClassName="object-contain object-center"
-  cardBg="bg-white"
-  fadeFrom="from-white"
-  desktopImageBg="md:bg-[#EAF4F9]"
-  imageSide="left"
-  mergedOnDesktop
->
-  <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-    Front &amp; Rear
-    <br />
-    Disc Brakes
-  </h3>
-</FeaturePair>
+            imageSrc="/images/vehicles/flio-neo/features/brakes.png"
+            imageAlt="Flio Neo disc brakes and 12-inch wheels"
+            imageLabel="Disc Brake & 12-Inch Wheel Shot"
+            imageClassName="object-contain object-center"
+            cardBg="bg-white"
+            fadeFrom="from-white"
+            desktopImageBg="md:bg-[#EAF4F9]"
+            imageSide="left"
+            mergedOnDesktop
+          >
+            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Front &amp; Rear
+              <br />
+              Disc Brakes
+            </h3>
+          </FeaturePair>
 
           <FeaturePair
             imageSrc="/images/vehicles/flio-neo/features/hill-hold.png"
@@ -262,39 +342,25 @@ export default function FlioNeoFeatures() {
             </h3>
           </FeaturePair>
 
+          {/* Combined black card with white text */}
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/cruise-control.jpg"
-            imageAlt="Flio Neo Cruise Control"
-            imageLabel="Cruise Control Shot"
-            cardBg="bg-[#E3ECF4]"
-            fadeFrom="from-[#E3ECF4]"
-            desktopImageBg="md:bg-white"
+            imageSrc="/images/vehicles/flio-neo/features/led.jpg"
+            imageAlt="Flio Neo full LED headlamp and indicators"
+            imageLabel="Full LED Lighting Shot"
+            cardBg="bg-black"
+            fadeFrom="from-black"
             imageSide="left"
+            imageClassName="object-cover object-top"
+            dark
             mergedOnDesktop
             delay={0.05}
           >
-            <h3 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Cruise Control
+            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Full LED
+              <br />
+              Lighting
             </h3>
           </FeaturePair>
-
-          <FeaturePair
-  imageSrc="/images/vehicles/flio-neo/features/led.jpg"
-  imageAlt="Flio Neo full LED headlamp and indicators"
-  imageLabel="Full LED Lighting Shot"
-  cardBg="bg-white"
-  fadeFrom="from-white"
-  desktopImageBg="md:bg-[#EAF4F9]"
-  imageSide="right"
-  imageClassName="object-cover object-top"
-  delay={0.05}
->
-  <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-    Full LED
-    <br />
-    Lighting
-  </h3>
-</FeaturePair>
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -304,56 +370,25 @@ export default function FlioNeoFeatures() {
           <ChapterHeading eyebrow="Easy" title="EASE" />
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/cluster.jpg"
-            imageAlt="Flio Neo 3.5-inch display and drive modes"
-            imageLabel="3.5-Inch Display & Drive Modes"
+            imageSrc="/images/vehicles/flio-neo/features/display.png"
+            imageAlt="Flio Neo LED display with cruise control"
+            imageLabel="LED Display & Cruise Control Shot"
             cardBg="bg-white"
             fadeFrom="from-white"
             desktopImageBg="md:bg-[#E3ECF4]"
             imageSide="right"
           >
+            <span className="mb-1 text-xl font-bold text-[#4A89B0] sm:text-2xl">
+              Smart Cockpit
+            </span>
             <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Eco · Standard
+              LED Display with
               <br />
-              Sport · Reverse
+              Cruise Control
             </h3>
           </FeaturePair>
 
-          <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/usb-charging.jpg"
-            imageAlt="Flio Neo USB charging port and home socket charging"
-            imageLabel="USB Port & Home Charging"
-            cardBg="bg-[#EAF4F9]"
-            fadeFrom="from-[#EAF4F9]"
-            desktopImageBg="md:bg-white"
-            imageSide="left"
-            mergedOnDesktop
-            delay={0.05}
-          >
-            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              USB Port &amp;
-              <br />
-              Home Charge
-            </h3>
-          </FeaturePair>
-
-          <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/dual-battery.jpg"
-            imageAlt="Flio Neo dual battery Li-ion / LFP pack"
-            imageLabel="Dual Battery (Li-ion / LFP)"
-            cardBg="bg-[#1D232A]"
-            fadeFrom="from-[#1D232A]"
-            desktopImageBg="md:bg-[#424A52]"
-            imageSide="right"
-            dark
-            delay={0.05}
-          >
-            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Dual Battery
-              <br />
-              <span className="text-[#74B9DE]">Li-ion / LFP</span>
-            </h3>
-          </FeaturePair>
+          <UsbPortCard delay={0.05} />
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -363,7 +398,11 @@ export default function FlioNeoFeatures() {
           <ChapterHeading eyebrow="Everyday" title="SPACE" />
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/storage.jpg"
+            imageSrcs={[
+              '/images/vehicles/flio-neo/features/trunk-full.png',
+              '/images/vehicles/flio-neo/features/trunk-empty.png',
+            ]}
+            intervalMs={2500}
             imageAlt="Flio Neo 22L under-seat boot space"
             imageLabel="22L Boot Space Close-up"
             cardBg="bg-[#E3ECF4]"
@@ -382,7 +421,7 @@ export default function FlioNeoFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-neo/features/seat.jpg"
+            imageSrc="/images/vehicles/flio-neo/features/seat.png"
             imageAlt="Flio Neo 700mm seat length"
             imageLabel="700mm Seat Shot"
             cardBg="bg-[#EAF4F9]"
@@ -398,6 +437,23 @@ export default function FlioNeoFeatures() {
               Seat Length
             </h3>
           </FeaturePair>
+
+          <FeaturePair
+            imageSrc="/images/vehicles/flio-neo/features/legspace.png"
+            imageAlt="Flio Neo spacious legspace"
+            imageLabel="Legspace Shot"
+            cardBg="bg-[#f2efe8]"
+            fadeFrom="from-[#f2efe8]"
+            desktopImageBg="md:bg-white"
+            imageSide="left"
+            delay={0.05}
+          >
+            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Spacious
+              <br />
+              Legspace
+            </h3>
+          </FeaturePair>
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -407,7 +463,7 @@ export default function FlioNeoFeatures() {
           <ChapterHeading eyebrow="Ready to" title="MOVE" />
 
           <FullWidthBanner
-            // imageSrc="/images/vehicles/flio-neo/features/go-far.png"
+            imageSrc="/images/vehicles/flio-neo/features/go-far.png"
             imageAlt="Flio Neo long range ride"
             imageLabel="Go Far — Range Banner"
             title="Go Far"
@@ -416,7 +472,7 @@ export default function FlioNeoFeatures() {
           />
 
           <FullWidthBanner
-            // imageSrc="/images/vehicles/flio-neo/features/ride-fast.png"
+            imageSrc="/images/vehicles/flio-neo/features/ride-fast.png"
             imageAlt="Flio Neo riding fast"
             imageLabel="Ride Fast — Speed Banner"
             title="Ride Fast"

@@ -30,15 +30,15 @@ export default function CompareDock({
 
   return (
     <div className="fixed bottom-5 left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white dark:bg-black px-4 py-3 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.25)] transition-colors duration-200">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C2D4E6] bg-white px-4 py-3 shadow-[0_18px_40px_-14px_rgba(29,35,42,0.2)] transition-colors duration-200 dark:border-2 dark:border-white/25 dark:bg-[#1D232A]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-2 text-xs text-neutral-950 dark:text-white">
-            <SlidersHorizontal className="h-4 w-4 text-[#1F4532] dark:text-[#52B788]" />
+          <span className="inline-flex items-center gap-2 text-xs text-[#1D232A] dark:text-white">
+            <SlidersHorizontal className="h-4 w-4 text-[#4A89B0] dark:text-[#74B9DE]" />
             <span>
               <strong className="font-semibold tabular-nums">
                 {selected.length} of {max}
               </strong>
-              <span className="block text-[11px] leading-tight text-neutral-500 dark:text-white/75">
+              <span className="block text-[11px] leading-tight text-[#424A52]/75 dark:text-white/70">
                 vehicles selected
               </span>
             </span>
@@ -48,14 +48,14 @@ export default function CompareDock({
             {selected.map((item) => (
               <span
                 key={`${item.slug}-${item.variantId ?? 'default'}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-transparent dark:border-white/25 bg-[#EFF3ED] dark:bg-neutral-950 px-2.5 py-1.5 text-xs font-medium text-neutral-950 dark:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#C2D4E6]/60 bg-[#EAF4F9] px-2.5 py-1.5 text-xs font-medium text-[#1D232A] dark:border-white/20 dark:bg-black/40 dark:text-white"
               >
                 <span>{item.name}</span>
                 <button
                   type="button"
                   onClick={() => onRemove(item.slug)}
                   aria-label={`Remove ${item.name} from comparison`}
-                  className="cursor-pointer text-neutral-500 dark:text-white/75 transition hover:text-neutral-950 dark:hover:text-white"
+                  className="cursor-pointer text-[#424A52]/70 transition hover:text-[#1D232A] dark:text-white/70 dark:hover:text-white"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -67,7 +67,7 @@ export default function CompareDock({
         <div className="flex items-center gap-2">
           <Link
             href={`/compare?models=${encodeURIComponent(query)}`}
-            className="inline-flex h-10 items-center rounded-full bg-[#1F4532] dark:bg-[#52B788] px-5 text-xs font-medium text-white dark:text-black transition-colors hover:bg-[#173628] dark:hover:bg-[#40916C]"
+            className="inline-flex h-10 items-center rounded-full bg-[#1D232A] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#4A89B0] dark:bg-[#74B9DE] dark:text-[#1D232A] dark:hover:bg-[#C2D4E6]"
           >
             Compare ({selected.length})
           </Link>
@@ -75,7 +75,7 @@ export default function CompareDock({
             type="button"
             onClick={onClear}
             aria-label="Clear comparison selection"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-neutral-500 dark:text-white/75 transition hover:bg-[#F2F5F0] dark:hover:bg-white/10 hover:text-neutral-950 dark:hover:text-white"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#424A52]/70 transition hover:bg-[#E3ECF4] hover:text-[#1D232A] dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

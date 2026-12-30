@@ -109,15 +109,15 @@ function CustomSelect({
   const triggerStyles =
     tone === 'subtle'
       ? open
-        ? 'border-[#1F4532] dark:border-[#52B788] bg-white dark:bg-black text-[#1F4532] dark:text-[#52B788] ring-2 ring-[#1F4532]/10 dark:ring-[#52B788]/20'
-        : 'border-[#DCE4D8] dark:border-white/30 bg-[#EFF3EC] dark:bg-neutral-950 text-[#1F4532] dark:text-white hover:border-[#1F4532]/40 dark:hover:border-[#52B788] hover:bg-white dark:hover:bg-black'
+        ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-[#9bc5ef] ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
+        : 'border-[#d4d8df] dark:border-white/30 bg-[#f4f5f7] dark:bg-neutral-950 text-[#1d222b] dark:text-white hover:border-[#1d222b]/40 dark:hover:border-[#9bc5ef] hover:bg-white dark:hover:bg-black'
       : tone === 'empty'
         ? open
-          ? 'border-[#1F4532] dark:border-[#52B788] bg-white dark:bg-black text-[#101814] dark:text-white ring-2 ring-[#1F4532]/10 dark:ring-[#52B788]/20'
-          : 'border-[#CFD9CA] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#101814] dark:text-white shadow-[0_2px_8px_-4px_rgba(16,24,20,0.12)] hover:border-[#1F4532]/50 dark:hover:border-[#52B788]'
+          ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-white ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
+          : 'border-[#c8cdd6] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white shadow-[0_2px_8px_-4px_rgba(29,34,43,0.12)] hover:border-[#1d222b]/50 dark:hover:border-[#9bc5ef]'
         : open
-          ? 'border-[#1F4532] dark:border-[#52B788] bg-white dark:bg-black text-[#101814] dark:text-white ring-2 ring-[#1F4532]/10 dark:ring-[#52B788]/20'
-          : 'border-[#CFD9CA] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#101814] dark:text-white shadow-[0_1px_3px_rgba(16,24,20,0.05)] hover:border-[#1F4532]/45 dark:hover:border-[#52B788]';
+          ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-white ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
+          : 'border-[#c8cdd6] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white shadow-[0_1px_3px_rgba(29,34,43,0.05)] hover:border-[#1d222b]/45 dark:hover:border-[#9bc5ef]';
 
   return (
     <div
@@ -139,7 +139,7 @@ function CustomSelect({
         <span className="truncate">{activeOption?.label ?? placeholder}</span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-neutral-500 dark:text-white transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#1F4532] dark:text-[#52B788]' : ''
+            open ? 'rotate-180 text-[#1d222b] dark:text-[#9bc5ef]' : ''
           }`}
         />
       </button>
@@ -148,7 +148,7 @@ function CustomSelect({
         <div
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute top-[calc(100%+6px)] ${alignClass} w-[230px] max-w-[calc(100vw-2rem)] sm:w-full sm:min-w-[220px] max-h-72 overflow-y-auto rounded-2xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-white/95 dark:bg-black p-1.5 shadow-[0_18px_40px_-14px_rgba(16,24,20,0.22)] backdrop-blur-md`}
+          className={`absolute top-[calc(100%+6px)] ${alignClass} w-[230px] max-w-[calc(100vw-2rem)] sm:w-full sm:min-w-[220px] max-h-72 overflow-y-auto rounded-2xl border border-[#d4d8df] dark:border-2 dark:border-white/30 bg-white/95 dark:bg-black p-1.5 shadow-[0_18px_40px_-14px_rgba(29,34,43,0.22)] backdrop-blur-md`}
         >
           {options.map((opt) => {
             const isSelected =
@@ -166,8 +166,8 @@ function CustomSelect({
                 }}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#EFF3EC] dark:bg-[#131C17] text-[#1F4532] dark:text-[#52B788]'
-                    : 'text-[#1E2B24] dark:text-white hover:bg-[#EFF3EC]/60 dark:hover:bg-white/10'
+                    ? 'bg-[#e6e8ec] dark:bg-[#1d222b] text-[#1d222b] dark:text-[#9bc5ef]'
+                    : 'text-[#1d222b] dark:text-white hover:bg-[#f4f5f7] dark:hover:bg-white/10'
                 }`}
               >
                 <span className="min-w-0 flex-1">
@@ -188,7 +188,7 @@ function CustomSelect({
                 <span
                   className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
                     isSelected
-                      ? 'bg-[#1F4532] dark:bg-[#52B788] text-white dark:text-black'
+                      ? 'bg-[#1d222b] dark:bg-[#9bc5ef] text-white dark:text-[#1d222b]'
                       : 'text-transparent'
                   }`}
                 >
@@ -718,29 +718,29 @@ export default function ComparePage() {
   }, [resolvedSelections, onlyDifferences, selectedCount]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-[#101814] dark:text-white transition-colors duration-200">
+    <div className="min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white transition-colors duration-200">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-28">
         {/* 1. Editorial Header */}
         <header>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3e6f9e] dark:text-[#9bc5ef]">
             A little clarity goes a long way
           </p>
 
-          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.02] text-[#101814] dark:text-white">
+          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.02] text-[#1d222b] dark:text-white">
             Your choices.
-            <span className="block text-[#1F4532] dark:text-[#52B788]">
+            <span className="block text-[#3e6f9e] dark:text-[#9bc5ef]">
               Side by side.
             </span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-neutral-600 dark:text-white">
+          <p className="mt-4 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-[#1d222b]/70 dark:text-white/80">
             Compare a single configuration or up to {maxVisibleSlots} vehicles
             and variants side by side.
           </p>
         </header>
 
         {/* 2. Differences Toggle & Count Bar */}
-        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-white/25 pb-5">
+        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-[#e6e8ec] dark:border-white/25 pb-5">
           <div className="flex items-center gap-3.5">
             <button
               type="button"
@@ -749,19 +749,19 @@ export default function ComparePage() {
               onClick={() => setOnlyDifferences((prev) => !prev)}
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
                 onlyDifferences
-                  ? 'border-[#1F4532] dark:border-[#52B788] bg-[#1F4532] dark:bg-[#52B788]'
-                  : 'border-[#CFD9CA] dark:border-white/30 bg-[#EFF3EC] dark:bg-black'
+                  ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-[#1d222b] dark:bg-[#9bc5ef]'
+                  : 'border-[#c8cdd6] dark:border-white/30 bg-[#e6e8ec] dark:bg-black'
               }`}
             >
               <span
                 className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
                   onlyDifferences
-                    ? 'translate-x-6 dark:bg-black'
+                    ? 'translate-x-6 dark:bg-[#1d222b]'
                     : 'translate-x-1'
                 }`}
               />
             </button>
-            <div className="text-sm sm:text-[15px] font-medium text-[#1F2924] dark:text-white">
+            <div className="text-sm sm:text-[15px] font-medium text-[#1d222b] dark:text-white">
               <span>Show differences only</span>
               {onlyDifferences && selectedCount < 2 && (
                 <span className="block sm:inline sm:ml-2 text-xs sm:text-sm font-normal text-neutral-500 dark:text-white/80">
@@ -771,22 +771,22 @@ export default function ComparePage() {
             </div>
           </div>
 
-          <p className="text-sm sm:text-[15px] tabular-nums text-neutral-600 dark:text-white">
+          <p className="text-sm sm:text-[15px] tabular-nums text-[#1d222b]/70 dark:text-white/80">
             {selectedCount} of {maxVisibleSlots} selected
           </p>
         </div>
 
         {/* 3. Selector Stage (no overflow-hidden so menus float) */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 rounded-3xl border border-[#DCE4D8] dark:border-2 dark:border-white/30 bg-[#EFF3EC] dark:bg-black">
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 rounded-3xl border border-[#d4d8df] dark:border-2 dark:border-white/30 bg-[#e6e8ec] dark:bg-black">
           {/* Intro Column — Desktop only */}
-          <div className="hidden lg:flex flex-col justify-center p-8 border-r border-[#DCE4D8] dark:border-white/25 rounded-l-[23px]">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4532] dark:text-[#52B788]">
+          <div className="hidden lg:flex flex-col justify-center p-8 border-r border-[#d4d8df] dark:border-white/25 rounded-l-[23px]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3e6f9e] dark:text-[#9bc5ef]">
               Your next ride
             </p>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.025em] leading-[1.1] text-[#101814] dark:text-white">
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.025em] leading-[1.1] text-[#1d222b] dark:text-white">
               Find your fit.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-neutral-600 dark:text-white">
+            <p className="mt-3 text-[15px] leading-relaxed text-[#1d222b]/70 dark:text-white/80">
               Different configurations.
               <br />
               One informed decision.
@@ -834,9 +834,9 @@ export default function ComparePage() {
 
             const cellBorderAndRadius =
               idx === 0
-                ? 'border-r border-[#DCE4D8] dark:border-white/25 rounded-l-[23px] lg:rounded-none'
+                ? 'border-r border-[#d4d8df] dark:border-white/25 rounded-l-[23px] lg:rounded-none'
                 : idx === 1
-                  ? 'md:border-r md:border-[#DCE4D8] dark:md:border-white/25 rounded-r-[23px] md:rounded-none'
+                  ? 'md:border-r md:border-[#d4d8df] dark:md:border-white/25 rounded-r-[23px] md:rounded-none'
                   : 'rounded-r-[23px]';
 
             return (
@@ -844,7 +844,7 @@ export default function ComparePage() {
                 key={idx}
                 className={`${
                   idx === 2 ? 'hidden md:flex' : 'flex'
-                } ${cellBorderAndRadius} min-w-0 flex-col justify-between p-4 sm:p-5 lg:p-6 min-h-[290px] sm:min-h-[330px] bg-white/50 dark:bg-black`}
+                } ${cellBorderAndRadius} min-w-0 flex-col justify-between p-4 sm:p-5 lg:p-6 min-h-[290px] sm:min-h-[330px] bg-white/60 dark:bg-black`}
               >
                 {vehicle && activeVariant ? (
                   <>
@@ -865,7 +865,7 @@ export default function ComparePage() {
                           type="button"
                           onClick={() => clearSlot(idx)}
                           aria-label={`Remove ${vehicle.name}`}
-                          className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#DCE4D8] dark:border-white/30 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-white shadow-[0_1px_2px_rgba(16,24,20,0.04)] transition-colors hover:border-[#1F4532]/40 dark:hover:border-[#52B788] hover:bg-[#EFF3EC] dark:hover:bg-white/10 hover:text-[#101814] dark:hover:text-[#52B788] cursor-pointer"
+                          className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#d4d8df] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b]/70 dark:text-white shadow-[0_1px_2px_rgba(29,34,43,0.04)] transition-colors hover:border-[#1d222b]/40 dark:hover:border-[#9bc5ef] hover:bg-[#e6e8ec] dark:hover:bg-white/10 hover:text-[#1d222b] dark:hover:text-[#9bc5ef] cursor-pointer"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -888,19 +888,19 @@ export default function ComparePage() {
                     {/* Clean Image Stage */}
                     <div className="my-5 flex h-28 sm:h-32 items-center justify-center">
                       {loading && !previewImage ? (
-                        <Loader2 className="h-6 w-6 animate-spin text-[#1F4532] dark:text-[#52B788]" />
+                        <Loader2 className="h-6 w-6 animate-spin text-[#3e6f9e] dark:text-[#9bc5ef]" />
                       ) : previewImage ? (
                         <img
                           src={previewImage}
                           alt={`${vehicle.name} ${activeVariant.label}`}
-                          className="max-h-full max-w-full object-contain drop-shadow-[0_12px_16px_rgba(20,40,30,0.14)]"
+                          className="max-h-full max-w-full object-contain drop-shadow-[0_12px_16px_rgba(29,34,43,0.14)]"
                         />
                       ) : (
-                        <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center rounded-2xl border border-transparent dark:border-white/20 bg-gradient-to-b from-[#E5ECE1]/80 to-[#EFF3EC]/70 dark:from-neutral-900 dark:to-black px-3 text-center">
-                          <span className="max-w-full truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#1F4532] dark:text-[#52B788]">
+                        <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center rounded-2xl border border-transparent dark:border-white/20 bg-gradient-to-b from-[#e6e8ec] to-[#f4f5f7] dark:from-neutral-900 dark:to-black px-3 text-center">
+                          <span className="max-w-full truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#3e6f9e] dark:text-[#9bc5ef]">
                             {vehicle.name}
                           </span>
-                          <span className="mt-1 max-w-full truncate text-xs text-neutral-600 dark:text-white">
+                          <span className="mt-1 max-w-full truncate text-xs text-[#1d222b]/70 dark:text-white/80">
                             {activeVariant.label}
                           </span>
                         </div>
@@ -909,7 +909,7 @@ export default function ComparePage() {
 
                     <Link
                       href={`/vehicles/${vehicle.slug}`}
-                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-[#1F4532] dark:text-[#52B788] underline underline-offset-4 decoration-[#1F4532]/40 dark:decoration-[#52B788]/50 hover:decoration-[#1F4532] dark:hover:decoration-[#52B788]"
+                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-[#1d222b] dark:text-[#9bc5ef] underline underline-offset-4 decoration-[#1d222b]/30 dark:decoration-[#9bc5ef]/50 hover:decoration-[#1d222b] dark:hover:decoration-[#9bc5ef]"
                     >
                       <span className="truncate">Explore {vehicle.name}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0" />
@@ -917,10 +917,10 @@ export default function ComparePage() {
                   </>
                 ) : (
                   <div className="flex h-full min-w-0 flex-col items-center justify-center text-center py-6 transition-transform duration-300 hover:scale-[1.03]">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#DFE8DC] dark:bg-neutral-900 dark:border dark:border-white/25 text-[#1F4532] dark:text-[#52B788]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#d4d8df]/70 dark:bg-neutral-900 dark:border dark:border-white/25 text-[#1d222b] dark:text-[#9bc5ef]">
                       <SlidersHorizontal className="h-5 w-5" />
                     </span>
-                    <p className="mt-3 text-sm font-semibold text-[#101814] dark:text-white">
+                    <p className="mt-3 text-sm font-semibold text-[#1d222b] dark:text-white">
                       Add a vehicle
                     </p>
 
@@ -944,7 +944,7 @@ export default function ComparePage() {
 
         {/* 4. Flat Horizontal-Line Comparison Table */}
         <section className="mt-14 sm:mt-16">
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#101814] dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1d222b] dark:text-white">
             {selectedCount === 1
               ? `${resolvedSelections[0].vehicle.name} specifications`
               : selectedCount > 1
@@ -953,16 +953,16 @@ export default function ComparePage() {
           </h2>
 
           {selectedCount === 0 ? (
-            <p className="mt-6 border-t border-neutral-200 dark:border-white/25 pt-6 text-base text-neutral-600 dark:text-white">
+            <p className="mt-6 border-t border-[#e6e8ec] dark:border-white/25 pt-6 text-base text-[#1d222b]/70 dark:text-white/80">
               Select at least one vehicle above to view specifications.
             </p>
           ) : (
             <table className="mt-6 w-full table-fixed border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#CFD9CA] dark:border-white/30">
+                <tr className="border-b border-[#c8cdd6] dark:border-white/30">
                   <th
                     scope="col"
-                    className="w-[32%] sm:w-[220px] lg:w-[280px] py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#101814] dark:text-white"
+                    className="w-[32%] sm:w-[220px] lg:w-[280px] py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#1d222b] dark:text-white"
                   >
                     Feature
                   </th>
@@ -970,10 +970,10 @@ export default function ComparePage() {
                     <th
                       key={`${sel.slotIdx}-${sel.vehicle.slug}-${sel.variant.id}`}
                       scope="col"
-                      className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#1F4532] dark:text-[#52B788] break-words"
+                      className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#3e6f9e] dark:text-[#9bc5ef] break-words"
                     >
                       <span>{sel.vehicle.name}</span>
-                      <span className="mt-0.5 block text-xs sm:text-sm font-normal leading-snug text-neutral-600 dark:text-white break-words">
+                      <span className="mt-0.5 block text-xs sm:text-sm font-normal leading-snug text-[#1d222b]/70 dark:text-white/80 break-words">
                         {sel.variant.label}
                       </span>
                     </th>
@@ -985,7 +985,7 @@ export default function ComparePage() {
                   <tr>
                     <td
                       colSpan={selectedCount + 1}
-                      className="py-10 text-sm sm:text-base text-neutral-600 dark:text-white"
+                      className="py-10 text-sm sm:text-base text-[#1d222b]/70 dark:text-white/80"
                     >
                       All specifications match across the selected
                       configurations.
@@ -995,18 +995,18 @@ export default function ComparePage() {
                   visibleRows.map((row) => (
                     <tr
                       key={row.key}
-                      className="border-b border-neutral-200 dark:border-white/20 transition-colors hover:bg-[#EFF3EC]/60 dark:hover:bg-white/5"
+                      className="border-b border-[#e6e8ec] dark:border-white/20 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-white/5"
                     >
                       <th
                         scope="row"
-                        className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-normal text-neutral-600 dark:text-white break-words"
+                        className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-normal text-[#1d222b]/70 dark:text-white/80 break-words"
                       >
                         {row.label}
                       </th>
                       {resolvedSelections.map((sel) => (
                         <td
                           key={`${sel.slotIdx}-${row.key}`}
-                          className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-medium tabular-nums text-[#101814] dark:text-white break-words"
+                          className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-medium tabular-nums text-[#1d222b] dark:text-white break-words"
                         >
                           {formatSpecValue(sel.specs[row.key])}
                         </td>

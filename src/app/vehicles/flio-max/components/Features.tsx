@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import SplitText from '@/components/reactbits/SplitText';
+import { ShieldCheck, Droplets, Wind } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,6 +103,8 @@ function FullWidthBanner({
 
 function FeaturePair({
   imageSrc,
+  imageSrcs,
+  intervalMs = 2500,
   imageAlt,
   imageLabel,
   cardBg = 'bg-white',
@@ -114,6 +117,8 @@ function FeaturePair({
   delay = 0,
 }: {
   imageSrc?: string;
+  imageSrcs?: string[];
+  intervalMs?: number;
   imageAlt: string;
   imageLabel: string;
   cardBg?: string;
@@ -126,6 +131,17 @@ function FeaturePair({
   delay?: number;
 }) {
   const isImageLeft = imageSide === 'left';
+  const images =
+    imageSrcs && imageSrcs.length > 0 ? imageSrcs : imageSrc ? [imageSrc] : [];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const id = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, intervalMs);
+    return () => clearInterval(id);
+  }, [images.length, intervalMs]);
 
   return (
     <AnimatedContent
@@ -166,15 +182,20 @@ function FeaturePair({
             mergedOnDesktop ? '' : `md:rounded-3xl ${desktopImageBg}`
           } ${isImageLeft ? 'md:order-1' : 'md:order-2'}`}
         >
-          {imageSrc ? (
+          {images.length > 0 ? (
             <>
-              <Image
-                src={imageSrc}
-                alt={imageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-bottom"
-              />
+              {images.map((src, idx) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={`object-cover object-bottom transition-opacity duration-700 ease-in-out ${
+                    idx === activeIndex ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
               {/* Soft top fade on mobile so non-transparent photos melt into the card */}
               <div
                 className={`pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b ${fadeFrom} to-transparent md:hidden`}
@@ -189,6 +210,107 @@ function FeaturePair({
               {imageLabel}
             </div>
           )}
+        </div>
+      </div>
+    </AnimatedContent>
+  );
+}
+
+function UsbPortCard({ delay = 0 }: { delay?: number }) {
+  return (
+    <AnimatedContent
+      distance={75}
+      direction="vertical"
+      duration={0.8}
+      ease="back.out(1.2)"
+      initialOpacity={0}
+      animateOpacity
+      scale={0.92}
+      threshold={0.1}
+      delay={delay}
+      once={false}
+    >
+      <div className="overflow-hidden rounded-3xl bg-[#dfeef4] md:grid md:grid-cols-2">
+        {/* Graphic Side — Minimal Port Icon on soft slate gradient */}
+        <div className="flex min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-[#bcc6d0] via-[#9aa6b2] to-[#7d8a97] px-8 py-12 text-white sm:min-h-[300px] md:order-1 md:min-h-[340px] lg:min-h-[400px]">
+          <svg
+            viewBox="0 0 180 76"
+            className="w-40 drop-shadow-sm sm:w-48 lg:w-56"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            {/* Outer rounded port frame */}
+            <rect
+              x="6"
+              y="6"
+              width="168"
+              height="64"
+              rx="18"
+              stroke="white"
+              strokeWidth="9"
+            />
+            {/* Inner flat tongue */}
+            <rect x="34" y="29" width="112" height="18" rx="6" fill="white" />
+          </svg>
+          <p className="mt-5 text-2xl font-medium tracking-[0.22em] text-white/95 sm:text-3xl">
+            USB PORT
+          </p>
+        </div>
+
+        {/* Text Side */}
+        <div className="flex flex-col items-center justify-center px-8 py-12 text-center text-[#1d222b] md:order-2 md:min-h-[340px] md:p-8 lg:min-h-[400px] lg:p-14">
+          <span className="mb-1 text-xl font-bold text-[#3e6f9e] sm:text-2xl">
+            5V / 2A*
+          </span>
+          <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            USB Charging
+            <br />
+            Port
+          </h3>
+        </div>
+      </div>
+    </AnimatedContent>
+  );
+}
+
+function IpRatingCard({ delay = 0 }: { delay?: number }) {
+  return (
+    <AnimatedContent
+      distance={75}
+      direction="vertical"
+      duration={0.8}
+      ease="back.out(1.2)"
+      initialOpacity={0}
+      animateOpacity
+      scale={0.92}
+      threshold={0.1}
+      delay={delay}
+      once={false}
+    >
+      <div className="flex min-h-[260px] flex-col items-center justify-center gap-6 rounded-3xl bg-white px-8 py-12 text-center text-[#1d222b] sm:min-h-[300px] md:min-h-[340px] lg:min-h-[380px]">
+        <div>
+          <h3 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            IP67 Rated*
+          </h3>
+          <p className="mt-2 text-sm text-[#1d222b]/70 sm:text-base">
+            Dust-tight and splash resistant.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center gap-2 rounded-2xl bg-[#f4f5f7] px-5 py-3 text-sm font-medium text-[#1d222b]">
+            <Wind className="h-4 w-4 text-[#3e6f9e]" />
+            <span>Dust</span>
+          </div>
+          <div className="flex items-center gap-2 rounded-2xl bg-[#f4f5f7] px-5 py-3 text-sm font-medium text-[#1d222b]">
+            <Droplets className="h-4 w-4 text-[#3e6f9e]" />
+            <span>Water</span>
+          </div>
+          <div className="flex items-center gap-2 rounded-2xl bg-[#f4f5f7] px-5 py-3 text-sm font-medium text-[#1d222b]">
+            <ShieldCheck className="h-4 w-4 text-[#3e6f9e]" />
+            <span>Sealed</span>
+          </div>
         </div>
       </div>
     </AnimatedContent>
@@ -239,8 +361,8 @@ export default function FlioMaxFeatures() {
             imageSrc="/images/vehicles/flio-max/features/hill-hold.png"
             imageAlt="FLIO MAX Hill Hold Assist"
             imageLabel="Hill Hold Assist Close-up"
-            cardBg="bg-[#ffffff]"
-            fadeFrom="from-[#dfeef4]"
+            cardBg="bg-white"
+            fadeFrom="from-white"
             desktopImageBg="md:bg-[#f2efe8]"
             imageSide="right"
             delay={0.05}
@@ -251,9 +373,9 @@ export default function FlioMaxFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            imageSrc="/images/vehicles/flio-max/features/cruise-control.png"
-            imageAlt="FLIO MAX Cruise Control"
-            imageLabel="Cruise Control Close-up"
+            imageSrc="/images/vehicles/flio-max/features/led.png"
+            imageAlt="FLIO MAX LED Headlight & Tail Lamp"
+            imageLabel="LED Lights Close-up"
             cardBg="bg-[#f2efe8]"
             fadeFrom="from-[#f2efe8]"
             imageSide="left"
@@ -261,9 +383,11 @@ export default function FlioMaxFeatures() {
             delay={0.05}
           >
             <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Cruise control
+              LED Lighting
             </h3>
           </FeaturePair>
+
+          <IpRatingCard delay={0.05} />
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -275,11 +399,11 @@ export default function FlioMaxFeatures() {
           <FeaturePair
             imageSrc="/images/vehicles/flio-max/features/reverse.png"
             imageAlt="FLIO MAX Rear Profile"
-            imageLabel="Handlebar / Rear Shot"
+            imageLabel="Reverse Mode Shot"
             cardBg="bg-white"
             fadeFrom="from-white"
             desktopImageBg="md:bg-[#f2efe8]"
-            imageSide="right"
+            imageSide="left"
           >
             <h3 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               Reverse Mode
@@ -287,37 +411,26 @@ export default function FlioMaxFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/cluster-usb.png"
-            imageAlt="FLIO MAX 3.5 inch display and USB port"
-            imageLabel="USB Port & Cluster Close-up"
-            cardBg="bg-[#dfeef4]"
-            fadeFrom="from-[#dfeef4]"
-            imageSide="left"
+            imageSrc="/images/vehicles/flio-max/features/cruise-control.png"
+            imageAlt="FLIO MAX LED Display and Cruise Control Dashboard"
+            imageLabel="LED Display & Cruise Control"
+            cardBg="bg-[#f2efe8]"
+            fadeFrom="from-[#f2efe8]"
+            imageSide="right"
             mergedOnDesktop
             delay={0.05}
           >
+            <span className="mb-1 text-xl font-bold text-[#3e6f9e] sm:text-2xl">
+              Smart Cockpit
+            </span>
             <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              USB Port
+              LED Display with
+              <br />
+              Cruise Control
             </h3>
           </FeaturePair>
 
-          <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/dual-battery.png"
-            imageAlt="FLIO MAX Dual Battery"
-            imageLabel="Dual Battery Shot"
-            cardBg="bg-[#1d222b]"
-            fadeFrom="from-[#1d222b]"
-            desktopImageBg="md:bg-white"
-            imageSide="right"
-            dark
-            delay={0.05}
-          >
-            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Dual Battery
-              <br />
-              <span className="text-[#9bc5ef]">Up to 300 km</span>
-            </h3>
-          </FeaturePair>
+          <UsbPortCard delay={0.05} />
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -346,7 +459,11 @@ export default function FlioMaxFeatures() {
           </FeaturePair>
 
           <FeaturePair
-            // imageSrc="/images/vehicles/flio-max/features/trunk-35l.png"
+            imageSrcs={[
+              '/images/vehicles/flio-max/features/trunk.png',
+              '/images/vehicles/flio-max/features/trunk-empty.png',
+            ]}
+            intervalMs={2500}
             imageAlt="FLIO MAX 35L Under-Seat Trunk"
             imageLabel="35L Trunk Close-up"
             cardBg="bg-[#f2efe8]"
@@ -360,6 +477,23 @@ export default function FlioMaxFeatures() {
             </span>
             <h3 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               Spacious Trunk
+            </h3>
+          </FeaturePair>
+
+          <FeaturePair
+            imageSrc="/images/vehicles/flio-max/features/front-pocket.png"
+            imageAlt="FLIO MAX Front Storage Pocket"
+            imageLabel="Front Pocket / Bottle Holder"
+            cardBg="bg-white"
+            fadeFrom="from-white"
+            imageSide="left"
+            mergedOnDesktop
+            delay={0.05}
+          >
+            <h3 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Front Storage
+              <br />
+              Pocket
             </h3>
           </FeaturePair>
         </section>

@@ -7,17 +7,32 @@ export default function FlioMaxPage() {
   return (
     <main className="bg-[#e6e8ec] text-[#1d222b]">
       {/* FLIO MAX Hero Section */}
-      <section className="relative w-full overflow-hidden bg-[#e6e8ec]">
-        <div className="relative aspect-[16/9] max-h-[82vh] w-full lg:max-h-[88vh]">
+      <section className="relative w-full overflow-hidden bg-[#1d222b]">
+        <div className="relative min-h-[68svh] w-full sm:min-h-[75vh] lg:h-[88vh]">
           <Image
-            src="/images/vehicles/flio-max/hero.png"
-            alt="FLIO MAX electric scooter in Cosmic Blue"
+            src="/images/vehicles/flio-max/hero/hero.png"
+            alt="FLIO MAX electric scooter"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_35%]"
+            className="object-cover object-[68%_35%] md:object-[center_35%]"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#e6e8ec] to-transparent" />
+
+          {/* Subtle dark gradient for text readability */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
+
+          {/* Hero Text Overlay */}
+          <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-[1120px] flex-col items-start px-5 pb-10 sm:px-8 sm:pb-14 lg:pb-16">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/80 sm:text-sm">
+              Ozotec EV
+            </p>
+            <h1 className="mt-1 font-oswald text-6xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:text-7xl lg:text-8xl">
+              FLIO MAX
+            </h1>
+            <p className="mt-2 max-w-md text-sm font-medium text-white/90 sm:text-base">
+              Built for every stretch of road.
+            </p>
+          </div>
         </div>
       </section>
 
