@@ -140,7 +140,7 @@ const SPEC_CATEGORIES = [
 ];
 
 export default function BheemPage() {
-  const [openSpecIndex, setOpenSpecIndex] = useState<number | null>(0);
+  const [openSpecIndex, setOpenSpecIndex] = useState<number | null>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -438,10 +438,10 @@ export default function BheemPage() {
           {/* Wide Top Card */}
           <div className="relative mb-5 h-[420px] w-full overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 dark:border-white/10 dark:bg-neutral-900 sm:h-[460px] sm:p-10">
             <h3 className="relative z-10 text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111] dark:text-[#F4F4F2]">
-              16" Spoke Wheels &
-              <br />
-              Dual Steel Trellis
-            </h3>
+  Heavy-Duty Tubular Frame &
+  <br />
+  Alloy Wheels
+</h3>
             <img
               src="/images/vehicles/bheem/bheem-right.png"
               alt="Bheem Plus Shakthi front forks and 16-inch spoke wheel"

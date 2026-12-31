@@ -73,8 +73,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '50–300 km',
     topSpeed: '25 / 55 km/h',
     heroBg: '#DCDCDC',
-    image: '/images/vehicles/flio-pro/shades/green.png',
-    cardImage: '/images/vehicles/flio-pro/shades/green.png',
+    image: '/images/vehicles/flio-pro/fliohero.png',
+    cardImage: '/images/vehicles/flio-pro/flioprosilver.png',
   },
   {
     id: 'flio-max',
@@ -105,8 +105,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '100–510 km',
     topSpeed: 'Up to 65 km/h',
     heroBg: '#E1E1DC',
-    image: '/images/vehicles/bheem-plus-shakthi/hero.png',
-    cardImage: '/images/vehicles/bheem-plus-shakthi/hero.png',
+    image: '/images/vehicles/bheem/ozo-bheem.png',
+    cardImage: '/images/vehicles/bheem/ozo-bheem.png',
   },
 ];
 

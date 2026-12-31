@@ -11,7 +11,7 @@ const HERO_IMAGES: Record<string, string> = {
   'flio-neo': '/images/vehicles/flio-neo/hero.png',
   'flio-pro': '/images/vehicles/flio-pro/hero.png',
   'flio-max': '/images/vehicles/flio-max/hero.png',
-  'bheem-plus-shakthi': '/images/vehicles/bheem-plus-shakthi/hero.png',
+  'bheem': '/images/vehicles/bheem/hero.png',
   
 };
 
