@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import SplitText from "@/components/reactbits/SplitText";
+import TestRideBanner from '@/app/_components/TestRideBanner';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -922,92 +923,10 @@ export default function PartnerPage() {
         </div>
       </section>
 
-      {/* 5. Dark Monochrome Test Ride CTA Banner */}
-      <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-20 sm:px-6 lg:px-8">
-        <AnimatedContent distance={35} direction="vertical" duration={0.7}>
-          <div className="relative overflow-hidden rounded-[24px] bg-neutral-950 px-8 py-12 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:px-14 sm:py-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-12 h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-white/10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-28 h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-white/10"
-            />
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-14 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
-            </svg>
-
-            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
-                  LESS WONDERING. MORE WANDERING.
-                </span>
-
-                <h2 className="mb-4 text-[34px] font-medium leading-[1.12] tracking-[-0.025em] text-white sm:text-[44px]">
-                  Your next chapter
-                  <br />
-                  starts with a test ride.
-                </h2>
-
-                <p className="mb-8 text-[14.5px] text-white/80">
-                  Meet your Ozotec. Take it for a spin. Make it your own.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="/findozo"
-                    className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
-                  >
-                    Book a test ride
-                  </Link>
-
-                  <Link
-                    href="/findozo"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-6 py-3.5 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
-                  >
-                    <svg
-                      className="h-5 w-5 text-white"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.9}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                    Find Ozotec
-                  </Link>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                <img
-                  src="/images/ozotec-flio-pro-white.png"
-                  alt="Ozotec Flio Pro in white"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="relative z-10 h-auto max-h-[290px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_18px_28px_rgba(0,0,0,0.3)]"
-                />
-              </div>
-            </div>
-          </div>
-        </AnimatedContent>
-      </section>
+     {/* 5. Test Ride CTA Banner */}
+      <div className="pt-6 pb-4">
+        <TestRideBanner />
+      </div>
     </main>
   );
 }

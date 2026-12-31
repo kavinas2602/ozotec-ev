@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import SplitText from "@/components/reactbits/SplitText";
+import Image from "next/image";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -973,94 +974,80 @@ export default function OwnershipPage() {
         </div>
       </section>
 
-      {/* 6. Dark Monochrome Test Ride CTA Banner */}
+    {/* 6. Test Ride CTA Banner with Coastal Highway Image */}
       <section className="mx-auto w-full max-w-[1440px] px-4 pb-22 sm:px-6 lg:px-8">
         <AnimatedContent distance={35} direction="vertical" duration={0.7}>
-          <div className="relative overflow-hidden rounded-[28px] bg-neutral-950 px-8 py-14 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:px-14 sm:py-16">
+          <div className="relative overflow-hidden rounded-[28px] bg-black px-8 py-14 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:px-14 sm:py-16 lg:py-20">
+            {/* Background Banner Image */}
+           <Image
+  src="/images/vehicles/hero/banner.png"   // <--- change this line
+  alt="Coastal highway at sunset"
+  fill
+  priority
+  sizes="(min-width: 1440px) 1440px, 100vw"
+  className="object-cover object-center brightness-115 contrast-105"
+/>
+
+            {/* Lighter Gradient Overlay for Readability */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-12 h-[460px] w-[460px] -translate-y-1/2 rounded-full border border-white/10"
+              className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-28 h-[320px] w-[320px] -translate-y-1/2 rounded-full border border-white/10"
-            />
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-16 h-56 w-56 -translate-y-1/2 text-white/[0.06]"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
-            </svg>
 
-            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
-                  LESS WONDERING. MORE WANDERING.
-                </span>
+            {/* Foreground Copy & Buttons */}
+            <div className="relative z-10 max-w-xl">
+              <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/80">
+                LESS WONDERING. MORE WANDERING.
+              </span>
 
-                <h2 className="mb-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[46px]">
-                  Your next chapter
-                  <br />
-                  starts with a test ride.
-                </h2>
+              <h2 className="mb-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[46px]">
+                Your next chapter
+                <br />
+                starts with a test ride.
+              </h2>
 
-                <p className="mb-9 text-[15.5px] text-white/80">
-                  Meet your Ozotec. Take it for a spin. Make it your own.
-                </p>
+              <p className="mb-9 text-[15.5px] text-white/90">
+                Meet your Ozotec. Take it for a spin. Make it your own.
+              </p>
 
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={openTestRideModal}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
+              <div className="flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={openTestRideModal}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
+                >
+                  Book a test ride
+                </button>
+
+                <Link
+                  href="/findozo"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-black/30 px-6 py-3.5 text-[13.5px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
+                >
+                  <svg
+                    className="h-4 w-4 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.9}
                   >
-                    Book a test ride
-                  </button>
-
-                  <Link
-                    href="/findozo"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-6 py-3.5 text-[13.5px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
-                  >
-                    <svg
-                      className="h-4 w-4 text-white"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.9}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                    Find Ozotec
-                  </Link>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                <img
-                  src="/images/ozotec-scooter-white.png"
-                  alt="Ozotec electric two-wheeler"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="relative z-10 h-auto max-h-[310px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_20px_32px_rgba(0,0,0,0.38)]"
-                />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  Find Ozotec
+                </Link>
               </div>
             </div>
           </div>
         </AnimatedContent>
       </section>
-
       {/* Centered Book a Test Ride Modal */}
       {isTestRideOpen && (
         <div

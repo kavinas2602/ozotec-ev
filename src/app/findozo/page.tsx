@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import SplitText from "@/components/reactbits/SplitText";
-
+import TestRideBanner from '@/app/_components/TestRideBanner';
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -673,98 +673,10 @@ export default function ContactPage() {
           </section>
         </AnimatedContent>
 
-        {/* 5. Test Ride Banner Section */}
-        <AnimatedContent distance={35} direction="vertical" duration={0.7}>
-          <section className="relative mt-10 overflow-hidden rounded-[28px] bg-neutral-950 px-8 pt-12 pb-12 text-white sm:px-14 sm:py-14 lg:py-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-[22%] hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-white/[0.08] md:block"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-[16%] hidden h-[480px] w-[480px] -translate-y-1/2 rounded-full border border-white/[0.06] md:block"
-            />
-
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              className="pointer-events-none absolute top-1/2 right-8 h-48 w-48 -translate-y-1/2 text-white/[0.06] sm:right-14 sm:h-64 sm:w-64"
-            >
-              <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" />
-            </svg>
-
-            <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="mb-3.5 block text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60">
-                  LESS WONDERING. MORE WANDERING.
-                </span>
-
-                <h2 className="mb-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[46px] lg:text-[50px]">
-                  <SplitText
-                    text="Your next chapter starts with a test ride."
-                    className="block"
-                    delay={25}
-                    duration={0.55}
-                    ease="power3.out"
-                    threshold={0.15}
-                    textAlign="left"
-                  />
-                </h2>
-
-                <p className="mb-8 max-w-[440px] text-[14.5px] leading-[1.6] text-white/80 sm:text-[15.5px]">
-                  Meet your Ozotec. Take it for a spin. Make it your own.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="/test-ride"
-                    className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-black transition hover:bg-neutral-200"
-                  >
-                    Book a test ride
-                  </Link>
-
-                  <button
-                    type="button"
-                    onClick={scrollToFinder}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3 text-[13.5px] font-medium text-white transition hover:bg-white/20"
-                  >
-                    <svg
-                      className="h-4 w-4 text-white"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.9}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                    Find Ozotec
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                <img
-                  src="/images/ozotec-purpose-scooter.png"
-                  alt="Ozotec electric scooter"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="h-auto w-[230px] object-contain grayscale contrast-110 drop-shadow-[0_22px_32px_rgba(0,0,0,0.5)] sm:w-[270px] lg:-my-10 lg:w-[295px]"
-                />
-              </div>
-            </div>
-          </section>
-        </AnimatedContent>
+       {/* 5. Test Ride Banner Section */}
+        <div className="mt-10">
+          <TestRideBanner />
+        </div>
       </div>
 
       {/* Callback Request Modal */}
