@@ -73,7 +73,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '50–300 km',
     topSpeed: '25 / 55 km/h',
     heroBg: '#DCDCDC',
-    image: '/images/vehicles/flio-pro/fliohero.png',
+    image: '/images/vehicles/flio-pro/flioprosad.png',
     cardImage: '/images/vehicles/flio-pro/flioprosilver.png',
   },
   {
@@ -448,34 +448,19 @@ export default function HomePage() {
             >
               {active.category === 'moped' ? 'BHEEM' : 'FLIO'}
             </span>
-
-            {/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
-            <div
-              className={`pointer-events-none relative z-10 flex h-[300px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:bottom-2 sm:h-auto ${
-                isNeoActive ? 'sm:-top-20 lg:-top-24' : 'sm:-top-16 lg:-top-20'
-              }`}
-            >
-              <div
-                className={`relative max-w-[960px] ${
-                  isNeoActive
-                    ? 'h-[106%] w-[106%] sm:h-[105%] sm:w-[92%] lg:h-[108%] lg:w-[84%]'
-                    : 'h-[102%] w-[102%] sm:h-[100%] sm:w-[86%] lg:h-[104%] lg:w-[78%]'
-                }`}
-              >
-                <Image
-                  src={active.image}
-                  alt={active.name}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 960px, 106vw"
-                  className={`object-contain object-bottom transition-transform duration-500 ${
-                    isNeoActive
-                      ? 'scale-105 sm:scale-110 lg:scale-[1.15]'
-                      : 'scale-95 sm:scale-100 lg:scale-105'
-                  }`}
-                />
-              </div>
-            </div>
+{/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
+<div className="pointer-events-none relative z-10 flex h-[360px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-24 sm:bottom-2 sm:h-auto lg:-top-28">
+  <div className="relative h-[112%] w-[108%] max-w-[1040px] sm:h-[108%] sm:w-[96%] lg:h-[112%] lg:w-[92%]">
+    <Image
+      src={active.image}
+      alt={active.name}
+      fill
+      priority
+      sizes="(min-width: 1024px) 1040px, 108vw"
+      className="scale-110 object-contain object-bottom transition-transform duration-500 sm:scale-115 lg:scale-120"
+    />
+  </div>
+</div>
 
             {/* Bottom-Left Seamless Carved White Cutout (with inverted concave corners) */}
             <div className="relative z-20 rounded-tr-[32px] bg-white pt-6 pr-6 pb-2 sm:absolute sm:bottom-0 sm:left-0 sm:w-[300px] sm:pt-7 sm:pr-7 sm:pb-4">
