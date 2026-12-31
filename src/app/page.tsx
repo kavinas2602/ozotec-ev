@@ -39,7 +39,7 @@ interface OfficialVehicle {
   idcRange: string;
   topSpeed: string;
   heroBg: string;
-  image: string;     // Hero banner image
+  image: string; // Hero banner image
   cardImage: string; // Card image from shades folder
 }
 
@@ -177,6 +177,7 @@ export default function HomePage() {
 
   const total = OFFICIAL_VEHICLES.length;
   const active = OFFICIAL_VEHICLES[activeIndex];
+  const isNeoActive = active.id === 'flio-neo';
 
   const scooters = OFFICIAL_VEHICLES.filter((v) => v.category === 'scooter');
   const moped = OFFICIAL_VEHICLES.find((v) => v.category === 'moped')!;
@@ -449,15 +450,29 @@ export default function HomePage() {
             </span>
 
             {/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
-            <div className="pointer-events-none relative z-10 flex h-[300px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-16 sm:bottom-2 sm:h-auto lg:-top-20">
-              <div className="relative h-[102%] w-[102%] max-w-[920px] sm:h-[100%] sm:w-[86%] lg:h-[104%] lg:w-[78%]">
+            <div
+              className={`pointer-events-none relative z-10 flex h-[300px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:bottom-2 sm:h-auto ${
+                isNeoActive ? 'sm:-top-20 lg:-top-24' : 'sm:-top-16 lg:-top-20'
+              }`}
+            >
+              <div
+                className={`relative max-w-[960px] ${
+                  isNeoActive
+                    ? 'h-[106%] w-[106%] sm:h-[105%] sm:w-[92%] lg:h-[108%] lg:w-[84%]'
+                    : 'h-[102%] w-[102%] sm:h-[100%] sm:w-[86%] lg:h-[104%] lg:w-[78%]'
+                }`}
+              >
                 <Image
                   src={active.image}
                   alt={active.name}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 920px, 102vw"
-                  className="scale-95 object-contain object-bottom sm:scale-100 lg:scale-105"
+                  sizes="(min-width: 1024px) 960px, 106vw"
+                  className={`object-contain object-bottom transition-transform duration-500 ${
+                    isNeoActive
+                      ? 'scale-105 sm:scale-110 lg:scale-[1.15]'
+                      : 'scale-95 sm:scale-100 lg:scale-105'
+                  }`}
                 />
               </div>
             </div>
