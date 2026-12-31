@@ -104,6 +104,104 @@ const CONSTANT_SPECS = [
   { label: 'Charging', value: 'Standard home socket' },
 ];
 
+function BeachDoodles() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[5] overflow-hidden text-white/85"
+    >
+      {/* Starburst — top left */}
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute left-[7%] top-[10%] h-9 w-9 -rotate-12 sm:left-[12%] sm:top-[14%] sm:h-11 sm:w-11 lg:left-[26%] lg:top-[11%]"
+      >
+        <path d="M32 6 L36 22 L52 14 L41 28 L58 34 L41 38 L46 56 L32 43 L18 54 L23 37 L6 31 L22 25 L16 9 L28 21 Z" />
+      </svg>
+
+      {/* Beach ball — top right */}
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute right-[7%] top-[12%] h-12 w-12 rotate-12 sm:right-[11%] sm:top-[14%] sm:h-14 sm:w-14 lg:right-[24%] lg:top-[10%]"
+      >
+        <circle cx="32" cy="32" r="23" />
+        <path d="M32 9 C21 20 21 44 32 55" />
+        <path d="M32 9 C43 20 43 44 32 55" />
+        <path d="M11 25 C22 29 42 29 53 25" />
+        <path d="M11 39 C22 35 42 35 53 39" />
+        <circle cx="32" cy="32" r="3.5" fill="currentColor" />
+      </svg>
+
+      {/* Surfboard — mid left */}
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute left-[6%] top-[39%] h-14 w-14 -rotate-[22deg] sm:left-[7%] sm:top-[38%] sm:h-16 sm:w-16 lg:left-[24%] lg:top-[31%]"
+      >
+        <path d="M32 6 C46 18 46 44 32 58 C18 44 18 18 32 6 Z" />
+        <path d="M32 10 V54" />
+        <path d="M22 34 H42" />
+        <path d="M24 42 H40" />
+      </svg>
+
+      {/* 5-point hand-drawn star — right of headline */}
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute right-[10%] top-[27%] h-8 w-8 rotate-[18deg] sm:right-[22%] sm:top-[28%] sm:h-9 sm:w-9 lg:right-[28%] lg:top-[29%]"
+      >
+        <path d="M24 5 L29.5 17.5 L43 19 L32.5 28 L35.5 41.5 L24 34.5 L12.5 41.5 L15.5 28 L5 19 L18.5 17.5 Z" />
+      </svg>
+
+      {/* Swirly breeze arrow — lower right sky */}
+      <svg
+        viewBox="0 0 64 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute right-[8%] top-[44%] h-9 w-12 rotate-6 sm:right-[10%] sm:top-[42%] sm:h-10 sm:w-14 lg:right-[29%] lg:top-[38%]"
+      >
+        <path d="M6 34 C16 34 20 14 32 14 C41 14 41 26 34 26 C27 26 29 10 42 10 C50 10 56 16 58 24" />
+        <path d="M51 20 L58 25 L59 17" />
+      </svg>
+
+      {/* Sparkle dots — left mid-lower */}
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        className="absolute left-[18%] top-[49%] h-8 w-8 sm:left-[20%] sm:top-[48%] sm:h-9 sm:w-9 lg:left-[33%] lg:top-[39%]"
+      >
+        <circle cx="14" cy="18" r="4" />
+        <circle cx="28" cy="12" r="2.5" />
+        <circle cx="34" cy="28" r="5" />
+        <circle cx="18" cy="34" r="2.5" />
+      </svg>
+    </div>
+  );
+}
+
 export default function FlioNeoPage() {
   const [activeShadeId, setActiveShadeId] = useState(SHADES[0].id);
   const [activeVariantId, setActiveVariantId] = useState(VARIANTS[1].id);
@@ -207,7 +305,7 @@ export default function FlioNeoPage() {
         {/* Layer 1: Full-bleed beach background */}
         <Image
           src="/images/vehicles/flio-neo/hero-bg.png"
-          alt="Coastal beach backdrop"
+          alt="Beach backdrop"
           fill
           priority
           sizes="100vw"
@@ -220,24 +318,19 @@ export default function FlioNeoPage() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#176291]/40 via-[#1F73A6]/10 to-transparent"
         />
 
-        {/* Layer 2: Upper sky headline — clear of the scooter and surfboards */}
-        <div className="relative z-10 flex flex-col items-center px-4 pt-8 text-center sm:pt-12 lg:pt-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#10232C]/15 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.26em] text-white backdrop-blur-md sm:text-[11px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7AC5E8]" />
-            Coastal Edition · Electric
-          </span>
+        {/* Layer 1.5: White line-art beach doodles */}
+        <BeachDoodles />
 
-          <h1 className="mt-3 whitespace-nowrap font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#FDF9EE] drop-shadow-[0_10px_30px_rgba(16,35,44,0.22)] text-[clamp(3.25rem,13vw,9.5rem)] select-none">
-            Flio Neo
+        {/* Layer 2: Upper sky headline — staggered two lines nudged slightly toward center on mobile, single line on sm+ */}
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-16 text-center sm:flex-none sm:justify-start sm:pb-0 sm:pt-20 lg:pt-24">
+          <h1 className="flex w-full max-w-[295px] flex-col gap-7 font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#FDF9EE] drop-shadow-[0_10px_30px_rgba(16,35,44,0.22)] text-[clamp(4rem,22vw,10rem)] sm:block sm:max-w-none sm:gap-0 sm:whitespace-nowrap sm:text-[clamp(3.75rem,15vw,10rem)] select-none">
+            <span className="self-start sm:inline sm:pr-4">Flio</span>
+            <span className="self-end sm:inline">Neo</span>
           </h1>
-
-          <p className="mt-2.5 max-w-md text-xs font-medium tracking-[0.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(16,35,44,0.3)] sm:text-sm lg:text-[15px]">
-            Clean coastal tones. Effortless everyday range.
-          </p>
         </div>
-
-        {/* Layer 3: Grounded scooter anchored on the sand */}
-        <div className="relative z-20 mx-auto -mt-4 flex w-[min(86vw,380px)] justify-center pb-[118px] sm:-mt-8 sm:w-[min(56vw,470px)] sm:pb-[88px] lg:-mt-12 lg:w-[min(39vw,500px)] lg:pb-[74px]">
+        
+        {/* Layer 3: Grounded scooter — slightly larger on both mobile & desktop */}
+        <div className="relative z-20 mx-auto -mt-2 flex w-[min(94vw,430px)] justify-center pb-[112px] sm:-mt-6 sm:w-[min(64vw,520px)] sm:pb-[88px] lg:-mt-10 lg:w-[min(45vw,580px)] lg:pb-[70px]">
           <div className="relative w-full">
             <div
               aria-hidden="true"
@@ -249,7 +342,7 @@ export default function FlioNeoPage() {
               width={1200}
               height={900}
               priority
-              sizes="(max-width: 639px) 86vw, (max-width: 1023px) 56vw, 500px"
+              sizes="(max-width: 639px) 94vw, (max-width: 1023px) 64vw, 580px"
               className="pointer-events-none h-auto w-full select-none drop-shadow-[0_22px_36px_rgba(16,35,44,0.18)]"
             />
           </div>
@@ -261,33 +354,8 @@ export default function FlioNeoPage() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#5BA9D0] via-[#5BA9D0]/70 to-transparent sm:h-32"
         />
 
-        {/* Layer 4: Balanced bottom action bar */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex w-full flex-col items-center justify-between gap-3 px-5 pb-5 sm:flex-row sm:px-10 sm:pb-6 lg:px-16">
-          {/* Quick specs pill (hidden on narrow mobile to keep it airy) */}
-          <div className="hidden items-center gap-5 rounded-full border border-white/25 bg-[#10232C]/20 px-5 py-2.5 text-white backdrop-blur-md sm:flex">
-            <div className="leading-none">
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
-                Range
-              </p>
-              <p className="mt-1 text-sm font-semibold">Up to 120 km*</p>
-            </div>
-            <div className="h-6 w-px bg-white/25" />
-            <div className="leading-none">
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
-                Storage
-              </p>
-              <p className="mt-1 text-sm font-semibold">22 L*</p>
-            </div>
-            <div className="h-6 w-px bg-white/25" />
-            <div className="leading-none">
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/70">
-                Modes
-              </p>
-              <p className="mt-1 text-sm font-semibold">4 Ride Modes</p>
-            </div>
-          </div>
-
-          {/* CTAs */}
+        {/* Layer 4: Bottom action bar */}
+        <div className="absolute inset-x-0 bottom-0 z-30 flex w-full items-center justify-center px-5 pb-5 sm:justify-end sm:px-10 sm:pb-6 lg:px-16">
           <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:justify-end">
             <Button
               type="button"
@@ -338,16 +406,9 @@ export default function FlioNeoPage() {
           data-glide-copy-wrap
           className="relative z-20 flex w-full flex-col items-center px-6 py-10 text-center sm:py-16"
         >
-          <p
-            data-glide-copy
-            className="text-sm font-semibold uppercase tracking-[0.22em] text-[#4A89B0]"
-          >
-            Coastal Edition
-          </p>
-
           <SplitText
             text="TONE ON TONE"
-            className="mt-2 font-oswald text-5xl font-bold uppercase leading-none tracking-[0.02em] text-[#1D232A] sm:text-7xl lg:text-8xl"
+            className="font-oswald text-5xl font-bold uppercase leading-none tracking-[0.02em] text-[#1D232A] sm:text-7xl lg:text-8xl"
             delay={40}
             duration={0.6}
             ease="power3.out"
@@ -392,7 +453,7 @@ export default function FlioNeoPage() {
             <p className="text-lg sm:text-2xl lg:text-[26px] leading-[1.45] tracking-[-0.02em] font-light text-[#10232C]/80">
               The Flio Neo pairs{' '}
               <span className="font-semibold text-[#10232C]">
-                clean coastal tones
+                clean tones
               </span>{' '}
               with{' '}
               <span className="font-serif italic text-[#1B5370]">

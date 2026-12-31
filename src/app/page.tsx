@@ -39,8 +39,8 @@ interface OfficialVehicle {
   idcRange: string;
   topSpeed: string;
   heroBg: string;
-  image: string;
-  swatches: { name: string; hex: string }[];
+  image: string;     // Hero banner image
+  cardImage: string; // Card image from shades folder
 }
 
 const OFFICIAL_VEHICLES: OfficialVehicle[] = [
@@ -58,10 +58,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     topSpeed: 'Confirm with dealer',
     heroBg: '#DCE3EA',
     image: '/images/vehicles/hero/flio-neo.png',
-    swatches: [
-      { name: 'Graphite Grey', hex: '#696A6E' },
-      { name: 'Mist Silver', hex: '#D4D7D3' },
-    ],
+    cardImage: '/images/vehicles/flio-neo/shades/powder-blue.png',
   },
   {
     id: 'flio-pro',
@@ -77,10 +74,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     topSpeed: '25 / 55 km/h',
     heroBg: '#DCDCDC',
     image: '/images/vehicles/flio-pro/shades/green.png',
-    swatches: [
-      { name: 'Arctic White', hex: '#E8E9E6' },
-      { name: 'Slate Grey', hex: '#6E7175' },
-    ],
+    cardImage: '/images/vehicles/flio-pro/shades/green.png',
   },
   {
     id: 'flio-max',
@@ -96,10 +90,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     topSpeed: 'Up to 55 km/h',
     heroBg: '#E3E5E8',
     image: '/images/vehicles/flio-max/shades/white.png',
-    swatches: [
-      { name: 'Pearl White', hex: '#E6E7E4' },
-      { name: 'Glossy Charcoal', hex: '#262626' },
-    ],
+    cardImage: '/images/vehicles/flio-max/shades/white.png',
   },
   {
     id: 'bheem-plus-shakthi',
@@ -115,10 +106,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     topSpeed: 'Up to 65 km/h',
     heroBg: '#E1E1DC',
     image: '/images/vehicles/bheem-plus-shakthi/hero.png',
-    swatches: [
-      { name: 'Matte Charcoal', hex: '#27272A' },
-      { name: 'Cloud White', hex: '#E6E7E4' },
-    ],
+    cardImage: '/images/vehicles/bheem-plus-shakthi/hero.png',
   },
 ];
 
@@ -169,7 +157,6 @@ const DEFAULT_ASSUMPTIONS = {
 export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [testRideOpen, setTestRideOpen] = useState(false);
-  const [activeSwatches, setActiveSwatches] = useState<Record<string, number>>({});
   const [compareList, setCompareList] = useState<string[]>([]);
 
   const storySectionRef = useRef<HTMLElement>(null);
@@ -348,8 +335,6 @@ export default function HomePage() {
   }));
 
   const renderVehicleCard = (vehicle: OfficialVehicle) => {
-    const selectedSwatchIdx = activeSwatches[vehicle.id] ?? 0;
-    const currentSwatch = vehicle.swatches[selectedSwatchIdx];
     const isCompared = compareList.includes(vehicle.slug);
 
     return (
@@ -377,49 +362,18 @@ export default function HomePage() {
         </div>
 
         {/* Pure white image stage */}
-        <div className="relative mt-5 flex h-52 w-full flex-col items-center justify-center rounded-2xl bg-white p-4 text-center sm:h-56">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-black">
-            {vehicle.name} Image
-          </span>
-          {currentSwatch && (
-            <span className="mt-1 text-[11px] text-neutral-500">
-              {currentSwatch.name}
-            </span>
-          )}
+        <div className="relative mt-5 flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl bg-white p-4 sm:h-56">
+          <Image
+            src={vehicle.cardImage}
+            alt={vehicle.name}
+            fill
+            sizes="(min-width: 768px) 33vw, 84vw"
+            className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-105"
+          />
         </div>
 
-        {/* Swatches */}
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5">
-            {vehicle.swatches.map((swatch, sIdx) => {
-              const isSwatchActive = selectedSwatchIdx === sIdx;
-              return (
-                <button
-                  key={swatch.name}
-                  type="button"
-                  onClick={() =>
-                    setActiveSwatches((prev) => ({
-                      ...prev,
-                      [vehicle.id]: sIdx,
-                    }))
-                  }
-                  aria-label={`${vehicle.name} in ${swatch.name}`}
-                  title={swatch.name}
-                  className={`flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-all ${
-                    isSwatchActive
-                      ? 'ring-1 ring-black ring-offset-2 ring-offset-[#F3F4F6]'
-                      : 'opacity-70 hover:opacity-100'
-                  }`}
-                >
-                  <span
-                    style={{ backgroundColor: swatch.hex }}
-                    className="h-3.5 w-3.5 rounded-full border border-black/15"
-                  />
-                </button>
-              );
-            })}
-          </div>
-
+        {/* Compare */}
+        <div className="mt-4 flex items-center justify-end">
           <label className="inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 text-xs text-neutral-600 hover:text-black">
             <input
               type="checkbox"
@@ -494,16 +448,16 @@ export default function HomePage() {
               {active.category === 'moped' ? 'BHEEM' : 'FLIO'}
             </span>
 
-            {/* Center Vehicle PNG Cutout Stage — Oversized Skot Breakout */}
-            <div className="pointer-events-none relative z-10 flex h-[320px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-24 sm:bottom-0 sm:h-auto lg:-top-36">
-              <div className="relative h-[115%] w-[115%] max-w-[1100px] sm:h-[112%] sm:w-[95%] lg:h-[118%] lg:w-[88%]">
+            {/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
+            <div className="pointer-events-none relative z-10 flex h-[300px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-16 sm:bottom-2 sm:h-auto lg:-top-20">
+              <div className="relative h-[102%] w-[102%] max-w-[920px] sm:h-[100%] sm:w-[86%] lg:h-[104%] lg:w-[78%]">
                 <Image
                   src={active.image}
                   alt={active.name}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 1100px, 115vw"
-                  className="scale-110 object-contain object-bottom sm:scale-125 lg:scale-135"
+                  sizes="(min-width: 1024px) 920px, 102vw"
+                  className="scale-95 object-contain object-bottom sm:scale-100 lg:scale-105"
                 />
               </div>
             </div>
@@ -646,13 +600,14 @@ export default function HomePage() {
 
           <article className="grid grid-cols-1 gap-6 overflow-hidden rounded-[28px] border border-black/10 bg-white p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             {/* Image stage */}
-            <div className="flex h-64 flex-col items-center justify-center rounded-2xl bg-[#F3F4F6] p-6 text-center sm:h-80 lg:col-span-7 lg:h-[360px]">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black">
-                {moped.name} Image
-              </span>
-              <span className="mt-1 text-xs text-neutral-500">
-                {moped.swatches[activeSwatches[moped.id] ?? 0]?.name}
-              </span>
+            <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6] p-6 sm:h-80 lg:col-span-7 lg:h-[360px]">
+              <Image
+                src={moped.cardImage}
+                alt={moped.name}
+                fill
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-contain p-4 transition-transform duration-500 ease-out hover:scale-105"
+              />
             </div>
 
             {/* Content */}
@@ -666,36 +621,6 @@ export default function HomePage() {
               <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                 {moped.description}
               </p>
-
-              {/* Swatches */}
-              <div className="mt-5 flex items-center gap-2">
-                {moped.swatches.map((swatch, sIdx) => {
-                  const isSwatchActive = (activeSwatches[moped.id] ?? 0) === sIdx;
-                  return (
-                    <button
-                      key={swatch.name}
-                      type="button"
-                      onClick={() =>
-                        setActiveSwatches((prev) => ({
-                          ...prev,
-                          [moped.id]: sIdx,
-                        }))
-                      }
-                      aria-label={`${moped.name} in ${swatch.name}`}
-                      className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-full ${
-                        isSwatchActive
-                          ? 'ring-1 ring-black ring-offset-2'
-                          : 'opacity-70 hover:opacity-100'
-                      }`}
-                    >
-                      <span
-                        style={{ backgroundColor: swatch.hex }}
-                        className="h-4 w-4 rounded-full border border-black/15"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4 border-y border-black/10 py-4 text-xs">
                 <div>

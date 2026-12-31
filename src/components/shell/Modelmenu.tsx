@@ -6,6 +6,15 @@ import { PhoneCall, Calendar, FileText, X, ArrowUpRight } from 'lucide-react';
 import type { VehicleCardItem } from '@/app/vehicles/VehiclesClient';
 import { Button } from './ui/button';
 
+// Map each vehicle slug to its specific page hero image
+const HERO_IMAGES: Record<string, string> = {
+  'flio-neo': '/images/vehicles/flio-neo/hero.png',
+  'flio-pro': '/images/vehicles/flio-pro/hero.png',
+  'flio-max': '/images/vehicles/flio-max/hero.png',
+  'bheem-plus-shakthi': '/images/vehicles/bheem-plus-shakthi/hero.png',
+  
+};
+
 function VehicleThumb({
   src,
   alt,
@@ -67,6 +76,8 @@ export default function Modelmenu({
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     setActiveIndex(idx);
   };
+
+  const activeHeroSrc = active ? HERO_IMAGES[active.slug] ?? active.image : undefined;
 
   return (
     <div className="max-h-[calc(100dvh-6.5rem)] w-full overflow-y-auto border-t border-black/10 bg-white text-black shadow-[0_24px_60px_rgba(0,0,0,0.06)] antialiased">
@@ -201,39 +212,15 @@ export default function Modelmenu({
               </ul>
             </div>
 
-            {/* COLUMN 3: Locked-Height Studio Vehicle Stage */}
-            <div className="lg:col-span-5 xl:col-span-6">
-              <div className="flex h-[320px] flex-col justify-between rounded-[24px] bg-[#F3F4F6] p-5 xl:h-[340px]">
-                <div className="flex shrink-0 items-center justify-between gap-4">
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-neutral-600">
-                    {active.badge || active.category}
-                  </span>
-                  <span className="text-xs font-medium text-neutral-500">
-                    {active.range}
-                  </span>
-                </div>
-
-                <div className="relative my-3 flex h-[180px] w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white xl:h-[200px]">
-                  <VehicleThumb
-                    key={`stage-${active.slug}-${active.image}`}
-                    src={active.image}
-                    alt={active.name}
-                    fallbackText="Vehicle image not found"
-                    className="absolute inset-0 h-full w-full object-contain object-center p-3"
-                  />
-                </div>
-
-                <div className="flex shrink-0 items-center justify-between border-t border-black/10 pt-3 text-xs text-neutral-600">
-                  <div>
-                    <span className="text-neutral-400">Range · </span>
-                    <span className="font-semibold text-black">{active.range}</span>
-                  </div>
-                  <div>
-                    <span className="text-neutral-400">Top speed · </span>
-                    <span className="font-semibold text-black">{active.topSpeed}</span>
-                  </div>
-                </div>
-              </div>
+            {/* COLUMN 3: Borderless Full-Bleed Hero Image */}
+            <div className="relative h-[320px] w-full overflow-hidden lg:col-span-5 xl:col-span-6 xl:h-[340px]">
+              <VehicleThumb
+                key={`stage-${active.slug}-${activeHeroSrc}`}
+                src={activeHeroSrc}
+                alt={active.name}
+                fallbackText="Vehicle image not found"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
           </div>
         )}
