@@ -295,9 +295,9 @@ const VEHICLE_IMAGE_MAP: Record<string, string> = {
   'flio-pro': '/images/vehicles/flio-pro/flioprosilver.png',
   'flio-max': '/images/vehicles/flio-max/shades/white.png',
   'flio-neo': '/images/vehicles/flio-neo/shades/powder-blue.png',
-   bheem: '/images/vehicles/bheem/ozo-bheem.png',
-  
+  'bheem-plus-shakthi': '/images/vehicles/bheem/ozo-bheem.png',
 };
+
 function getVehicleImage(
   vehicle: CompareVehicle,
   variant: CompareVariant
@@ -373,9 +373,9 @@ const FALLBACK_VEHICLES: CompareVehicle[] = [
     variants: [{ id: 'graphene-60v', label: 'Graphene 60V', specs: {} }],
   },
   {
-    id: 'bheem',
-    slug: 'bheem',
-    name: 'Bheem',
+    id: 'bheem-plus-shakthi',
+    slug: 'bheem-plus-shakthi',
+    name: 'Bheem Plus Shakthi',
     tagline: 'Built to carry your day.',
     imageUrl: null,
     specs: {
@@ -392,30 +392,6 @@ const FALLBACK_VEHICLES: CompareVehicle[] = [
       {
         id: 'smart-fixed',
         label: 'Smart Fixed (4 kWh LFP)',
-        specs: {},
-      },
-    ],
-  },
-  {
-    id: 'bheem-2',
-    slug: 'bheem-2',
-    name: 'Bheem 2',
-    tagline: 'Built to carry more.',
-    imageUrl: null,
-    specs: {
-      madeFor: 'Utility riding',
-      idcRange: '—',
-      battery: 'Smart Fixed',
-      topSpeed: '—',
-      chargingTime: '—',
-      ratedLoad: '—',
-      rideModes: '—',
-      startingMrp: '—',
-    },
-    variants: [
-      {
-        id: 'smart-fixed',
-        label: 'Smart Fixed',
         specs: {},
       },
     ],
@@ -480,7 +456,7 @@ export default function ComparePage() {
 
   // Deterministic initial state so SSR and client hydration match
   const [slots, setSlots] = useState<(SlotSelection | null)[]>([
-    { slug: 'bheem', variantId: 'smart-fixed' },
+    { slug: 'bheem-plus-shakthi', variantId: 'smart-fixed' },
     null,
     null,
   ]);
@@ -493,7 +469,7 @@ export default function ComparePage() {
     [vehicles]
   );
 
-  // 1. Hydrate ?models=bheem or ?models=bheem:smart-fixed,flio-max:graphene-60v after mount
+  // 1. Hydrate ?models=bheem-plus-shakthi or ?models=bheem-plus-shakthi:smart-fixed,flio-max:graphene-60v after mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const raw = new URLSearchParams(window.location.search).get('models');
