@@ -109,15 +109,15 @@ function CustomSelect({
   const triggerStyles =
     tone === 'subtle'
       ? open
-        ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-[#9bc5ef] ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
-        : 'border-[#d4d8df] dark:border-white/30 bg-[#f4f5f7] dark:bg-neutral-950 text-[#1d222b] dark:text-white hover:border-[#1d222b]/40 dark:hover:border-[#9bc5ef] hover:bg-white dark:hover:bg-black'
+        ? 'border-black bg-white text-black ring-2 ring-black/10'
+        : 'border-black/10 bg-[#F3F4F6] text-black hover:border-black/30 hover:bg-white'
       : tone === 'empty'
         ? open
-          ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-white ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
-          : 'border-[#c8cdd6] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white shadow-[0_2px_8px_-4px_rgba(29,34,43,0.12)] hover:border-[#1d222b]/50 dark:hover:border-[#9bc5ef]'
+          ? 'border-black bg-white text-black ring-2 ring-black/10'
+          : 'border-black/15 bg-white text-black shadow-[0_2px_8px_-4px_rgba(0,0,0,0.08)] hover:border-black/40'
         : open
-          ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-white dark:bg-black text-[#1d222b] dark:text-white ring-2 ring-[#1d222b]/10 dark:ring-[#9bc5ef]/20'
-          : 'border-[#c8cdd6] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white shadow-[0_1px_3px_rgba(29,34,43,0.05)] hover:border-[#1d222b]/45 dark:hover:border-[#9bc5ef]';
+          ? 'border-black bg-white text-black ring-2 ring-black/10'
+          : 'border-black/15 bg-white text-black shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-black/40';
 
   return (
     <div
@@ -130,16 +130,16 @@ function CustomSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border transition-all duration-150 cursor-pointer ${
+        className={`flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border transition-all duration-150 ${
           tone === 'subtle'
-            ? 'px-3.5 py-2.5 text-xs sm:text-sm font-medium'
-            : 'px-3.5 py-2.5 text-sm sm:text-[15px] font-medium'
+            ? 'px-3.5 py-2.5 text-xs font-medium sm:text-sm'
+            : 'px-3.5 py-2.5 text-sm font-medium sm:text-[15px]'
         } ${triggerStyles}`}
       >
         <span className="truncate">{activeOption?.label ?? placeholder}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-neutral-500 dark:text-white transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#1d222b] dark:text-[#9bc5ef]' : ''
+          className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-200 ${
+            open ? 'rotate-180 text-black' : ''
           }`}
         />
       </button>
@@ -148,7 +148,7 @@ function CustomSelect({
         <div
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute top-[calc(100%+6px)] ${alignClass} w-[230px] max-w-[calc(100vw-2rem)] sm:w-full sm:min-w-[220px] max-h-72 overflow-y-auto rounded-2xl border border-[#d4d8df] dark:border-2 dark:border-white/30 bg-white/95 dark:bg-black p-1.5 shadow-[0_18px_40px_-14px_rgba(29,34,43,0.22)] backdrop-blur-md`}
+          className={`absolute top-[calc(100%+6px)] ${alignClass} max-h-72 w-[230px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-black/10 bg-white/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.18)] backdrop-blur-md sm:w-full sm:min-w-[220px]`}
         >
           {options.map((opt) => {
             const isSelected =
@@ -164,10 +164,10 @@ function CustomSelect({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                   isSelected
-                    ? 'bg-[#e6e8ec] dark:bg-[#1d222b] text-[#1d222b] dark:text-[#9bc5ef]'
-                    : 'text-[#1d222b] dark:text-white hover:bg-[#f4f5f7] dark:hover:bg-white/10'
+                    ? 'bg-black text-white'
+                    : 'text-black hover:bg-[#F3F4F6]'
                 }`}
               >
                 <span className="min-w-0 flex-1">
@@ -179,7 +179,11 @@ function CustomSelect({
                     {opt.label}
                   </span>
                   {opt.meta && (
-                    <span className="block truncate text-xs font-normal tabular-nums text-neutral-500 dark:text-white/80">
+                    <span
+                      className={`block truncate text-xs font-normal tabular-nums ${
+                        isSelected ? 'text-white/75' : 'text-neutral-500'
+                      }`}
+                    >
                       {opt.meta}
                     </span>
                   )}
@@ -187,9 +191,7 @@ function CustomSelect({
 
                 <span
                   className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                    isSelected
-                      ? 'bg-[#1d222b] dark:bg-[#9bc5ef] text-white dark:text-[#1d222b]'
-                      : 'text-transparent'
+                    isSelected ? 'bg-white text-black' : 'text-transparent'
                   }`}
                 >
                   <Check className="h-2.5 w-2.5" strokeWidth={3} />
@@ -286,6 +288,26 @@ function formatSpecValue(value: unknown): string {
   if (typeof value === 'object') return '—';
   const text = String(value).trim();
   return text || '—';
+}
+
+// Local public/images fallback paths; confirm each filename exists before deploying.
+const VEHICLE_IMAGE_MAP: Record<string, string> = {
+  'flio-pro': '/images/vehicles/flio-pro/flioprosilver.png',
+  'flio-max': '/images/vehicles/flio-max/shades/white.png',
+  'flio-neo': '/images/vehicles/flio-neo/shades/powder-blue.png',
+   bheem: '/images/vehicles/bheem/ozo-bheem.png',
+  
+};
+function getVehicleImage(
+  vehicle: CompareVehicle,
+  variant: CompareVariant
+): string | null {
+  return (
+    variant.imageUrl ||
+    vehicle.imageUrl ||
+    VEHICLE_IMAGE_MAP[vehicle.slug.toLowerCase()] ||
+    null
+  );
 }
 
 // Fallback data used only while NEXT_PUBLIC_VEHICLES_API_URL is unset or unreachable.
@@ -450,37 +472,28 @@ export default function ComparePage() {
     getIsMobileSnapshot,
     getIsMobileServerSnapshot
   );
-  const maxVisibleSlots = 3;
+  const maxVisibleSlots = isMobile ? 2 : 3;
 
   const [vehicles, setVehicles] = useState<CompareVehicle[]>(FALLBACK_VEHICLES);
   const [loading, setLoading] = useState<boolean>(Boolean(VEHICLES_API_URL));
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
-  // Read ?models= on initial client render so default 'bheem' never overwrites the URL
-  const [slots, setSlots] = useState<(SlotSelection | null)[]>(() => {
-    if (typeof window !== 'undefined') {
-      const raw = new URLSearchParams(window.location.search).get('models');
-      if (raw) {
-        const parsed = raw
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .slice(0, 3)
-          .map(parseSlotToken);
-
-        return [parsed[0] ?? null, parsed[1] ?? null, parsed[2] ?? null];
-      }
-    }
-    return [{ slug: 'bheem', variantId: 'smart-fixed' }, null, null];
-  });
+  // Deterministic initial state so SSR and client hydration match
+  const [slots, setSlots] = useState<(SlotSelection | null)[]>([
+    { slug: 'bheem', variantId: 'smart-fixed' },
+    null,
+    null,
+  ]);
   const [onlyDifferences, setOnlyDifferences] = useState<boolean>(false);
   const [urlHydrated, setUrlHydrated] = useState<boolean>(false);
+
   const findVehicle = useCallback(
     (slug: string) =>
       vehicles.find((v) => v.slug.toLowerCase() === slug.toLowerCase()) ?? null,
     [vehicles]
   );
 
-  // 1. Read ?models=bheem or ?models=bheem:smart-fixed,flio-max:graphene-60v
+  // 1. Hydrate ?models=bheem or ?models=bheem:smart-fixed,flio-max:graphene-60v after mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const raw = new URLSearchParams(window.location.search).get('models');
@@ -493,7 +506,9 @@ export default function ComparePage() {
         .slice(0, 3)
         .map(parseSlotToken);
 
-      setSlots([parsed[0] ?? null, parsed[1] ?? null, parsed[2] ?? null]);
+      if (parsed.length > 0) {
+        setSlots([parsed[0] ?? null, parsed[1] ?? null, parsed[2] ?? null]);
+      }
     }
     setUrlHydrated(true);
   }, []);
@@ -579,7 +594,7 @@ export default function ComparePage() {
     });
   }, [findVehicle, urlHydrated]);
 
-  // 4. Sync selection to URL for sharing
+  // 4. Sync selection to URL for sharing after hydration
   useEffect(() => {
     if (!urlHydrated || typeof window === 'undefined') return;
     const active = slots
@@ -685,13 +700,11 @@ export default function ComparePage() {
   const clearSlot = (slotIdx: number) => handleModelChange(slotIdx, '');
 
   const visibleRows = useMemo(() => {
-    // Collect every key returned across all selected vehicles/variants
     const keySet = new Set<string>();
     resolvedSelections.forEach((sel) => {
       Object.keys(sel.specs).forEach((key) => keySet.add(key));
     });
 
-    // Put known rows first; keep any new API keys in the order they arrive
     const orderedKeys = Array.from(keySet).sort((a, b) => {
       const idxA = PREFERRED_ROW_ORDER.indexOf(a);
       const idxB = PREFERRED_ROW_ORDER.indexOf(b);
@@ -718,75 +731,73 @@ export default function ComparePage() {
   }, [resolvedSelections, onlyDifferences, selectedCount]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-white dark:bg-neutral-950 text-[#1d222b] dark:text-white transition-colors duration-200">
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-14 sm:pb-28">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#F3F4F6] text-black antialiased">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-10 pb-24 sm:px-6 sm:pt-14 sm:pb-28 lg:px-8">
         {/* 1. Editorial Header */}
         <header>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3e6f9e] dark:text-[#9bc5ef]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/60">
             A little clarity goes a long way
           </p>
 
-          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.02] text-[#1d222b] dark:text-white">
+          <h1 className="mt-3 text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-black sm:text-5xl lg:text-[62px]">
             Your choices.
-            <span className="block text-[#3e6f9e] dark:text-[#9bc5ef]">
-              Side by side.
-            </span>
+            <span className="block text-neutral-500">Side by side.</span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-[#1d222b]/70 dark:text-white/80">
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-neutral-600 sm:text-lg">
             Compare a single configuration or up to {maxVisibleSlots} vehicles
             and variants side by side.
           </p>
         </header>
 
         {/* 2. Differences Toggle & Count Bar */}
-        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-between gap-4 border-b border-[#e6e8ec] dark:border-white/25 pb-5">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-5 sm:mt-12">
           <div className="flex items-center gap-3.5">
             <button
               type="button"
               role="switch"
               aria-checked={onlyDifferences}
               onClick={() => setOnlyDifferences((prev) => !prev)}
-              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors ${
                 onlyDifferences
-                  ? 'border-[#1d222b] dark:border-[#9bc5ef] bg-[#1d222b] dark:bg-[#9bc5ef]'
-                  : 'border-[#c8cdd6] dark:border-white/30 bg-[#e6e8ec] dark:bg-black'
+                  ? 'border-black bg-black'
+                  : 'border-black/15 bg-white'
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                className={`inline-block h-4 w-4 transform rounded-full shadow-sm transition-transform ${
                   onlyDifferences
-                    ? 'translate-x-6 dark:bg-[#1d222b]'
-                    : 'translate-x-1'
+                    ? 'translate-x-6 bg-white'
+                    : 'translate-x-1 bg-neutral-400'
                 }`}
               />
             </button>
-            <div className="text-sm sm:text-[15px] font-medium text-[#1d222b] dark:text-white">
+            <div className="text-sm font-medium text-black sm:text-[15px]">
               <span>Show differences only</span>
               {onlyDifferences && selectedCount < 2 && (
-                <span className="block sm:inline sm:ml-2 text-xs sm:text-sm font-normal text-neutral-500 dark:text-white/80">
+                <span className="block text-xs font-normal text-neutral-500 sm:ml-2 sm:inline sm:text-sm">
                   (select 2+ to filter)
                 </span>
               )}
             </div>
           </div>
 
-          <p className="text-sm sm:text-[15px] tabular-nums text-[#1d222b]/70 dark:text-white/80">
+          <p className="text-sm tabular-nums text-neutral-600 sm:text-[15px]">
             {selectedCount} of {maxVisibleSlots} selected
           </p>
         </div>
 
         {/* 3. Selector Stage (no overflow-hidden so menus float) */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 rounded-3xl border border-[#d4d8df] dark:border-2 dark:border-white/30 bg-[#e6e8ec] dark:bg-black">
+        <div className="mt-8 grid grid-cols-2 rounded-3xl border border-black/10 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] md:grid-cols-3 lg:grid-cols-4">
           {/* Intro Column — Desktop only */}
-          <div className="hidden lg:flex flex-col justify-center p-8 border-r border-[#d4d8df] dark:border-white/25 rounded-l-[23px]">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3e6f9e] dark:text-[#9bc5ef]">
+          <div className="hidden flex-col justify-center rounded-l-[23px] border-r border-black/10 bg-[#F3F4F6]/60 p-8 lg:flex">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/60">
               Your next ride
             </p>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.025em] leading-[1.1] text-[#1d222b] dark:text-white">
+            <h2 className="mt-3 text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-black">
               Find your fit.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#1d222b]/70 dark:text-white/80">
+            <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">
               Different configurations.
               <br />
               One informed decision.
@@ -805,7 +816,11 @@ export default function ComparePage() {
                 : null;
 
             const previewImage =
-              activeVariant?.imageUrl || vehicle?.imageUrl || null;
+              vehicle && activeVariant
+                ? getVehicleImage(vehicle, activeVariant)
+                : null;
+            const imageKey = `${idx}:${previewImage ?? ''}`;
+            const showImage = Boolean(previewImage) && !brokenImages[imageKey];
 
             const variantOptions: SelectOption[] = vehicle
               ? vList.map((v) => {
@@ -834,9 +849,9 @@ export default function ComparePage() {
 
             const cellBorderAndRadius =
               idx === 0
-                ? 'border-r border-[#d4d8df] dark:border-white/25 rounded-l-[23px] lg:rounded-none'
+                ? 'border-r border-black/10 rounded-l-[23px] lg:rounded-none'
                 : idx === 1
-                  ? 'md:border-r md:border-[#d4d8df] dark:md:border-white/25 rounded-r-[23px] md:rounded-none'
+                  ? 'md:border-r md:border-black/10 rounded-r-[23px] md:rounded-none'
                   : 'rounded-r-[23px]';
 
             return (
@@ -844,7 +859,7 @@ export default function ComparePage() {
                 key={idx}
                 className={`${
                   idx === 2 ? 'hidden md:flex' : 'flex'
-                } ${cellBorderAndRadius} min-w-0 flex-col justify-between p-4 sm:p-5 lg:p-6 min-h-[290px] sm:min-h-[330px] bg-white/60 dark:bg-black`}
+                } ${cellBorderAndRadius} min-h-[290px] min-w-0 flex-col justify-between bg-white p-4 sm:min-h-[330px] sm:p-5 lg:p-6`}
               >
                 {vehicle && activeVariant ? (
                   <>
@@ -865,7 +880,7 @@ export default function ComparePage() {
                           type="button"
                           onClick={() => clearSlot(idx)}
                           aria-label={`Remove ${vehicle.name}`}
-                          className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-[#d4d8df] dark:border-white/30 bg-white dark:bg-neutral-950 text-[#1d222b]/70 dark:text-white shadow-[0_1px_2px_rgba(29,34,43,0.04)] transition-colors hover:border-[#1d222b]/40 dark:hover:border-[#9bc5ef] hover:bg-[#e6e8ec] dark:hover:bg-white/10 hover:text-[#1d222b] dark:hover:text-[#9bc5ef] cursor-pointer"
+                          className="inline-flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[#F3F4F6] text-neutral-600 transition-colors hover:border-black/30 hover:bg-neutral-200 hover:text-black"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -886,21 +901,37 @@ export default function ComparePage() {
                     </div>
 
                     {/* Clean Image Stage */}
-                    <div className="my-5 flex h-28 sm:h-32 items-center justify-center">
-                      {loading && !previewImage ? (
-                        <Loader2 className="h-6 w-6 animate-spin text-[#3e6f9e] dark:text-[#9bc5ef]" />
-                      ) : previewImage ? (
+                    <div className="my-5 flex h-28 items-center justify-center sm:h-32">
+                      {loading && !showImage ? (
+                        <Loader2 className="h-6 w-6 animate-spin text-black" />
+                      ) : showImage && previewImage ? (
                         <img
+                          key={imageKey}
                           src={previewImage}
                           alt={`${vehicle.name} ${activeVariant.label}`}
-                          className="max-h-full max-w-full object-contain drop-shadow-[0_12px_16px_rgba(29,34,43,0.14)]"
+                          decoding="async"
+                          onLoad={() =>
+                            setBrokenImages((prev) => {
+                              if (!prev[imageKey]) return prev;
+                              const next = { ...prev };
+                              delete next[imageKey];
+                              return next;
+                            })
+                          }
+                          onError={() =>
+                            setBrokenImages((prev) => ({
+                              ...prev,
+                              [imageKey]: true,
+                            }))
+                          }
+                          className="max-h-full max-w-full object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.14)]"
                         />
                       ) : (
-                        <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center rounded-2xl border border-transparent dark:border-white/20 bg-gradient-to-b from-[#e6e8ec] to-[#f4f5f7] dark:from-neutral-900 dark:to-black px-3 text-center">
-                          <span className="max-w-full truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#3e6f9e] dark:text-[#9bc5ef]">
+                        <div className="flex h-24 w-full flex-col items-center justify-center rounded-2xl bg-[#F3F4F6] px-3 text-center sm:h-28">
+                          <span className="max-w-full truncate text-xs font-semibold uppercase tracking-[0.14em] text-black">
                             {vehicle.name}
                           </span>
-                          <span className="mt-1 max-w-full truncate text-xs text-[#1d222b]/70 dark:text-white/80">
+                          <span className="mt-1 max-w-full truncate text-xs text-neutral-500">
                             {activeVariant.label}
                           </span>
                         </div>
@@ -909,18 +940,18 @@ export default function ComparePage() {
 
                     <Link
                       href={`/vehicles/${vehicle.slug}`}
-                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-[#1d222b] dark:text-[#9bc5ef] underline underline-offset-4 decoration-[#1d222b]/30 dark:decoration-[#9bc5ef]/50 hover:decoration-[#1d222b] dark:hover:decoration-[#9bc5ef]"
+                      className="inline-flex max-w-full items-center gap-1.5 text-sm font-medium text-black underline decoration-black/25 underline-offset-4 hover:decoration-black"
                     >
                       <span className="truncate">Explore {vehicle.name}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0" />
                     </Link>
                   </>
                 ) : (
-                  <div className="flex h-full min-w-0 flex-col items-center justify-center text-center py-6 transition-transform duration-300 hover:scale-[1.03]">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#d4d8df]/70 dark:bg-neutral-900 dark:border dark:border-white/25 text-[#1d222b] dark:text-[#9bc5ef]">
+                  <div className="flex h-full min-w-0 flex-col items-center justify-center py-6 text-center transition-transform duration-300 hover:scale-[1.03]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F4F6] text-black">
                       <SlidersHorizontal className="h-5 w-5" />
                     </span>
-                    <p className="mt-3 text-sm font-semibold text-[#1d222b] dark:text-white">
+                    <p className="mt-3 text-sm font-semibold text-black">
                       Add a vehicle
                     </p>
 
@@ -944,7 +975,7 @@ export default function ComparePage() {
 
         {/* 4. Flat Horizontal-Line Comparison Table */}
         <section className="mt-14 sm:mt-16">
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1d222b] dark:text-white">
+          <h2 className="text-2xl font-medium tracking-[-0.025em] text-black sm:text-3xl">
             {selectedCount === 1
               ? `${resolvedSelections[0].vehicle.name} specifications`
               : selectedCount > 1
@@ -953,16 +984,16 @@ export default function ComparePage() {
           </h2>
 
           {selectedCount === 0 ? (
-            <p className="mt-6 border-t border-[#e6e8ec] dark:border-white/25 pt-6 text-base text-[#1d222b]/70 dark:text-white/80">
+            <p className="mt-6 border-t border-black/10 pt-6 text-base text-neutral-600">
               Select at least one vehicle above to view specifications.
             </p>
           ) : (
             <table className="mt-6 w-full table-fixed border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#c8cdd6] dark:border-white/30">
+                <tr className="border-b border-black/15">
                   <th
                     scope="col"
-                    className="w-[32%] sm:w-[220px] lg:w-[280px] py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#1d222b] dark:text-white"
+                    className="w-[32%] py-4 pr-3 align-top text-sm font-semibold text-black sm:w-[220px] sm:pr-6 sm:text-base lg:w-[280px]"
                   >
                     Feature
                   </th>
@@ -970,10 +1001,10 @@ export default function ComparePage() {
                     <th
                       key={`${sel.slotIdx}-${sel.vehicle.slug}-${sel.variant.id}`}
                       scope="col"
-                      className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-base font-semibold text-[#3e6f9e] dark:text-[#9bc5ef] break-words"
+                      className="break-words py-4 pr-3 align-top text-sm font-semibold text-black sm:pr-6 sm:text-base"
                     >
                       <span>{sel.vehicle.name}</span>
-                      <span className="mt-0.5 block text-xs sm:text-sm font-normal leading-snug text-[#1d222b]/70 dark:text-white/80 break-words">
+                      <span className="mt-0.5 block break-words text-xs font-normal leading-snug text-neutral-500 sm:text-sm">
                         {sel.variant.label}
                       </span>
                     </th>
@@ -985,7 +1016,7 @@ export default function ComparePage() {
                   <tr>
                     <td
                       colSpan={selectedCount + 1}
-                      className="py-10 text-sm sm:text-base text-[#1d222b]/70 dark:text-white/80"
+                      className="py-10 text-sm text-neutral-600 sm:text-base"
                     >
                       All specifications match across the selected
                       configurations.
@@ -995,18 +1026,18 @@ export default function ComparePage() {
                   visibleRows.map((row) => (
                     <tr
                       key={row.key}
-                      className="border-b border-[#e6e8ec] dark:border-white/20 transition-colors hover:bg-[#f4f5f7] dark:hover:bg-white/5"
+                      className="border-b border-black/10 transition-colors hover:bg-white/70"
                     >
                       <th
                         scope="row"
-                        className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-normal text-[#1d222b]/70 dark:text-white/80 break-words"
+                        className="break-words py-4 pr-3 align-top text-sm font-normal text-neutral-600 sm:pr-6 sm:text-[15px]"
                       >
                         {row.label}
                       </th>
                       {resolvedSelections.map((sel) => (
                         <td
                           key={`${sel.slotIdx}-${row.key}`}
-                          className="py-4 pr-3 sm:pr-6 align-top text-sm sm:text-[15px] font-medium tabular-nums text-[#1d222b] dark:text-white break-words"
+                          className="break-words py-4 pr-3 align-top text-sm font-medium tabular-nums text-black sm:pr-6 sm:text-[15px]"
                         >
                           {formatSpecValue(sel.specs[row.key])}
                         </td>

@@ -195,7 +195,7 @@ export default function BheemPage() {
 
   return (
     <main
-      className={`bheem-page min-h-screen w-full bg-[#F4F4F2] pb-28 text-[#111111] transition-colors duration-300 dark:bg-black dark:text-[#F4F4F2] ${plusJakarta.className} ${plusJakarta.variable}`}
+      className={`bheem-page min-h-screen w-full bg-[#F3F4F6] pb-28 text-[#111111] antialiased ${plusJakarta.className} ${plusJakarta.variable}`}
     >
       <style>{`
         /* ENFORCE PLUS JAKARTA SANS EVERYWHERE */
@@ -204,7 +204,7 @@ export default function BheemPage() {
           font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif !important;
         }
 
-        /* ORIGINAL HERO TOKENS */
+        /* FIXED LIGHT MODE TOKENS */
         .bheem-page {
           --hero-bg: linear-gradient(135deg, #eef2f6 0%, #f8fafc 50%, #e2e8f0 100%);
           --hero-wm: rgba(17, 19, 21, 0.05);
@@ -216,20 +216,6 @@ export default function BheemPage() {
           --btn-primary-text: #ffffff;
           --btn-secondary-bg: rgba(0, 0, 0, 0.05);
           --btn-secondary-text: #111315;
-        }
-
-        .dark .bheem-page,
-        [data-theme='dark'] .bheem-page {
-          --hero-bg: radial-gradient(circle at 68% 45%, #1f242c 0%, #0d1014 48%, #07080a 100%);
-          --hero-wm: rgba(255, 255, 255, 0.045);
-          --text: #f5f7fa;
-          --text-muted: #a3a3a3;
-          --text-subtle: #737373;
-          --border: rgba(255, 255, 255, 0.12);
-          --btn-primary-bg: #ffffff;
-          --btn-primary-text: #0b0d10;
-          --btn-secondary-bg: rgba(255, 255, 255, 0.08);
-          --btn-secondary-text: #ffffff;
         }
 
         @keyframes driveInRightToLeft {
@@ -257,7 +243,7 @@ export default function BheemPage() {
         }
       `}</style>
 
-      {/* 1. ORIGINAL BHEEM HERO (WITH LARGER SCOOTER) */}
+      {/* 1. BHEEM HERO */}
       <section
         aria-label="Bheem Plus Shakthi Hero"
         className="relative flex min-h-[calc(100svh-80px)] w-full flex-col justify-between overflow-hidden px-5 py-10 sm:px-8 lg:px-14"
@@ -265,7 +251,7 @@ export default function BheemPage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 top-[18%] z-0 flex justify-center overflow-hidden px-2"
+          className="pointer-events-none absolute inset-x-0 top-[18%] z-0 flex select-none justify-center overflow-hidden px-2"
         >
           <span
             className="whitespace-nowrap font-extrabold uppercase leading-none tracking-[0.04em]"
@@ -336,7 +322,7 @@ export default function BheemPage() {
               src="/images/vehicles/bheem/bheem.png"
               alt="Ozotec Bheem Plus Shakthi electric utility scooter"
               draggable={false}
-              className="vehicle-drive-in vehicle-jump relative z-10 w-full max-w-[680px] max-h-[460px] object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.28)] sm:max-h-[540px] lg:max-h-[680px] lg:w-[118%] lg:max-w-[920px] lg:translate-x-4"
+              className="vehicle-drive-in vehicle-jump relative z-10 max-h-[460px] w-full max-w-[680px] object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.28)] sm:max-h-[540px] lg:max-h-[680px] lg:w-[118%] lg:max-w-[920px] lg:translate-x-4"
             />
           </div>
         </div>
@@ -347,12 +333,12 @@ export default function BheemPage() {
         id="bheem-showcase"
         ref={showcaseRef}
         aria-label="Bheem Plus Shakthi Overview"
-        className="relative w-full overflow-hidden bg-[#F4F4F2] px-5 pt-20 pb-16 dark:bg-black sm:px-8 lg:px-14 lg:pt-28 lg:pb-20"
+        className="relative w-full overflow-hidden bg-[#F3F4F6] px-5 pt-20 pb-16 sm:px-8 lg:px-14 lg:pt-28 lg:pb-20"
       >
         <div className="relative mx-auto flex max-w-[1280px] flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-300/80 bg-[#FAF9F6] px-4 py-1.5 dark:border-white/15 dark:bg-neutral-900">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#111111] dark:bg-white" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-300">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-300/80 bg-[#FAF9F6] px-4 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-600">
               Built For Daily Hauling
             </span>
           </div>
@@ -365,7 +351,7 @@ export default function BheemPage() {
               className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
             >
               <span
-                className="whitespace-nowrap font-extrabold uppercase leading-none tracking-[0.04em] text-black/[0.045] dark:text-white/[0.05]"
+                className="whitespace-nowrap font-extrabold uppercase leading-none tracking-[0.04em] text-black/[0.045]"
                 style={{ fontSize: 'clamp(6rem, 20vw, 19rem)' }}
               >
                 BHEEM
@@ -379,37 +365,37 @@ export default function BheemPage() {
               onError={(e) => {
                 e.currentTarget.src = '/images/vehicles/bheem/bheem.png';
               }}
-              className="vehicle-jump relative z-10 mx-auto w-full max-w-[640px] max-h-[440px] object-contain sm:max-h-[540px] lg:max-h-[640px] lg:max-w-[880px]"
+              className="vehicle-jump relative z-10 mx-auto max-h-[440px] w-full max-w-[640px] object-contain sm:max-h-[540px] lg:max-h-[640px] lg:max-w-[880px]"
             />
 
             <div
               aria-hidden="true"
-              className="relative z-0 -mt-4 h-5 w-[260px] rounded-full bg-black/20 blur-lg dark:bg-black/65 sm:w-[380px] lg:w-[440px]"
+              className="relative z-0 -mt-4 h-5 w-[260px] rounded-full bg-black/20 blur-lg sm:w-[380px] lg:w-[440px]"
             />
           </div>
 
           <div className="relative z-10 mt-6 flex flex-col items-center">
-            <h2 className="text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#111111] dark:text-[#F4F4F2] sm:text-5xl">
+            <h2 className="text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#111111] sm:text-5xl">
               Easy To Supply
             </h2>
-            <p className="mt-2 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="mt-2 max-w-md text-sm text-neutral-600">
               Engineered for water cans, gas cylinders, milk crates, and heavy
               last-mile delivery racks.
             </p>
           </div>
 
           {/* 4-Column Floating Spec Dock */}
-          <div className="relative z-10 mt-12 w-full max-w-[1040px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm dark:border-white/10 dark:bg-neutral-900">
-            <div className="grid grid-cols-2 divide-y divide-neutral-300/60 dark:divide-white/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="relative z-10 mt-12 w-full max-w-[1040px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm">
+            <div className="grid grid-cols-2 divide-y divide-neutral-300/60 md:grid-cols-4 md:divide-x md:divide-y-0">
               {SHOWCASE_SPECS.map((spec) => (
                 <div
                   key={spec.label}
-                  className="flex flex-col items-center justify-center px-6 py-7 transition-colors hover:bg-[#EAEAE6]/50 dark:hover:bg-white/[0.03]"
+                  className="flex flex-col items-center justify-center px-6 py-7 transition-colors hover:bg-[#EAEAE6]/50"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
                     {spec.label}
                   </p>
-                  <p className="mt-1.5 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111] dark:text-[#F4F4F2] sm:text-3xl">
+                  <p className="mt-1.5 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111] sm:text-3xl">
                     {spec.value}
                   </p>
                 </div>
@@ -423,25 +409,25 @@ export default function BheemPage() {
       <section
         id="bheem-design"
         aria-label="Bheem Plus Shakthi Design"
-        className="w-full bg-[#F4F4F2] px-5 py-16 dark:bg-black sm:px-8 lg:px-14"
+        className="w-full bg-[#F3F4F6] px-5 py-16 sm:px-8 lg:px-14"
       >
         <div className="mx-auto max-w-[1080px]">
-          <div className="mb-8 border-l-2 border-[#111111] pl-5 dark:border-white">
-            <h2 className="text-3xl font-extrabold uppercase leading-none tracking-[-0.03em] text-[#111111] dark:text-[#F4F4F2] sm:text-4xl">
+          <div className="mb-8 border-l-2 border-[#111111] pl-5">
+            <h2 className="text-3xl font-extrabold uppercase leading-none tracking-[-0.03em] text-[#111111] sm:text-4xl">
               Design
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1.5 text-sm text-neutral-600">
               Dual steel tubular trellis frame & modular cargo mounts
             </p>
           </div>
 
           {/* Wide Top Card */}
-          <div className="relative mb-5 h-[420px] w-full overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 dark:border-white/10 dark:bg-neutral-900 sm:h-[460px] sm:p-10">
-            <h3 className="relative z-10 text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111] dark:text-[#F4F4F2]">
-  Heavy-Duty Tubular Frame &
-  <br />
-  Alloy Wheels
-</h3>
+          <div className="relative mb-5 h-[420px] w-full overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 sm:h-[460px] sm:p-10">
+            <h3 className="relative z-10 text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111]">
+              Heavy-Duty Tubular Frame &
+              <br />
+              Alloy Wheels
+            </h3>
             <img
               src="/images/vehicles/bheem/bheem-right.png"
               alt="Bheem Plus Shakthi front forks and 16-inch spoke wheel"
@@ -455,8 +441,8 @@ export default function BheemPage() {
 
           {/* Asymmetric Bottom Grid */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
-            <div className="relative h-[400px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 dark:border-white/10 dark:bg-neutral-900 md:col-span-5 sm:h-[440px]">
-              <h3 className="relative z-10 text-right text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111] dark:text-[#F4F4F2]">
+            <div className="relative h-[400px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 md:col-span-5 sm:h-[440px]">
+              <h3 className="relative z-10 text-right text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111]">
                 Modular Rear
                 <br />
                 Cargo Carrier
@@ -472,8 +458,8 @@ export default function BheemPage() {
               />
             </div>
 
-            <div className="relative h-[400px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 dark:border-white/10 dark:bg-neutral-900 md:col-span-7 sm:h-[440px]">
-              <h3 className="relative z-10 text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111] dark:text-[#F4F4F2]">
+            <div className="relative h-[400px] overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-8 md:col-span-7 sm:h-[440px]">
+              <h3 className="relative z-10 text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111]">
                 SmartMatrix Console &
                 <br />
                 ConZo Connectivity
@@ -496,14 +482,14 @@ export default function BheemPage() {
       <section
         id="bheem-specs"
         aria-label="Bheem Plus Shakthi Technical Specifications"
-        className="w-full bg-[#F4F4F2] px-5 py-16 dark:bg-black sm:px-8 lg:px-14"
+        className="w-full bg-[#F3F4F6] px-5 py-16 sm:px-8 lg:px-14"
       >
         <div className="mx-auto max-w-[1080px]">
-          <div className="mb-8 border-l-2 border-[#111111] pl-5 dark:border-white">
-            <h2 className="text-3xl font-extrabold uppercase leading-none tracking-[-0.03em] text-[#111111] dark:text-[#F4F4F2] sm:text-4xl">
+          <div className="mb-8 border-l-2 border-[#111111] pl-5">
+            <h2 className="text-3xl font-extrabold uppercase leading-none tracking-[-0.03em] text-[#111111] sm:text-4xl">
               Specifications
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1.5 text-sm text-neutral-600">
               Powertrain, battery protection, chassis rating, and smart telemetry
             </p>
           </div>
@@ -514,7 +500,7 @@ export default function BheemPage() {
               return (
                 <div
                   key={category.title}
-                  className="overflow-hidden rounded-2xl bg-[#EBEBEF] transition-colors dark:bg-neutral-900"
+                  className="overflow-hidden rounded-2xl bg-[#EBEBEF] transition-colors"
                 >
                   <button
                     type="button"
@@ -522,10 +508,10 @@ export default function BheemPage() {
                     className="flex w-full cursor-pointer items-center justify-between px-6 py-5 text-left sm:px-8 sm:py-6"
                   >
                     <div>
-                      <h3 className="text-xl font-bold uppercase tracking-[-0.02em] text-[#111111] dark:text-[#F4F4F2] sm:text-2xl">
+                      <h3 className="text-xl font-bold uppercase tracking-[-0.02em] text-[#111111] sm:text-2xl">
                         {category.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400 sm:text-sm">
+                      <p className="mt-0.5 text-xs text-neutral-500 sm:text-sm">
                         {category.subtitle}
                       </p>
                     </div>
@@ -533,7 +519,7 @@ export default function BheemPage() {
                     {/* Circular white + button */}
                     <span
                       aria-hidden="true"
-                      className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl font-light text-[#111111] shadow-sm transition-transform duration-300 dark:bg-neutral-800 dark:text-white"
+                      className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl font-light text-[#111111] shadow-sm transition-transform duration-300"
                       style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
                     >
                       +
@@ -541,13 +527,13 @@ export default function BheemPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="grid grid-cols-1 gap-5 border-t border-black/5 px-6 pb-6 pt-5 dark:border-white/10 sm:grid-cols-2 sm:px-8 sm:pb-7">
+                    <div className="grid grid-cols-1 gap-5 border-t border-black/5 px-6 pb-6 pt-5 sm:grid-cols-2 sm:px-8 sm:pb-7">
                       {category.items.map((item) => (
                         <div key={item.label}>
-                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
                             {item.label}
                           </p>
-                          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm text-[#111111] dark:text-neutral-200">
+                          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm text-[#111111]">
                             {item.points.map((point) => (
                               <li key={point}>{point}</li>
                             ))}
@@ -571,13 +557,13 @@ export default function BheemPage() {
             : 'pointer-events-none translate-y-6 opacity-0'
         }`}
       >
-        <div className="flex w-full max-w-4xl items-center justify-between rounded-full border border-neutral-300/80 bg-[#FAF9F6]/90 px-5 py-2.5 shadow-xl shadow-black/15 backdrop-blur-xl dark:border-white/15 dark:bg-neutral-900/90 sm:px-7">
+        <div className="flex w-full max-w-4xl items-center justify-between rounded-full border border-neutral-300/80 bg-[#FAF9F6]/90 px-5 py-2.5 shadow-xl shadow-black/15 backdrop-blur-xl sm:px-7">
           <div className="flex items-center gap-3">
-            <span className="text-base font-extrabold uppercase tracking-[-0.02em] text-[#111111] dark:text-[#F4F4F2] sm:text-lg">
+            <span className="text-base font-extrabold uppercase tracking-[-0.02em] text-[#111111] sm:text-lg">
               Bheem Plus Shakthi
             </span>
-            <span className="hidden h-4 w-px bg-neutral-300 dark:bg-white/20 sm:inline-block" />
-            <span className="hidden text-xs font-medium text-neutral-600 dark:text-neutral-300 sm:inline">
+            <span className="hidden h-4 w-px bg-neutral-300 sm:inline-block" />
+            <span className="hidden text-xs font-medium text-neutral-600 sm:inline">
               295 kg Payload · 150 Nm
             </span>
           </div>
@@ -585,7 +571,7 @@ export default function BheemPage() {
           <button
             type="button"
             onClick={handleRequestQuote}
-            className="cursor-pointer rounded-full bg-[#111111] px-6 py-2.5 text-xs font-semibold text-[#FAF9F6] transition-colors hover:bg-neutral-800 dark:bg-[#F4F4F2] dark:text-black dark:hover:bg-neutral-200 sm:text-sm"
+            className="cursor-pointer rounded-full bg-[#111111] px-6 py-2.5 text-xs font-semibold text-[#FAF9F6] transition-colors hover:bg-neutral-800 sm:text-sm"
           >
             Request Quote
           </button>
@@ -595,12 +581,12 @@ export default function BheemPage() {
       {/* 6. REQUEST QUOTE MODAL */}
       {isQuoteOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-7 shadow-2xl dark:border-white/10 dark:bg-neutral-900">
+          <div className="relative w-full max-w-md rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] p-7 shadow-2xl">
             <button
               type="button"
               onClick={() => setIsQuoteOpen(false)}
               aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-neutral-300 text-neutral-600 hover:bg-neutral-200 dark:border-white/15 dark:text-neutral-300"
+              className="absolute right-5 top-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-neutral-300 text-neutral-600 hover:bg-neutral-200"
             >
               ✕
             </button>
@@ -608,17 +594,17 @@ export default function BheemPage() {
             {quoteSubmitted ? (
               <div className="py-8 text-center">
                 <p className="text-3xl">✓</p>
-                <h3 className="mt-3 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111] dark:text-white">
+                <h3 className="mt-3 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111]">
                   Quote Requested
                 </h3>
-                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="mt-2 text-sm text-neutral-600">
                   Our commercial fleet team will contact you shortly with
                   pricing for the Bheem Plus Shakthi.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsQuoteOpen(false)}
-                  className="mt-6 cursor-pointer rounded-full bg-[#111111] px-6 py-2.5 text-xs font-semibold text-[#FAF9F6] dark:bg-white dark:text-black"
+                  className="mt-6 cursor-pointer rounded-full bg-[#111111] px-6 py-2.5 text-xs font-semibold text-[#FAF9F6]"
                 >
                   Done
                 </button>
@@ -635,7 +621,7 @@ export default function BheemPage() {
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
                     Commercial Fleet Inquiry
                   </p>
-                  <h3 className="mt-1 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111] dark:text-white">
+                  <h3 className="mt-1 text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#111111]">
                     Request a Quote
                   </h3>
                 </div>
@@ -644,24 +630,24 @@ export default function BheemPage() {
                   type="text"
                   required
                   placeholder="Full Name / Business Name"
-                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#111111] dark:border-white/15 dark:bg-black dark:text-white"
+                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#111111]"
                 />
                 <input
                   type="tel"
                   required
                   placeholder="Phone Number"
-                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#111111] dark:border-white/15 dark:bg-black dark:text-white"
+                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#111111]"
                 />
                 <input
                   type="text"
                   required
                   placeholder="City / Pincode"
-                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#111111] dark:border-white/15 dark:bg-black dark:text-white"
+                  className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-[#111111] outline-none focus:border-[#111111]"
                 />
 
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-full bg-[#111111] py-3.5 text-sm font-semibold text-[#FAF9F6] transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black"
+                  className="w-full cursor-pointer rounded-full bg-[#111111] py-3.5 text-sm font-semibold text-[#FAF9F6] transition-colors hover:bg-neutral-800"
                 >
                   Submit Inquiry
                 </button>

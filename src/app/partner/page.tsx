@@ -240,30 +240,15 @@ export default function PartnerPage() {
             delay={0.08}
             className="lg:col-span-6"
           >
-            <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-7 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:min-h-[430px] sm:p-9">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none relative z-0 select-none text-[44px] font-semibold leading-[0.94] tracking-[-0.03em] text-black/10 sm:text-[56px]"
-              >
-                MORE
-                <br />
-                POSSIBLE.
-              </div>
-
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center pt-10 pl-4 sm:pt-12 sm:pl-6">
-                <img
-                  src="/images/ozotec-bheem.png"
-                  alt="Ozotec Bheem electric utility vehicle"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="h-auto max-h-[290px] w-auto object-contain grayscale contrast-110 drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)] sm:max-h-[330px]"
-                />
-              </div>
-
-              <p className="relative z-20 text-[12.5px] font-medium text-neutral-600">
-                Built for your next move.
-              </p>
+            <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+              <img
+                src="/images/brand/partner-hero.jpg"
+                alt="Ozotec EV dealership and partnership"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+                className="h-[380px] w-full object-cover sm:h-[430px]"
+              />
             </div>
           </AnimatedContent>
         </div>

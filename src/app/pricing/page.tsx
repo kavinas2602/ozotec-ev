@@ -37,7 +37,6 @@ export interface PricingVariant {
 
 export interface PricingModel {
   id: string;
-  slug: string;
   name: string;
   shortName: string;
   badge: string;
@@ -51,13 +50,12 @@ export interface PricingModel {
 const DEFAULT_MODELS: PricingModel[] = [
   {
     id: 'flio-neo',
-    slug: 'flio-neo',
     name: 'Flio Neo',
     shortName: 'Flio Neo',
     badge: 'Everyday scooter',
     category: 'everyday',
     defaultBatteryLabel: 'Graphene 60V',
-    imageUrl: null,
+    imageUrl: '/images/vehicles/flio-neo/shades/powder-blue.png',
     imageNote: 'Representative image.',
     variants: [
       {
@@ -78,13 +76,12 @@ const DEFAULT_MODELS: PricingModel[] = [
   },
   {
     id: 'flio-pro',
-    slug: 'flio-pro',
     name: 'Flio Pro',
     shortName: 'Flio Pro',
     badge: 'Everyday scooter',
     category: 'everyday',
     defaultBatteryLabel: 'Graphene 48V',
-    imageUrl: null,
+    imageUrl: '/images/vehicles/flio-pro/flioprosilver.png',
     imageNote: 'Representative image.',
     variants: [
       {
@@ -112,13 +109,12 @@ const DEFAULT_MODELS: PricingModel[] = [
   },
   {
     id: 'flio-max',
-    slug: 'flio-max',
     name: 'Flio Max',
     shortName: 'Flio Max',
     badge: 'Everyday scooter',
     category: 'everyday',
     defaultBatteryLabel: 'Graphene 60V',
-    imageUrl: null,
+    imageUrl: '/images/vehicles/flio-max/shades/white.png',
     imageNote: 'Representative image.',
     variants: [
       {
@@ -139,13 +135,12 @@ const DEFAULT_MODELS: PricingModel[] = [
   },
   {
     id: 'bheem-plus-shakthi',
-    slug: 'bheem-plus-shakthi',
     name: 'Bheem Plus Shakthi',
     shortName: 'Bheem Plus Shakthi',
     badge: 'Utility moped',
     category: 'utility',
     defaultBatteryLabel: 'Smart Fixed',
-    imageUrl: null,
+    imageUrl: '/images/vehicles/bheem/ozo-bheem.png',
     imageNote: 'Representative image.',
     variants: [
       {
@@ -848,7 +843,7 @@ export default function PricingPage() {
                   <div className="relative my-7 flex h-56 sm:h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F4F6]">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none select-none px-6 text-center text-[28px] sm:text-[38px] font-bold tracking-[-0.04em] uppercase leading-tight text-black/[0.11] transition-transform duration-500 group-hover:scale-105"
+                      className="pointer-events-none select-none px-6 text-center text-[28px] sm:text-[38px] font-bold tracking-[-0.04em] uppercase leading-tight text-black/[0.05] transition-transform duration-500 group-hover:scale-105"
                     >
                       {model.shortName}
                     </span>
