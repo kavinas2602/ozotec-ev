@@ -58,7 +58,7 @@ const VEHICLES: VehicleCard[] = [
   {
     name: 'Bheem Plus Shakthi',
     category: 'Utility Moped',
-    href: '/vehicles/bheem-plus-shakthi',
+    href: '/vehicles/bheem',
     image: '/images/vehicles/bheem/ozo-bheem.png',
     tagline: 'Heavy-duty utility hauler built for cargo and commercial runs.',
     range: 'Confirm variant*',
