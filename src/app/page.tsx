@@ -41,6 +41,8 @@ interface OfficialVehicle {
   heroBg: string;
   image: string; // Hero banner image
   cardImage: string; // Card image from shades folder
+  heroOffsetClass: string;
+  heroScaleClass: string;
 }
 
 const OFFICIAL_VEHICLES: OfficialVehicle[] = [
@@ -59,6 +61,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     heroBg: '#DCE3EA',
     image: '/images/vehicles/hero/flio-neo.png',
     cardImage: '/images/vehicles/flio-neo/shades/powder-blue.png',
+    heroOffsetClass: 'sm:-top-24 lg:-top-28',
+    heroScaleClass: 'scale-110 sm:scale-[1.16] lg:scale-[1.22]',
   },
   {
     id: 'flio-pro',
@@ -75,6 +79,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     heroBg: '#DCDCDC',
     image: '/images/vehicles/flio-pro/flioprosad.png',
     cardImage: '/images/vehicles/flio-pro/flioprosilver.png',
+    heroOffsetClass: 'sm:-top-20 lg:-top-24',
+    heroScaleClass: 'scale-105 sm:scale-110 lg:scale-[1.14]',
   },
   {
     id: 'flio-max',
@@ -91,6 +97,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     heroBg: '#E3E5E8',
     image: '/images/vehicles/flio-max/shades/white.png',
     cardImage: '/images/vehicles/flio-max/shades/white.png',
+    heroOffsetClass: 'sm:-top-16 lg:-top-20',
+    heroScaleClass: 'scale-95 sm:scale-100 lg:scale-[1.04]',
   },
   {
     id: 'bheem-plus-shakthi',
@@ -107,6 +115,8 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     heroBg: '#E1E1DC',
     image: '/images/vehicles/bheem/ozo-bheem.png',
     cardImage: '/images/vehicles/bheem/ozo-bheem.png',
+    heroOffsetClass: 'sm:-top-14 lg:-top-18',
+    heroScaleClass: 'scale-[0.92] sm:scale-[0.96] lg:scale-100',
   },
 ];
 
@@ -177,7 +187,6 @@ export default function HomePage() {
 
   const total = OFFICIAL_VEHICLES.length;
   const active = OFFICIAL_VEHICLES[activeIndex];
-  const isNeoActive = active.id === 'flio-neo';
 
   const scooters = OFFICIAL_VEHICLES.filter((v) => v.category === 'scooter');
   const moped = OFFICIAL_VEHICLES.find((v) => v.category === 'moped')!;
@@ -448,19 +457,22 @@ export default function HomePage() {
             >
               {active.category === 'moped' ? 'BHEEM' : 'FLIO'}
             </span>
-{/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
-<div className="pointer-events-none relative z-10 flex h-[360px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-24 sm:bottom-2 sm:h-auto lg:-top-28">
-  <div className="relative h-[112%] w-[108%] max-w-[1040px] sm:h-[108%] sm:w-[96%] lg:h-[112%] lg:w-[92%]">
-    <Image
-      src={active.image}
-      alt={active.name}
-      fill
-      priority
-      sizes="(min-width: 1024px) 1040px, 108vw"
-      className="scale-110 object-contain object-bottom transition-transform duration-500 sm:scale-115 lg:scale-120"
-    />
-  </div>
-</div>
+
+            {/* Center Vehicle PNG Cutout Stage — Balanced Skot Breakout */}
+            <div
+              className={`pointer-events-none relative z-10 flex h-[360px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:bottom-2 sm:h-auto ${active.heroOffsetClass}`}
+            >
+              <div className="relative h-[112%] w-[108%] max-w-[1040px] sm:h-[108%] sm:w-[96%] lg:h-[112%] lg:w-[92%]">
+                <Image
+                  src={active.image}
+                  alt={active.name}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 1040px, 108vw"
+                  className={`object-contain object-bottom transition-transform duration-500 ${active.heroScaleClass}`}
+                />
+              </div>
+            </div>
 
             {/* Bottom-Left Seamless Carved White Cutout (with inverted concave corners) */}
             <div className="relative z-20 rounded-tr-[32px] bg-white pt-6 pr-6 pb-2 sm:absolute sm:bottom-0 sm:left-0 sm:w-[300px] sm:pt-7 sm:pr-7 sm:pb-4">
