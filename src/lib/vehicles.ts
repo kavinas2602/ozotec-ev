@@ -21,7 +21,7 @@ const DEV_PREVIEW_VEHICLES: VehicleCardItem[] = [
     tagline: 'More room for everyday life.',
     range: '50–300 km',
     topSpeed: 'Up to 55 km/h',
-    image: '/images/vehicles/flio-max.png',
+    image: '/images/vehicles/flio-max/shades/white.png',
   },
   {
     slug: 'flio-pro',
@@ -43,7 +43,7 @@ const DEV_PREVIEW_VEHICLES: VehicleCardItem[] = [
     tagline: 'A fresh take on the familiar.',
     range: '40–120 km',
     topSpeed: 'Up to 45 km/h',
-    image: '/images/vehicles/flio-neo/hero.png',
+    image: '/images/vehicles/flio-neo/shades/powder-blue.png',
   },
   {
     slug: 'bheem',

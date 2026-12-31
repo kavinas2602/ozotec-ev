@@ -6,6 +6,7 @@ import Navbar from '@/components/shell/Navbar';
 import Footer from '@/components/shell/Footer';
 import { getVehicles } from '@/lib/vehicles';
 import { ThemeProvider } from '@/components/shared/ThemeProvider';
+import PageLoader from '@/components/shared/PageLoader';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -47,6 +48,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <PageLoader />
           <Suspense fallback={<div className="h-16 w-full" />}>
             <Navbar vehicles={vehicles} />
           </Suspense>

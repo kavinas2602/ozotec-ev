@@ -146,11 +146,7 @@ export default function Footer() {
                       Dealerships
                     </Link>
                   </li>
-                  <li>
-                    <Link href="/partner#fleets" className="transition-colors hover:text-black">
-                      Fleet solutions
-                    </Link>
-                  </li>
+                  
                   <li>
                     <a href="mailto:support@ozotecev.com" className="transition-colors hover:text-black">
                       support@ozotecev.com

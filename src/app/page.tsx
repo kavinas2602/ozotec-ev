@@ -3,6 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Link from 'next/link';
+import Image from 'next/image';
 import TestRideModal from '@/components/test-ride/TestRideModal';
 import OwnershipConfidence from './_components/OwnershipConfidence';
 import TestRideBanner from './_components/TestRideBanner';
@@ -38,6 +39,7 @@ interface OfficialVehicle {
   idcRange: string;
   topSpeed: string;
   heroBg: string;
+  image: string;
   swatches: { name: string; hex: string }[];
 }
 
@@ -55,6 +57,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: 'Confirm with dealer',
     topSpeed: 'Confirm with dealer',
     heroBg: '#DCE3EA',
+    image: '/images/vehicles/hero/flio-neo.png',
     swatches: [
       { name: 'Graphite Grey', hex: '#696A6E' },
       { name: 'Mist Silver', hex: '#D4D7D3' },
@@ -73,6 +76,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '50–300 km',
     topSpeed: '25 / 55 km/h',
     heroBg: '#DCDCDC',
+    image: '/images/vehicles/flio-pro/shades/green.png',
     swatches: [
       { name: 'Arctic White', hex: '#E8E9E6' },
       { name: 'Slate Grey', hex: '#6E7175' },
@@ -91,6 +95,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '50–300 km',
     topSpeed: 'Up to 55 km/h',
     heroBg: '#E3E5E8',
+    image: '/images/vehicles/flio-max/shades/white.png',
     swatches: [
       { name: 'Pearl White', hex: '#E6E7E4' },
       { name: 'Glossy Charcoal', hex: '#262626' },
@@ -109,6 +114,7 @@ const OFFICIAL_VEHICLES: OfficialVehicle[] = [
     idcRange: '100–510 km',
     topSpeed: 'Up to 65 km/h',
     heroBg: '#E1E1DC',
+    image: '/images/vehicles/bheem-plus-shakthi/hero.png',
     swatches: [
       { name: 'Matte Charcoal', hex: '#27272A' },
       { name: 'Cloud White', hex: '#E6E7E4' },
@@ -478,7 +484,7 @@ export default function HomePage() {
           {/* Dynamic Colored Stage with True Carved White Corner Cutout */}
           <div
             style={{ backgroundColor: active.heroBg }}
-            className="relative mt-6 min-h-[420px] rounded-[32px] transition-colors duration-700 ease-out sm:mt-8 sm:min-h-[480px] lg:min-h-[540px]"
+            className="relative mt-12 min-h-[420px] rounded-[32px] transition-colors duration-700 ease-out sm:mt-16 sm:min-h-[480px] lg:mt-20 lg:min-h-[540px]"
           >
             {/* Subtle watermark behind vehicle */}
             <span
@@ -488,16 +494,17 @@ export default function HomePage() {
               {active.category === 'moped' ? 'BHEEM' : 'FLIO'}
             </span>
 
-            {/* Center Vehicle PNG Cutout Stage */}
-            <div className="relative z-10 flex h-[280px] w-full items-center justify-center px-6 pt-6 sm:h-[440px] lg:h-[500px]">
-              <div className="flex h-full w-full max-w-3xl flex-col items-center justify-center text-center">
-                {/* Replace this placeholder with your <Image src={active.image} ... /> */}
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-black/70">
-                  {active.name}
-                </span>
-                <span className="mt-1 text-xs text-black/50">
-                  Transparent PNG Cutout Stage
-                </span>
+            {/* Center Vehicle PNG Cutout Stage — Oversized Skot Breakout */}
+            <div className="pointer-events-none relative z-10 flex h-[320px] w-full items-end justify-center sm:absolute sm:inset-x-0 sm:-top-24 sm:bottom-0 sm:h-auto lg:-top-36">
+              <div className="relative h-[115%] w-[115%] max-w-[1100px] sm:h-[112%] sm:w-[95%] lg:h-[118%] lg:w-[88%]">
+                <Image
+                  src={active.image}
+                  alt={active.name}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 1100px, 115vw"
+                  className="scale-110 object-contain object-bottom sm:scale-125 lg:scale-135"
+                />
               </div>
             </div>
 
@@ -570,8 +577,6 @@ export default function HomePage() {
               })}
             </div>
           </div>
-
-          
         </div>
       </section>
 

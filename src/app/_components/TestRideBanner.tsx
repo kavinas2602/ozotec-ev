@@ -12,7 +12,7 @@ export default function TestRideBanner() {
   return (
     <>
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
-        <div className="relative rounded-2xl bg-[#1F4532] text-white overflow-hidden">
+        <div className="relative rounded-2xl bg-black dark:bg-neutral-900 border border-neutral-800 text-white overflow-hidden">
           {/* Decorative Rings & Lightning Watermark */}
           <svg
             aria-hidden="true"
@@ -32,7 +32,7 @@ export default function TestRideBanner() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-8 sm:px-12 lg:px-16 pt-12 lg:py-0">
             {/* Left Copy & Buttons */}
             <div className="lg:col-span-7 lg:py-16 space-y-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
                 Less wondering. More wandering.
               </p>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
@@ -40,7 +40,7 @@ export default function TestRideBanner() {
                 <br />
                 starts with a test ride.
               </h2>
-              <p className="text-sm sm:text-base text-white/80 max-w-md">
+              <p className="text-sm sm:text-base text-neutral-300 max-w-md">
                 Meet your Ozotec. Take it for a spin. Make it your own.
               </p>
 
@@ -48,13 +48,13 @@ export default function TestRideBanner() {
                 <button
                   type="button"
                   onClick={() => setTestRideOpen(true)}
-                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#F3F6F1] px-7 py-3 text-sm font-medium text-[#1F4532] hover:bg-white transition-colors"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-medium text-black hover:bg-neutral-200 transition-colors"
                 >
                   Book a test ride
                 </button>
                 <Link
                   href="/findozo"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors"
                 >
                   <MapPin className="w-4 h-4 stroke-[1.9]" />
                   <span>Find Ozotec</span>
@@ -62,7 +62,7 @@ export default function TestRideBanner() {
               </div>
             </div>
 
-            {/* Right Scooter Image (replace path with your actual PNG in public/images/) */}
+            {/* Right Scooter Image */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
               <Image
                 src="/images/vehicles/flio-white.png"

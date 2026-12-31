@@ -131,3 +131,71 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+@keyframes ozotec-curtain {
+  0% {
+    transform: translateY(100%);
+  }
+  26% {
+    transform: translateY(0%);
+  }
+  74% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes ozotec-logo-spin {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale(0.75) rotate(0deg);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9) rotate(360deg);
+  }
+}
+
+@keyframes ozotec-wordmark {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: 0.45em;
+  }
+  34%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.35em;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+    letter-spacing: 0.35em;
+  }
+}
+
+.animate-ozotec-curtain {
+  animation: ozotec-curtain 1.6s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.animate-ozotec-logo-spin {
+  animation: ozotec-logo-spin 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-ozotec-wordmark {
+  animation: ozotec-wordmark 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
