@@ -105,20 +105,20 @@ const LEADERS = [
   {
     name: "Barathan K",
     role: "Founder & CEO",
-    note: "Guiding Ozotec from telecom and textile engineering into electric mobility.",
-    image: "/images/leader-barathan.jpg",
+    note: "At Ozotec, we don’t just build scooters—we craft experiences for a sustainable tomorrow.",
+    image: "/images/brand/leader-barathan.jpg",
   },
   {
     name: "Padmavathi B",
     role: "Joint Director",
-    note: "Shaping operations, governance, and sustainable organizational growth.",
-    image: "/images/leader-padmavathi.jpg",
+    note: "Every team member is an architect of our success—my role is to ensure they flourish.",
+    image: "/images/brand/leader-padmavathi.jpg",
   },
   {
     name: "Monish Kumar J",
     role: "Joint Director",
-    note: "Driving execution, product alignment, and long-term market expansion.",
-    image: "/images/leader-monish.jpg",
+    note: "In R&D, “impossible” is simply a challenge we love to solve. The future of EV is our canvas.",
+    image: "/images/brand/leader-monish.jpg",
   },
 ];
 
@@ -162,40 +162,40 @@ export default function AboutPage() {
     if (!root) return;
 
     const ctx = gsap.context(() => {
-      // Hero Beat 1 -> Beat 2 cross-fade
-      gsap.fromTo(
-        "[data-hero-beat-1]",
-        { opacity: 1, y: 0, scale: 1 },
-        {
-          opacity: 0,
-          y: -36,
-          scale: 0.96,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-hero-stage]",
-            start: "top top",
-            end: "45% top",
-            scrub: true,
-          },
-        }
-      );
+      // Hero Beat 1 -> Beat 2 pinned timeline
+      gsap.set("[data-hero-beat-2]", { opacity: 0, y: 30, scale: 0.98 });
 
-      gsap.fromTo(
-        "[data-hero-beat-2]",
-        { opacity: 0, y: 36, scale: 0.97 },
-        {
+      const heroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "[data-hero-stage]",
+          start: "top top",
+          end: "+=200%", // Locks the black screen longer
+          pin: true,
+          pinSpacing: true,
+          scrub: true, // Instant response to scroll wheel (no lag)
+          invalidateOnRefresh: true,
+        },
+      });
+
+      heroTl
+        // 1. Fade out Beat 1 quickly
+        .to("[data-hero-beat-1]", {
+          opacity: 0,
+          y: -30,
+          scale: 0.96,
+          duration: 0.25,
+          ease: "power2.inOut",
+        })
+        // 2. Fade in Beat 2 to full 100% white immediately after
+        .to("[data-hero-beat-2]", {
           opacity: 1,
           y: 0,
           scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-hero-stage]",
-            start: "25% top",
-            end: "75% top",
-            scrub: true,
-          },
-        }
-      );
+          duration: 0.25,
+          ease: "power2.out",
+        })
+        // 3. Long hold at 100% visible before scrolling down to Purpose
+        .to({}, { duration: 0.5 });
 
       // Subtle floating block in purpose band
       gsap.to("[data-float-slow]", {
@@ -255,59 +255,57 @@ export default function AboutPage() {
       ref={rootRef}
       className={`${plusJakarta.className} min-h-screen w-full overflow-x-clip bg-[#F3F4F6] text-black antialiased`}
     >
-      {/* 1. SCROLL-DISSOLVE STATEMENT STAGE */}
+      {/* 1. PINNED SCROLL-DISSOLVE STATEMENT STAGE */}
       <section
         data-hero-stage
-        className="relative h-[155vh] w-full bg-neutral-950 text-white"
+        className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-neutral-950 px-6 text-white"
       >
-        <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6">
-          <img
-            src="/images/ozotec-heritage-story.jpg"
-            alt=""
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 grayscale contrast-125"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-neutral-950"
-          />
+        <img
+          src="/images/ozotec-heritage-story.jpg"
+          alt=""
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 grayscale contrast-125"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-neutral-950"
+        />
 
-          <div data-hero-beat-1 className="relative z-10 max-w-4xl text-center">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
-              About Ozotec
-            </p>
-            <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl lg:text-8xl">
-              Rethinking
-              <br />
-              Everyday Mobility.
-            </h1>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/vehicles"
-                className="rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
-              >
-                Explore Vehicles
-              </Link>
-              <a
-                href="#story"
-                className="rounded-full border border-white/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10"
-              >
-                Our Story
-              </a>
-            </div>
+        <div data-hero-beat-1 className="relative z-10 max-w-4xl text-center">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
+            About Ozotec
+          </p>
+          <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl lg:text-8xl">
+            Rethinking
+            <br />
+            Everyday Mobility.
+          </h1>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/vehicles"
+              className="rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
+            >
+              Explore Vehicles
+            </Link>
+            <a
+              href="#story"
+              className="rounded-full border border-white/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-white/10"
+            >
+              Our Story
+            </a>
           </div>
+        </div>
 
-          <div
-            data-hero-beat-2
-            className="pointer-events-none absolute inset-x-6 z-10 mx-auto max-w-3xl text-center opacity-0"
-          >
-            <p className="text-2xl font-medium leading-[1.35] tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px]">
-              We&apos;re re-imagining how people move through cities—turning two
-              decades of engineering discipline into practical electric rides.
-            </p>
-          </div>
+        <div
+          data-hero-beat-2
+          className="pointer-events-none absolute inset-x-6 z-10 mx-auto max-w-3xl text-center"
+        >
+          <p className="text-2xl font-medium leading-[1.35] tracking-[-0.02em] text-white sm:text-4xl lg:text-[42px]">
+            We&apos;re re-imagining how people move through cities—turning two
+            decades of engineering discipline into practical electric rides.
+          </p>
         </div>
       </section>
 
@@ -355,19 +353,12 @@ export default function AboutPage() {
               scale={0.96}
               className="lg:col-span-6"
             >
-              <div className="flex flex-col items-center rounded-[28px] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-12">
+              <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
                 <img
-                  src="/images/ozotec-purpose-scooter.png"
+                  src="/images/brand/purpose.jpeg"
                   alt="Ozotec electric scooter"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                  className="h-60 w-auto object-contain grayscale contrast-110 sm:h-72"
+                  className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="mt-6 flex w-full items-center justify-between border-t border-black/10 pt-4 text-xs uppercase tracking-[0.16em] text-neutral-600">
-                  <span>Tamil Nadu</span>
-                  <span>2002 – Present</span>
-                </div>
               </div>
             </AnimatedContent>
           </div>
@@ -406,7 +397,7 @@ export default function AboutPage() {
           <div style={{ perspective: "1200px" }}>
             <div
               data-chapter-stage
-              className="relative overflow-hidden rounded-[32px] bg-neutral-950 p-8 text-white shadow-[0_18px_45px_rgba(0,0,0,0.18)] sm:p-14"
+              className="relative overflow-hidden rounded-[32px] bg-neutral-950 p-8 text-white shadow-[0_18px_45px_rgba(0,0,0,0.18)] transform-gpu will-change-transform sm:p-14"
             >
               {/* Scrubbing giant year watermark */}
               <div
@@ -623,7 +614,11 @@ export default function AboutPage() {
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
-                      className="h-full w-full object-cover object-top grayscale contrast-110 transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                        leader.name === "Padmavathi B"
+                          ? "object-[50%_35%]"
+                          : "object-center"
+                      }`}
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
