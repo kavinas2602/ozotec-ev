@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { Menu, Phone, Search, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, Phone, X } from 'lucide-react';
 import type { VehicleCardItem } from '@/lib/vehicles';
 import TestRideModal from '@/components/test-ride/TestRideModal';
 import { Button } from './ui/button';
@@ -30,47 +30,20 @@ const STAGGERED_MENU_LINKS = [
   { label: 'Feedback', href: '/feedback' },
 ];
 
-const STATIC_SEARCH_ITEMS = [
-  { title: 'Compare Models', category: 'Tool', href: '/compare' },
-  { title: 'Pricing & On-Road Cost', category: 'Page', href: '/pricing' },
-  { title: 'Book a Test Ride', category: 'Action', href: '/test-ride' },
-  { title: 'Find an Ozotec Dealer', category: 'Locations', href: '/findozo' },
-  { title: 'Ownership & Warranty', category: 'Page', href: '/ownership' },
-  { title: 'FAQs & Support', category: 'Help', href: '/faqs' },
-];
-
 export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
   const pathname = usePathname();
-  const router = useRouter();
 
   const [vehiclesOpen, setVehiclesOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [testRideOpen, setTestRideOpen] = useState(false);
   const [staggeredOpen, setStaggeredOpen] = useState(false);
 
   const closeTimer = useRef<NodeJS.Timeout | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const searchContainerRef = useRef<HTMLDivElement | null>(null);
-
-  const searchItems = useMemo(
-    () => [
-      ...vehicles.map((v) => ({
-        title: v.name,
-        category: 'Vehicle',
-        href: `/vehicles/${v.slug}`,
-      })),
-      ...STATIC_SEARCH_ITEMS,
-    ],
-    [vehicles]
-  );
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
   const openMegaMenu = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setSearchOpen(false);
     setStaggeredOpen(false);
     setVehiclesOpen(true);
   };
@@ -88,34 +61,18 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
   };
 
   useEffect(() => {
-    if (searchOpen) {
-      searchInputRef.current?.focus();
-    }
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSearchOpen(false);
         setVehiclesOpen(false);
         setStaggeredOpen(false);
       }
     };
 
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        searchContainerRef.current &&
-        !searchContainerRef.current.contains(e.target as Node)
-      ) {
-        setSearchOpen(false);
-      }
-    };
-
     document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [searchOpen]);
+  }, []);
 
   // Lock body scroll while StaggeredMenu is open
   useEffect(() => {
@@ -124,23 +81,6 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
       document.body.style.overflow = '';
     };
   }, [staggeredOpen]);
-
-  const filteredResults = searchQuery.trim()
-    ? searchItems.filter(
-        (item) =>
-          item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          item.category.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : searchItems.slice(0, 6);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (filteredResults.length > 0) {
-      router.push(filteredResults[0].href);
-      setSearchOpen(false);
-      setSearchQuery('');
-    }
-  };
 
   return (
     <>
@@ -202,7 +142,7 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
             />
           </Link>
 
-          {/* RIGHT: Desktop Links + Search + CTA + Corner 3-Line Menu */}
+          {/* RIGHT: Desktop Links + CTA + Corner 3-Line Menu */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-neutral-600">
             {/* Hover Zone 1: Vehicles Trigger */}
             <div
@@ -254,89 +194,6 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               );
             })}
 
-            {/* Search */}
-            <div ref={searchContainerRef} className="relative shrink-0">
-              {!searchOpen ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Search"
-                  className="text-neutral-700 hover:bg-[#F3F4F6] hover:text-black"
-                  onMouseEnter={closeMegaMenuImmediately}
-                  onClick={() => {
-                    closeMegaMenuImmediately();
-                    setStaggeredOpen(false);
-                    setSearchOpen(true);
-                  }}
-                >
-                  <Search className="h-4 w-4 stroke-[2.2]" />
-                </Button>
-              ) : (
-                <form
-                  onSubmit={handleSearchSubmit}
-                  className="fixed left-4 right-4 top-[calc(36px+12px)] z-50 flex h-10 items-center rounded-full bg-[#F3F4F6] px-3.5 shadow-lg focus-within:ring-1 focus-within:ring-black sm:static sm:left-auto sm:right-auto sm:top-auto sm:w-56 sm:shadow-none lg:w-56 xl:w-64 transition-colors"
-                >
-                  <Search className="mr-2 h-4 w-4 shrink-0 text-neutral-400" />
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search models, pricing..."
-                    className="w-full bg-transparent text-sm text-black placeholder:text-neutral-400 outline-none"
-                  />
-                  <button
-                    type="button"
-                    aria-label="Close search"
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setSearchQuery('');
-                    }}
-                    className="ml-1 shrink-0 text-neutral-400 hover:text-black"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </form>
-              )}
-
-              {/* Live Search Results Popover */}
-              {searchOpen && (
-                <div className="fixed left-4 right-4 top-[calc(36px+56px)] z-50 rounded-2xl border border-black/10 bg-white py-2 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80">
-                  <p className="px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
-                    {searchQuery.trim() ? 'Matching Results' : 'Quick Links'}
-                  </p>
-                  {filteredResults.length > 0 ? (
-                    <ul className="max-h-72 overflow-y-auto divide-y divide-black/5">
-                      {filteredResults.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={() => {
-                              setSearchOpen(false);
-                              setSearchQuery('');
-                            }}
-                            className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors hover:bg-[#F3F4F6]"
-                          >
-                            <span className="truncate font-medium text-black">
-                              {item.title}
-                            </span>
-                            <span className="shrink-0 text-[10px] uppercase tracking-wider text-neutral-400">
-                              {item.category}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="px-4 py-4 text-xs text-neutral-500">
-                      No matches for &ldquo;{searchQuery}&rdquo;
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-
             {/* Primary CTA Button */}
             <Button
               type="button"
@@ -344,7 +201,6 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               onMouseEnter={closeMegaMenuImmediately}
               onClick={() => {
                 closeMegaMenuImmediately();
-                setSearchOpen(false);
                 setStaggeredOpen(false);
                 setTestRideOpen(true);
               }}
@@ -360,7 +216,6 @@ export default function Navbar({ vehicles }: { vehicles: VehicleCardItem[] }) {
               onMouseEnter={closeMegaMenuImmediately}
               onClick={() => {
                 closeMegaMenuImmediately();
-                setSearchOpen(false);
                 setStaggeredOpen((prev) => !prev);
               }}
               className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-[#F3F4F6] text-black transition-colors hover:bg-black hover:text-white"
