@@ -32,7 +32,7 @@ const DEV_PREVIEW_VEHICLES: VehicleCardItem[] = [
     tagline: 'Your everyday, electrified.',
     range: '70–150 km',
     topSpeed: 'Up to 55 km/h',
-    image: '/images/vehicles/flio-pro.png',
+    image: '/images/vehicles/flio-pro/flioprosilver.png',
   },
   {
     slug: 'flio-neo',
@@ -54,7 +54,7 @@ const DEV_PREVIEW_VEHICLES: VehicleCardItem[] = [
     tagline: 'Built to carry your daily hustle.',
     range: '60–120 km',
     topSpeed: 'Up to 45 km/h',
-    image: '/images/vehicles/bheem.png',
+    image: '/images/vehicles/bheem/ozo-bheem.png',
   },
 ];
 

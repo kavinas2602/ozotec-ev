@@ -11,6 +11,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-jakarta',
+  display: 'swap',
 });
 
 const SHOWCASE_SPECS = [
@@ -194,9 +195,15 @@ export default function BheemPage() {
 
   return (
     <main
-      className={`bheem-page min-h-screen w-full bg-[#F4F4F2] pb-28 text-[#111111] transition-colors duration-300 dark:bg-black dark:text-[#F4F4F2] ${plusJakarta.variable} font-[family-name:var(--font-jakarta)]`}
+      className={`bheem-page min-h-screen w-full bg-[#F4F4F2] pb-28 text-[#111111] transition-colors duration-300 dark:bg-black dark:text-[#F4F4F2] ${plusJakarta.className} ${plusJakarta.variable}`}
     >
       <style>{`
+        /* ENFORCE PLUS JAKARTA SANS EVERYWHERE */
+        .bheem-page,
+        .bheem-page * {
+          font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif !important;
+        }
+
         /* ORIGINAL HERO TOKENS */
         .bheem-page {
           --hero-bg: linear-gradient(135deg, #eef2f6 0%, #f8fafc 50%, #e2e8f0 100%);
@@ -501,15 +508,18 @@ export default function BheemPage() {
             </p>
           </div>
 
-          <div className="divide-y divide-neutral-300/70 rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] dark:divide-white/10 dark:border-white/10 dark:bg-neutral-900">
+          <div className="space-y-3.5">
             {SPEC_CATEGORIES.map((category, idx) => {
               const isOpen = openSpecIndex === idx;
               return (
-                <div key={category.title} className="px-6 py-5 sm:px-8 sm:py-6">
+                <div
+                  key={category.title}
+                  className="overflow-hidden rounded-2xl bg-[#EBEBEF] transition-colors dark:bg-neutral-900"
+                >
                   <button
                     type="button"
                     onClick={() => setOpenSpecIndex(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between text-left"
+                    className="flex w-full cursor-pointer items-center justify-between px-6 py-5 text-left sm:px-8 sm:py-6"
                   >
                     <div>
                       <h3 className="text-xl font-bold uppercase tracking-[-0.02em] text-[#111111] dark:text-[#F4F4F2] sm:text-2xl">
@@ -519,13 +529,19 @@ export default function BheemPage() {
                         {category.subtitle}
                       </p>
                     </div>
-                    <span className="ml-4 text-2xl font-light text-neutral-500">
-                      {isOpen ? '−' : '+'}
+
+                    {/* Circular white + button */}
+                    <span
+                      aria-hidden="true"
+                      className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl font-light text-[#111111] shadow-sm transition-transform duration-300 dark:bg-neutral-800 dark:text-white"
+                      style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+                    >
+                      +
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="mt-6 grid grid-cols-1 gap-5 border-t border-neutral-300/60 pt-5 dark:border-white/10 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-5 border-t border-black/5 px-6 pb-6 pt-5 dark:border-white/10 sm:grid-cols-2 sm:px-8 sm:pb-7">
                       {category.items.map((item) => (
                         <div key={item.label}>
                           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">

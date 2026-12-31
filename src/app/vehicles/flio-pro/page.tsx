@@ -25,20 +25,21 @@ const STYLE_CARDS: CarouselCard[] = [
     image: "/images/vehicles/flio-pro/pro-front.png",
     alt: "Flio Pro LED headlamp close-up",
   },
-  {
-    title: "Wraparound Tail Lamp",
-    image: "/images/vehicles/flio-pro/tail-light.png",
-    alt: "Flio Pro sculpted ergonomic seat",
+   {
+    title: "Smart Digital Console",
+    image: "/images/vehicles/flio-pro/pro-dash.png",
+    alt: "Ozotec Flio Pro front stance",
   },
   {
     title: 'Aerodynamic Body Design',
     image: "/images/vehicles/flio-pro/pro-leftcut.png",
     alt: "Flio Pro front disc brake and alloy wheel",
   },
+ 
   {
-    title: "Smart Digital Console",
-    image: "/images/vehicles/flio-pro/pro-dash.png",
-    alt: "Ozotec Flio Pro front stance",
+    title: "Wraparound Tail Lamp",
+    image: "/images/vehicles/flio-pro/tail-light.png",
+    alt: "Flio Pro sculpted ergonomic seat",
   },
 ];
 
@@ -76,7 +77,7 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
         {cards.map((card) => (
           <div
             key={card.title}
-            className="group relative aspect-[4/3] w-[82vw] max-w-[380px] shrink-0 snap-start overflow-hidden rounded-2xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm dark:border-white/10 dark:bg-neutral-900 sm:w-[340px] md:w-[360px]"
+       className="group relative aspect-[4/3] w-[85vw] max-w-[520px] shrink-0 snap-start overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm dark:border-white/10 dark:bg-neutral-900 sm:w-[440px] md:w-[500px]"
           >
             <img
               src={card.image}
@@ -90,12 +91,7 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
             <span className="absolute bottom-5 left-5 right-12 text-sm font-medium tracking-wide text-white drop-shadow-sm">
               {card.title}
             </span>
-            <span
-              aria-hidden="true"
-              className="absolute bottom-4 right-4 flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-xs text-white backdrop-blur-md transition-colors group-hover:bg-[#FAF9F6] group-hover:text-[#111111]"
-            >
-              ↗
-            </span>
+            
           </div>
         ))}
       </div>
@@ -486,13 +482,13 @@ export default function FlioProPage() {
             threshold={0.15}
             once={false}
           >
-            <div className="relative z-10 mx-auto mt-10 flex max-w-4xl justify-center">
-              <img
-                src="/images/vehicles/flio-pro/flio-pro-first.png"
-                alt="Ozotec Flio Pro rear tail light design"
-                className="relative z-10 h-auto w-full max-w-[900px] object-contain mix-blend-multiply dark:mix-blend-normal"
-              />
-            </div>
+           <div className="relative z-10 mx-auto mt-10 max-w-6xl">
+  <img
+    src="/images/vehicles/flio-pro/flio-pro-first2.png"
+    alt="Ozotec Flio Pro street view"
+    className="aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl shadow-black/10"
+  />
+</div>
           </AnimatedContent>
         </div>
       </section>
