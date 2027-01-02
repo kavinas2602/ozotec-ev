@@ -25,17 +25,16 @@ const STYLE_CARDS: CarouselCard[] = [
     image: "/images/vehicles/flio-pro/pro-front.png",
     alt: "Flio Pro LED headlamp close-up",
   },
-   {
+  {
     title: "Smart Digital Console",
     image: "/images/vehicles/flio-pro/pro-dash.png",
     alt: "Ozotec Flio Pro front stance",
   },
   {
-    title: 'Aerodynamic Body Design',
+    title: "Aerodynamic Body Design",
     image: "/images/vehicles/flio-pro/pro-leftcut.png",
     alt: "Flio Pro front disc brake and alloy wheel",
   },
- 
   {
     title: "Wraparound Tail Lamp",
     image: "/images/vehicles/flio-pro/tail-light.png",
@@ -77,7 +76,7 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
         {cards.map((card) => (
           <div
             key={card.title}
-       className="group relative aspect-[4/3] w-[85vw] max-w-[520px] shrink-0 snap-start overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm dark:border-white/10 dark:bg-neutral-900 sm:w-[440px] md:w-[500px]"
+            className="group relative aspect-[4/3] w-[85vw] max-w-[520px] shrink-0 snap-start overflow-hidden rounded-3xl border border-neutral-300/70 bg-[#FAF9F6] shadow-sm sm:w-[440px] md:w-[500px]"
           >
             <img
               src={card.image}
@@ -91,19 +90,18 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
             <span className="absolute bottom-5 left-5 right-12 text-sm font-medium tracking-wide text-white drop-shadow-sm">
               {card.title}
             </span>
-            
           </div>
         ))}
       </div>
 
-   <div className="mt-6 flex justify-center">
-        <div className="inline-flex items-center gap-3 rounded-full bg-white px-2 py-1.5 shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
+      <div className="mt-6 flex justify-center">
+        <div className="inline-flex items-center gap-3 rounded-full bg-white px-2 py-1.5 shadow-md shadow-black/5 ring-1 ring-black/5">
           <button
             type="button"
             onClick={() => scrollToCard(activeIndex - 1)}
             disabled={activeIndex === 0}
             aria-label="Previous slide"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-base text-[#111111] transition-colors hover:bg-neutral-100 disabled:opacity-30 dark:text-white dark:hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-base text-[#111111] transition-colors hover:bg-neutral-100 disabled:opacity-30"
           >
             ‹
           </button>
@@ -116,9 +114,7 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
                 onClick={() => scrollToCard(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeIndex === i
-                    ? "w-5 bg-[#111111] dark:bg-white"
-                    : "w-1.5 bg-neutral-300 dark:bg-white/25"
+                  activeIndex === i ? "w-5 bg-[#111111]" : "w-1.5 bg-neutral-300"
                 }`}
               />
             ))}
@@ -129,7 +125,7 @@ function FeatureCarousel({ cards }: { cards: CarouselCard[] }) {
             onClick={() => scrollToCard(activeIndex + 1)}
             disabled={activeIndex === cards.length - 1}
             aria-label="Next slide"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-base text-[#111111] transition-colors hover:bg-neutral-100 disabled:opacity-30 dark:text-white dark:hover:bg-white/10"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-base text-[#111111] transition-colors hover:bg-neutral-100 disabled:opacity-30"
           >
             ›
           </button>
@@ -280,7 +276,7 @@ export default function FlioProPage() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#F4F4F2] pb-28 text-[#111111] transition-colors duration-300 dark:bg-black dark:text-[#F4F4F2]">
+    <main className="min-h-screen w-full bg-[#F4F4F2] pb-28 text-[#111111] transition-colors duration-300">
       {/* 1. CINEMATIC HERO — BLACK & SOFT OFF-WHITE */}
       <section className="relative flex min-h-[calc(100svh-72px)] w-full flex-col justify-end overflow-hidden bg-black font-[family-name:var(--font-jakarta)]">
         <img
@@ -359,8 +355,8 @@ export default function FlioProPage() {
         </div>
       </section>
 
-      {/* 2. PARALLAX WATERMARK SHOWCASE — SOFT ALABASTER (#F4F4F2) / BLACK */}
-      <section className="relative flex w-full flex-col overflow-hidden bg-[#F4F4F2] transition-colors duration-300 dark:bg-black">
+      {/* 2. PARALLAX WATERMARK SHOWCASE — SOFT ALABASTER (#F4F4F2) */}
+      <section className="relative flex w-full flex-col overflow-hidden bg-[#F4F4F2] transition-colors duration-300">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-8 pt-24 text-center md:pb-12 md:pt-32">
           <AnimatedContent
             distance={60}
@@ -373,13 +369,13 @@ export default function FlioProPage() {
             threshold={0.2}
             once={false}
           >
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-400">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">
               Sculpted Efficiency
             </p>
-            <h2 className="text-5xl font-bold leading-[1.03] tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-6xl md:text-7xl lg:text-8xl">
+            <h2 className="text-5xl font-bold leading-[1.03] tracking-tight text-[#111111] sm:text-6xl md:text-7xl lg:text-8xl">
               Designed for the road ahead.
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-lg md:text-xl">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg md:text-xl">
               Smooth acceleration, Hill Hold Assist, Cruise Control, and
               all-day reliability in a clean modern silhouette.
             </p>
@@ -396,16 +392,16 @@ export default function FlioProPage() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-[20%] z-0 flex justify-center whitespace-nowrap md:top-[16%]"
           >
-            <span className="select-none font-[family-name:var(--font-jakarta)] text-[22vw] font-black uppercase leading-none tracking-[0.08em] text-black/[0.045] dark:text-white/[0.05]">
+            <span className="select-none font-[family-name:var(--font-jakarta)] text-[22vw] font-black uppercase leading-none tracking-[0.08em] text-black/[0.045]">
               FLIO PRO
             </span>
           </div>
 
           {/* Crisp Foreground Wordmark */}
           <div className="pointer-events-none absolute inset-x-0 top-[6%] z-10 flex justify-center md:top-[8%]">
-            <h3 className="select-none text-center font-[family-name:var(--font-jakarta)] text-5xl font-extrabold uppercase tracking-[0.14em] text-[#111111]/90 dark:text-white/95 sm:text-6xl md:text-8xl lg:text-[9rem]">
+            <h3 className="select-none text-center font-[family-name:var(--font-jakarta)] text-5xl font-extrabold uppercase tracking-[0.14em] text-[#111111]/90 sm:text-6xl md:text-8xl lg:text-[9rem]">
               FLIO{" "}
-              <span className="font-light text-neutral-400 dark:text-neutral-500">
+              <span className="font-light text-neutral-400">
                 PRO
               </span>
             </h3>
@@ -418,7 +414,7 @@ export default function FlioProPage() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 left-1/2 h-5 w-[72%] -translate-x-1/2 rounded-full bg-black/20 blur-lg dark:bg-black/60 md:-bottom-2 md:h-10 md:blur-xl"
+              className="pointer-events-none absolute bottom-1 left-1/2 h-5 w-[72%] -translate-x-1/2 rounded-full bg-black/20 blur-lg md:-bottom-2 md:h-10 md:blur-xl"
             />
             <img
               src="/images/vehicles/flio-pro/flio-pro-cutout.png"
@@ -440,13 +436,11 @@ export default function FlioProPage() {
         }))}
       />
 
-   {/* 4. DESIGN SPOTLIGHT — CLEAN GOGORO-STYLE REVEAL */}
+      {/* 4. DESIGN SPOTLIGHT — CLEAN GOGORO-STYLE REVEAL */}
       <section
         ref={aestheticSectionRef}
-        className="relative overflow-hidden bg-gradient-to-b from-[#eef2f6] via-[#f4f4f2] to-[#f4f4f2] pb-20 pt-24 font-[family-name:var(--font-jakarta)] dark:from-neutral-950 dark:via-black dark:to-black"
+        className="relative overflow-hidden bg-gradient-to-b from-[#eef2f6] via-[#f4f4f2] to-[#f4f4f2] pb-20 pt-24 font-[family-name:var(--font-jakarta)]"
       >
-       
-
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
           <AnimatedContent
             distance={35}
@@ -459,13 +453,13 @@ export default function FlioProPage() {
             threshold={0.15}
             once={false}
           >
-            <p className="mb-3 inline-flex rounded-full border border-neutral-300/70 bg-white/80 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#111111] backdrop-blur-sm dark:border-white/15 dark:bg-neutral-900 dark:text-neutral-200">
+            <p className="mb-3 inline-flex rounded-full border border-neutral-300/70 bg-white/80 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#111111] backdrop-blur-sm">
               Featherlight Design
             </p>
-            <h2 className="text-4xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-5xl md:text-6xl">
+            <h2 className="text-4xl font-bold tracking-tight text-[#111111] sm:text-5xl md:text-6xl">
               Zero Bulk. Pure Control.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
               Trimmed of excess weight from front apron to tail—giving you a
               nimble, balanced scooter anyone can lift, steer, and park with ease.
             </p>
@@ -482,19 +476,19 @@ export default function FlioProPage() {
             threshold={0.15}
             once={false}
           >
-           <div className="relative z-10 mx-auto mt-10 max-w-6xl">
-  <img
-    src="/images/vehicles/flio-pro/flio-pro-first2.png"
-    alt="Ozotec Flio Pro street view"
-    className="aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl shadow-black/10"
-  />
-</div>
+            <div className="relative z-10 mx-auto mt-10 max-w-6xl">
+              <img
+                src="/images/vehicles/flio-pro/flio-pro-first2.png"
+                alt="Ozotec Flio Pro street view"
+                className="aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl shadow-black/10"
+              />
+            </div>
           </AnimatedContent>
         </div>
       </section>
 
-     {/* 5. UNDER-SEAT STORAGE SPOTLIGHT */}
-      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] dark:bg-black md:py-32">
+      {/* 5. UNDER-SEAT STORAGE SPOTLIGHT */}
+      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] md:py-32">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <AnimatedContent
             distance={45}
@@ -507,14 +501,14 @@ export default function FlioProPage() {
             threshold={0.2}
             once={false}
           >
-            <div className="max-w-lg border-l-2 border-[#111111] pl-5 dark:border-white">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500 dark:text-neutral-400">
+            <div className="max-w-lg border-l-2 border-[#111111] pl-5">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500">
                 Smart Utility
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-4xl md:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
                 Room for Your Essentials.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 A spacious 14 L under-seat trunk designed to hold your helmet,
                 charger, and daily gear—keeping every ride clutter-free and
                 weather-sealed.
@@ -532,7 +526,7 @@ export default function FlioProPage() {
             threshold={0.15}
             once={false}
           >
-            <div className="relative mx-auto my-12 max-w-5xl overflow-hidden rounded-[28px] bg-[#E8EAED] dark:bg-neutral-900">
+            <div className="relative mx-auto my-12 max-w-5xl overflow-hidden rounded-[28px] bg-[#E8EAED]">
               <img
                 src="/images/vehicles/flio-pro/flio-seat.png"
                 alt="Ozotec Flio Pro 14L under-seat storage trunk"
@@ -555,8 +549,9 @@ export default function FlioProPage() {
           </AnimatedContent>
         </div>
       </section>
+
       {/* 6. NIMBLE IN EVERY LANE */}
-      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] dark:bg-black md:py-32">
+      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] md:py-32">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <AnimatedContent
             distance={50}
@@ -568,21 +563,21 @@ export default function FlioProPage() {
             threshold={0.2}
             once={false}
           >
-            <div className="ml-auto max-w-lg border-r-2 border-[#111111] pr-5 text-right dark:border-white">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500 dark:text-neutral-400">
+            <div className="ml-auto max-w-lg border-r-2 border-[#111111] pr-5 text-right">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500">
                 City Agility
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-4xl md:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
                 Nimble in Every Lane.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 From tight turns to sloped parking ramps, stay in control with
                 Hill Hold Assist, Cruise Control, and 5 km/h Reverse Assist.
               </p>
             </div>
           </AnimatedContent>
 
-         <AnimatedContent
+          <AnimatedContent
             distance={60}
             direction="vertical"
             duration={0.95}
@@ -596,7 +591,7 @@ export default function FlioProPage() {
               {/* Cool soft teal/cyan studio backdrop behind the scooter (no card box) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[280px] w-[85%] -translate-x-1/2 -translate-y-1/2 rotate-3 rounded-[999px] bg-gradient-to-tr from-[#c7dfe0] via-[#dfeeed] to-[#eef5f4] blur-[2px] dark:from-[#0d2b2e] dark:via-[#123236] dark:to-transparent sm:h-[380px] md:h-[430px] md:w-[78%]"
+                className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[280px] w-[85%] -translate-x-1/2 -translate-y-1/2 rotate-3 rounded-[999px] bg-gradient-to-tr from-[#c7dfe0] via-[#dfeeed] to-[#eef5f4] blur-[2px] sm:h-[380px] md:h-[430px] md:w-[78%]"
               />
 
               <img
@@ -610,7 +605,7 @@ export default function FlioProPage() {
       </section>
 
       {/* 7. ROOM FOR THE WHOLE RIDE */}
-      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] dark:bg-black md:py-32">
+      <section className="overflow-hidden bg-[#F4F4F2] py-24 font-[family-name:var(--font-jakarta)] md:py-32">
         <div className="mx-auto max-w-6xl px-6 md:px-10">
           <AnimatedContent
             distance={50}
@@ -623,14 +618,14 @@ export default function FlioProPage() {
             threshold={0.2}
             once={false}
           >
-            <div className="max-w-lg border-l-2 border-[#111111] pl-5 dark:border-white">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500 dark:text-neutral-400">
+            <div className="max-w-lg border-l-2 border-[#111111] pl-5">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-neutral-500">
                 Practicality
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-4xl md:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl md:text-5xl">
                 Room for the Whole Ride.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 Built around everyday errands with an 845 mm long seat, 165 mm
                 ground clearance, and dual-battery flexibility for up to 300 km
                 IDC range.
@@ -638,7 +633,7 @@ export default function FlioProPage() {
             </div>
           </AnimatedContent>
 
-         {/* Gogoro-Style Frameless Side-Profile Stage */}
+          {/* Gogoro-Style Frameless Side-Profile Stage */}
           <AnimatedContent
             distance={60}
             direction="vertical"
@@ -653,7 +648,7 @@ export default function FlioProPage() {
               {/* Soft tilted organic backdrop shape matching Peacock Green */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[260px] w-[88%] -translate-x-1/2 -translate-y-[52%] -rotate-6 rounded-[999px] bg-gradient-to-br from-[#d3e3e2] via-[#e1eceb] to-[#edf2f1] dark:from-[#0f292a] dark:via-[#112224] dark:to-transparent sm:h-[360px] md:h-[420px] md:w-[82%]"
+                className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[260px] w-[88%] -translate-x-1/2 -translate-y-[52%] -rotate-6 rounded-[999px] bg-gradient-to-br from-[#d3e3e2] via-[#e1eceb] to-[#edf2f1] sm:h-[360px] md:h-[420px] md:w-[82%]"
               />
 
               {/* Frameless Peacock Green Flio Pro (bigger & overlapping the shape) */}
@@ -666,28 +661,28 @@ export default function FlioProPage() {
               </div>
 
               {/* Clean floating inline spec strip (no heavy box/border) */}
-              <div className="relative z-10 mt-6 grid w-full max-w-2xl grid-cols-3 divide-x divide-neutral-300/70 text-center dark:divide-white/15">
+              <div className="relative z-10 mt-6 grid w-full max-w-2xl grid-cols-3 divide-x divide-neutral-300/70 text-center">
                 <div className="px-4">
-                  <p className="text-xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-2xl">
+                  <p className="text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
                     845 mm
                   </p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                     Seat Length
                   </p>
                 </div>
                 <div className="px-4">
-                  <p className="text-xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-2xl">
+                  <p className="text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
                     165 mm
                   </p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                     Ground Clearance
                   </p>
                 </div>
                 <div className="px-4">
-                  <p className="text-xl font-bold tracking-tight text-[#111111] dark:text-[#F4F4F2] sm:text-2xl">
+                  <p className="text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
                     14 L
                   </p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
                     Under-Seat Boot
                   </p>
                 </div>
@@ -695,7 +690,7 @@ export default function FlioProPage() {
             </div>
           </AnimatedContent>
 
-         {/* 2x2 Gogoro-Style Edge-to-Edge Detail Grid */}
+          {/* 2x2 Gogoro-Style Edge-to-Edge Detail Grid */}
           <AnimatedContent
             distance={50}
             direction="vertical"
@@ -708,7 +703,7 @@ export default function FlioProPage() {
           >
             <div className="mx-auto grid max-w-4xl grid-cols-1 gap-3.5 sm:grid-cols-2">
               {/* 1. Wide Flat Footboard */}
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED] dark:bg-neutral-900">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED]">
                 <img
                   src="/images/vehicles/flio-pro/pro-space.png"
                   alt="Wide Flat Footboard"
@@ -724,7 +719,7 @@ export default function FlioProPage() {
               </div>
 
               {/* 2. Dual Front Storage & Hook */}
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED] dark:bg-neutral-900">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED]">
                 <img
                   src="/images/vehicles/flio-pro/pro-frontspace.png"
                   alt="Dual Front Storage & Hook"
@@ -740,7 +735,7 @@ export default function FlioProPage() {
               </div>
 
               {/* 3. Soft Silver Charging Card */}
-              <div className="relative flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#aeb3b8] via-[#a3a8ad] to-[#90969c] p-8 text-center text-white dark:from-neutral-800 dark:to-neutral-900">
+              <div className="relative flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#aeb3b8] via-[#a3a8ad] to-[#90969c] p-8 text-center text-white">
                 <div className="flex h-[74px] w-[156px] items-center justify-center rounded-full border-[8px] border-white">
                   <div className="h-[10px] w-[76px] rounded-full bg-white" />
                 </div>
@@ -753,7 +748,7 @@ export default function FlioProPage() {
               </div>
 
               {/* 4. Spacious Under-Seat Trunk */}
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED] dark:bg-neutral-900">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#E8EAED]">
                 <img
                   src="/images/vehicles/flio-pro/flio-seat.png"
                   alt="Spacious Under-Seat Trunk"
@@ -771,8 +766,6 @@ export default function FlioProPage() {
           </AnimatedContent>
         </div>
       </section>
-
-
     </main>
   );
 }
